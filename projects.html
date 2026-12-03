@@ -143,6 +143,33 @@
             background-color: #FFFFFF; color: #041C2C;
         }
 
+        /* Filter grid: columns follow the number of visible filters */
+        .filter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        @media (min-width: 768px) { .filter-grid { grid-template-columns: repeat(var(--filter-cols, 4), minmax(0, 1fr)); } }
+
+        /* Mobile menu */
+        .menu-toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; color: #041C2C; background: transparent; border: 1px solid #DEE2E6; cursor: pointer; }
+        .menu-toggle svg { width: 20px; height: 20px; }
+        .menu-toggle .menu-icon-close { display: none; }
+        header.menu-open .menu-toggle .menu-icon-open { display: none; }
+        header.menu-open .menu-toggle .menu-icon-close { display: block; }
+        @media (max-width: 767px) {
+            .menu-toggle { display: inline-flex; }
+            header .lang-nav { display: none !important; }
+            header.menu-open .lang-nav.active {
+                display: flex !important; flex-direction: column; align-items: stretch;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(255, 255, 255, 0.98); border-bottom: 1px solid #DEE2E6;
+                padding: 0.5rem 1.5rem 1rem; box-shadow: 0 12px 24px rgba(4, 28, 44, 0.08);
+            }
+            header.menu-open .lang-nav.active > * { margin-left: 0 !important; padding: 0.9rem 1rem; text-align: left; }
+        }
+
+        /* WhatsApp floating button */
+        .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 9999px; background: #25D366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(4, 28, 44, 0.22); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .wa-float:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px rgba(4, 28, 44, 0.28); }
+        .wa-float svg { width: 30px; height: 30px; }
+
         /* Sticky header shrink on scroll */
         header { transition: box-shadow 0.3s ease; }
         header > div { transition: padding 0.3s ease; }
@@ -190,6 +217,12 @@
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Projekte</span>
                 <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Udhëzues</a>
             </nav>
+
+            <!-- Mobile menu button -->
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+            </button>
         </div>
     </header>
 
@@ -214,28 +247,20 @@
         <!-- Filter Section -->
         <section class="py-8 border-y border-[#E7EEF3] bg-[#F8F9FB]">
             <div class="container mx-auto px-6">
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="filter-grid gap-4">
                     <select id="filter-region-en" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">All Regions</option>
-                        <option value="marina">Dubai Marina</option>
-                        <option value="downtown">Downtown Dubai</option>
-                        <option value="palm">Palm Jumeirah</option>
-                        <option value="business">Business Bay</option>
-                        <option value="creek">Dubai Creek</option>
+                    
                     </select>
 
                     <select id="filter-price-en" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">All Prices</option>
-                        <option value="0">Any Price</option>
-                        <option value="3">3M+ AED</option>
-                        <option value="5">5M+ AED</option>
-                        <option value="10">10M+ AED</option>
-                        <option value="20">20M+ AED</option>
-                        <option value="30">30M+ AED</option>
+                    
                     </select>
 
                     <select id="filter-bedrooms-en" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">All Bedrooms</option>
+                        <option value="0">Studio</option>
                         <option value="1">1 Bedroom</option>
                         <option value="2">2 Bedrooms</option>
                         <option value="3">3 Bedrooms</option>
@@ -245,17 +270,12 @@
 
                     <select id="filter-status-en" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">All Status</option>
-                        <option value="Off-Plan">Off-Plan</option>
-                        <option value="Under Construction">Under Construction</option>
-                        <option value="Ready">Ready</option>
+                    
                     </select>
 
                     <select id="filter-developer-en" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">All Developers</option>
-                        <option value="Emaar">EMAAR</option>
-                        <option value="Damac">DAMAC</option>
-                        <option value="Meraas">MERAAS</option>
-                        <option value="Nakheel">NAKHEEL</option>
+                    
                     </select>
                 </div>
                 <div id="filter-count-en" class="text-center mt-4 text-xs uppercase tracking-widest text-[#5E6E7E]"></div>
@@ -311,28 +331,20 @@
         <!-- Filter Section -->
         <section class="py-8 border-y border-[#E7EEF3] bg-[#F8F9FB]">
             <div class="container mx-auto px-6">
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="filter-grid gap-4">
                     <select id="filter-region-de" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Alle Regionen</option>
-                        <option value="marina">Dubai Marina</option>
-                        <option value="downtown">Downtown Dubai</option>
-                        <option value="palm">Palm Jumeirah</option>
-                        <option value="business">Business Bay</option>
-                        <option value="creek">Dubai Creek</option>
+                    
                     </select>
 
                     <select id="filter-price-de" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Alle Preise</option>
-                        <option value="0">Beliebiger Preis</option>
-                        <option value="3">3M+ AED</option>
-                        <option value="5">5M+ AED</option>
-                        <option value="10">10M+ AED</option>
-                        <option value="20">20M+ AED</option>
-                        <option value="30">30M+ AED</option>
+                    
                     </select>
 
                     <select id="filter-bedrooms-de" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Alle Zimmer</option>
+                        <option value="0">Studio</option>
                         <option value="1">1 Schlafzimmer</option>
                         <option value="2">2 Schlafzimmer</option>
                         <option value="3">3 Schlafzimmer</option>
@@ -342,17 +354,12 @@
 
                     <select id="filter-status-de" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Alle Status</option>
-                        <option value="Off-Plan">Off-Plan</option>
-                        <option value="Under Construction">Im Bau</option>
-                        <option value="Ready">Fertiggestellt</option>
+                    
                     </select>
 
                     <select id="filter-developer-de" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Alle Bauträger</option>
-                        <option value="Emaar">EMAAR</option>
-                        <option value="Damac">DAMAC</option>
-                        <option value="Meraas">MERAAS</option>
-                        <option value="Nakheel">NAKHEEL</option>
+                    
                     </select>
                 </div>
                 <div id="filter-count-de" class="text-center mt-4 text-xs uppercase tracking-widest text-[#5E6E7E]"></div>
@@ -408,28 +415,20 @@
         <!-- Filter Section -->
         <section class="py-8 border-y border-[#E7EEF3] bg-[#F8F9FB]">
             <div class="container mx-auto px-6">
-                <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="filter-grid gap-4">
                     <select id="filter-region-sq" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Të gjitha Rajonet</option>
-                        <option value="marina">Dubai Marina</option>
-                        <option value="downtown">Downtown Dubai</option>
-                        <option value="palm">Palm Jumeirah</option>
-                        <option value="business">Business Bay</option>
-                        <option value="creek">Dubai Creek</option>
+                    
                     </select>
 
                     <select id="filter-price-sq" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Të gjitha Çmimet</option>
-                        <option value="0">Çdo Çmim</option>
-                        <option value="3">3M+ AED</option>
-                        <option value="5">5M+ AED</option>
-                        <option value="10">10M+ AED</option>
-                        <option value="20">20M+ AED</option>
-                        <option value="30">30M+ AED</option>
+                    
                     </select>
 
                     <select id="filter-bedrooms-sq" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Të gjitha Dhomat</option>
+                        <option value="0">Studio</option>
                         <option value="1">1 Dhomë Gjumi</option>
                         <option value="2">2 Dhoma Gjumi</option>
                         <option value="3">3 Dhoma Gjumi</option>
@@ -439,17 +438,12 @@
 
                     <select id="filter-status-sq" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Të gjitha Statuset</option>
-                        <option value="Off-Plan">Off-Plan</option>
-                        <option value="Under Construction">Në Ndërtim</option>
-                        <option value="Ready">E Gatshme</option>
+                    
                     </select>
 
                     <select id="filter-developer-sq" class="px-4 py-3 rounded text-xs uppercase tracking-wider">
                         <option value="">Të gjithë Zhvilluesit</option>
-                        <option value="Emaar">EMAAR</option>
-                        <option value="Damac">DAMAC</option>
-                        <option value="Meraas">MERAAS</option>
-                        <option value="Nakheel">NAKHEEL</option>
+                    
                     </select>
                 </div>
                 <div id="filter-count-sq" class="text-center mt-4 text-xs uppercase tracking-widest text-[#5E6E7E]"></div>
@@ -488,6 +482,19 @@
     <script>
         // Icons initialisieren
         lucide.createIcons();
+
+        // Mobile menu toggle
+        (function () {
+            const header = document.querySelector('header');
+            const toggle = document.getElementById('menu-toggle');
+            if (!header || !toggle) return;
+            function setOpen(open) {
+                header.classList.toggle('menu-open', open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            toggle.addEventListener('click', function () { setOpen(!header.classList.contains('menu-open')); });
+            window.addEventListener('resize', function () { if (window.innerWidth >= 768) setOpen(false); });
+        })();
 
         // Sticky header shrink on scroll
         (function () {
@@ -598,43 +605,74 @@
             }
         }
 
-        // Helper: Extract bedroom number from string like "1 Bed" → 1
-        function extractBedroomNumber(bedroomsString) {
-            if (typeof bedroomsString === 'number') {
-                return bedroomsString;
-            }
-            if (!bedroomsString || bedroomsString === 'N/A') {
-                return 1; // Default
-            }
-            const match = bedroomsString.match(/(\d+)/);
-            return match ? parseInt(match[1]) : 1;
+        // ---------- Filter data (derived from projects.json, so filters always match the real projects) ----------
+        // Area name from the location text, e.g. "Meydan District 11, Mohammed Bin Rashid City, Dubai" -> "Meydan"
+        function deriveRegion(location) {
+            if (!location) return 'Dubai';
+            return location.split(',')[0].trim().replace(/\s+District\s+\d+$/i, '');
         }
 
-        // Helper: Map location to region code
-        function mapLocationToRegion(location) {
-            if (!location) return 'downtown'; // Default
+        // Short developer name, e.g. "Emaar Properties" -> "Emaar", "Binghatti Developers" -> "Binghatti"
+        function developerShortName(name) {
+            if (!name) return 'Unknown';
+            return name.replace(/\s+(Real Estate Development|Properties|Developers?|Developments?|Group|Holding)$/i, '').trim();
+        }
 
-            const locationLower = location.toLowerCase();
+        // Bedroom range from the property types, e.g. "Studio - 2 Bedroom Apartments" -> {min: 0, max: 2}
+        function parseBedroomRange(text) {
+            const s = (text || '').toLowerCase();
+            let m = s.match(/(studio|\d+)\s*[-–]\s*(\d+)\s*(?:bed|br)/);
+            if (m) return { min: m[1] === 'studio' ? 0 : parseInt(m[1]), max: parseInt(m[2]) };
+            m = s.match(/(\d+)\s*(?:bed|br)/);
+            if (m) return { min: parseInt(m[1]), max: parseInt(m[1]) };
+            if (s.includes('studio')) return { min: 0, max: 0 };
+            return { min: 0, max: 99 }; // unknown: do not hide the project
+        }
 
-            // Priority mapping based on keywords
-            if (locationLower.includes('palm jumeirah') || locationLower.includes('palm')) {
-                return 'palm';
+        const PRICE_BUCKET_VALUES = ['0-250000', '250000-500000', '500000-1000000', '1000000-3000000', '3000000-1000000000000'];
+        const FILTER_LABELS = {
+            en: {
+                prices: ['Under €250k', '€250k – €500k', '€500k – €1M', '€1M – €3M', 'Over €3M'],
+                status: { 'Off-Plan': 'Off-Plan', 'Under Construction': 'Under Construction', 'Ready': 'Ready' }
+            },
+            de: {
+                prices: ['Unter 250.000 €', '250.000 – 500.000 €', '500.000 – 1 Mio. €', '1 – 3 Mio. €', 'Über 3 Mio. €'],
+                status: { 'Off-Plan': 'Off-Plan', 'Under Construction': 'Im Bau', 'Ready': 'Fertiggestellt' }
+            },
+            sq: {
+                prices: ['Nën 250.000 €', '250.000 – 500.000 €', '500.000 – 1 Mio €', '1 – 3 Mio €', 'Mbi 3 Mio €'],
+                status: { 'Off-Plan': 'Off-Plan', 'Under Construction': 'Në Ndërtim', 'Ready': 'E Gatshme' }
             }
-            if (locationLower.includes('marina')) {
-                return 'marina';
-            }
-            if (locationLower.includes('downtown')) {
-                return 'downtown';
-            }
-            if (locationLower.includes('business bay') || locationLower.includes('business')) {
-                return 'business';
-            }
-            if (locationLower.includes('creek')) {
-                return 'creek';
-            }
+        };
 
-            // Default fallback
-            return 'downtown';
+        // Keeps the first "All ..." option and replaces the rest
+        function fillSelectOptions(select, options) {
+            while (select.options.length > 1) select.remove(1);
+            options.forEach(o => select.add(new Option(o.label, o.value)));
+        }
+
+        // Builds region / developer / price / status options for one language from the loaded projects
+        function buildFilterOptions(lang) {
+            const data = loadedProjectsData[lang] || [];
+            const labels = FILTER_LABELS[lang];
+            const uniqueSorted = (arr) => [...new Set(arr)].sort((a, b) => a.localeCompare(b));
+
+            fillSelectOptions(document.getElementById(`filter-region-${lang}`),
+                uniqueSorted(data.map(p => p.region)).map(r => ({ value: r, label: r })));
+            fillSelectOptions(document.getElementById(`filter-developer-${lang}`),
+                uniqueSorted(data.map(p => p.developerKey)).map(d => ({ value: d, label: d })));
+            fillSelectOptions(document.getElementById(`filter-price-${lang}`),
+                PRICE_BUCKET_VALUES.map((v, i) => ({ value: v, label: labels.prices[i] })));
+
+            // Status filter only makes sense if there is more than one status
+            const statuses = uniqueSorted(data.map(p => p.status));
+            const statusSelect = document.getElementById(`filter-status-${lang}`);
+            fillSelectOptions(statusSelect, statuses.map(st => ({ value: st, label: labels.status[st] || st })));
+            statusSelect.style.display = statuses.length > 1 ? '' : 'none';
+
+            const grid = statusSelect.parentElement;
+            const visible = Array.from(grid.children).filter(el => el.style.display !== 'none').length;
+            grid.style.setProperty('--filter-cols', visible);
         }
 
         // Helper: Map status to expected values
@@ -696,12 +734,15 @@
                 title: title,
                 location: location,
                 price: scrapedProject.price || 'Price on Request',
-                bedrooms: extractBedroomNumber(scrapedProject.bedrooms),
+                bedMin: parseBedroomRange(scrapedProject.propertyTypes).min,
+                bedMax: parseBedroomRange(scrapedProject.propertyTypes).max,
+                priceEUR: Math.round((parseInt(scrapedProject.price) || 0) * 0.25),
                 status: mapStatus(scrapedProject.status),
                 description: description,
                 images: scrapedProject.images || [scrapedProject.image] || ['https://images.unsplash.com/photo-5125129177774080-9991f1c4c750?w=800&q=80'],
                 developer: normalizeDeveloper(scrapedProject.developer),
-                region: mapLocationToRegion(scrapedProject.location),
+                developerKey: developerShortName(scrapedProject.developer),
+                region: deriveRegion(scrapedProject.location),
                 whatsappText: `I'm interested in ${title}`,
                 bedroomLabel: bedroomLabels[lang] || 'BR'
             };
@@ -716,39 +757,26 @@
             };
         }
 
-        // Function to extract numeric price from string
-        function extractPrice(priceString) {
-            const match = priceString.match(/(\d+\.?\d*)/);
-            return match ? parseFloat(match[1]) : 0;
-        }
-
         // Function to filter projects
         function filterProjects(projects, lang) {
-            let filtered = projects;
+            return projects.filter(p => {
+                if (currentFilters.region && p.region !== currentFilters.region) return false;
 
-            if (currentFilters.region) {
-                filtered = filtered.filter(p => p.region === currentFilters.region);
-            }
+                if (currentFilters.price && p.priceEUR > 0) {
+                    const [low, high] = currentFilters.price.split('-').map(Number);
+                    if (p.priceEUR < low || p.priceEUR >= high) return false;
+                }
 
-            if (currentFilters.price) {
-                const minPrice = parseFloat(currentFilters.price);
-                filtered = filtered.filter(p => extractPrice(p.price) >= minPrice);
-            }
+                if (currentFilters.bedrooms !== '') {
+                    const n = parseInt(currentFilters.bedrooms);
+                    const fits = n >= 5 ? p.bedMax >= 5 : (n >= p.bedMin && n <= p.bedMax);
+                    if (!fits) return false;
+                }
 
-            if (currentFilters.bedrooms) {
-                const minBedrooms = parseInt(currentFilters.bedrooms);
-                filtered = filtered.filter(p => p.bedrooms >= minBedrooms);
-            }
-
-            if (currentFilters.status) {
-                filtered = filtered.filter(p => p.status === currentFilters.status);
-            }
-
-            if (currentFilters.developer) {
-                filtered = filtered.filter(p => p.developer === currentFilters.developer);
-            }
-
-            return filtered;
+                if (currentFilters.status && p.status !== currentFilters.status) return false;
+                if (currentFilters.developer && p.developerKey !== currentFilters.developer) return false;
+                return true;
+            });
         }
 
         // Function to update results count
@@ -795,7 +823,7 @@
                 const projectCard = `
                     <div class="project-card bg-[#F8F9FB] border border-[#DEE2E6] overflow-hidden group">
                         <div class="overflow-hidden h-64 relative">
-                            <img src="${(project.images && project.images[0]) || project.image || 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80'}" alt="${project.title}" class="w-full h-full object-cover">
+                            <img src="${(project.images && project.images[0]) || project.image || 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80'}" alt="${project.title}" loading="lazy" decoding="async" class="w-full h-full object-cover">
                         </div>
                         <div class="p-6">
                             <div class="text-xs uppercase tracking-widest text-[#5E6E7E] mb-2">${project.location}</div>
@@ -837,29 +865,14 @@
 
         // Function to setup filters for a language
         function setupFilters(lang) {
-            document.getElementById(`filter-region-${lang}`).addEventListener('change', function(e) {
-                currentFilters.region = e.target.value;
-                applyFilters(lang);
-            });
-
-            document.getElementById(`filter-price-${lang}`).addEventListener('change', function(e) {
-                currentFilters.price = e.target.value;
-                applyFilters(lang);
-            });
-
-            document.getElementById(`filter-bedrooms-${lang}`).addEventListener('change', function(e) {
-                currentFilters.bedrooms = e.target.value;
-                applyFilters(lang);
-            });
-
-            document.getElementById(`filter-status-${lang}`).addEventListener('change', function(e) {
-                currentFilters.status = e.target.value;
-                applyFilters(lang);
-            });
-
-            document.getElementById(`filter-developer-${lang}`).addEventListener('change', function(e) {
-                currentFilters.developer = e.target.value;
-                applyFilters(lang);
+            ['region', 'price', 'bedrooms', 'status', 'developer'].forEach(key => {
+                const select = document.getElementById(`filter-${key}-${lang}`);
+                if (select.dataset.bound) return; // bind only once, even if the language is switched repeatedly
+                select.dataset.bound = '1';
+                select.addEventListener('change', function(e) {
+                    currentFilters[key] = e.target.value;
+                    applyFilters(lang);
+                });
             });
         }
 
@@ -913,6 +926,10 @@
                 status: '',
                 developer: ''
             };
+            ['en', 'de', 'sq'].forEach(l => ['region', 'price', 'bedrooms', 'status', 'developer'].forEach(k => {
+                const el = document.getElementById(`filter-${k}-${l}`);
+                if (el) el.value = '';
+            }));
 
             // Load projects for selected language
             setTimeout(async () => {
@@ -920,6 +937,7 @@
                     const scrapedProjects = await loadProjectsFromJSON();
                     if (scrapedProjects && scrapedProjects.length > 0) {
                         loadedProjectsData = createMultilingualProjects(scrapedProjects);
+                        buildFilterOptions(lang);
                         const totalCount = loadedProjectsData[lang].length;
                         renderProjects(loadedProjectsData[lang], lang, totalCount);
                     } else {
@@ -956,6 +974,29 @@
 
         // Check stored language on page load
         checkStoredLanguage();
+    </script>
+
+    <!-- WhatsApp -->
+    <a id="wa-float" class="wa-float" href="https://wa.me/971585261697" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+    <script>
+        // WhatsApp button: pre-filled message in the visitor's language
+        (function () {
+            const link = document.getElementById('wa-float');
+            if (!link) return;
+            const texts = {
+                sq: 'Përshëndetje Dren, jam i interesuar për prona në Dubai.',
+                de: 'Hallo Dren, ich interessiere mich für Immobilien in Dubai.',
+                en: 'Hello Dren, I am interested in properties in Dubai.'
+            };
+            function update() {
+                const l = localStorage.getItem('language_selected') || 'sq';
+                link.href = 'https://wa.me/971585261697?text=' + encodeURIComponent(texts[l] || texts.sq);
+            }
+            update();
+            link.addEventListener('click', update);
+        })();
     </script>
 </body>
 </html>

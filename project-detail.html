@@ -131,7 +131,9 @@
                 formSubmit: 'Submit Request',
                 formCancel: 'Cancel',
                 formSuccess: 'Thank you! We will contact you shortly.',
-                formRequired: 'Please fill out all fields.'
+                formRequired: 'Please fill out all fields.',
+                formError: 'Error submitting form. Please try again.',
+                formClose: 'Close'
             },
             de: {
                 backButton: 'ZURÜCK',
@@ -177,7 +179,9 @@
                 formSubmit: 'Anfrage Absenden',
                 formCancel: 'Abbrechen',
                 formSuccess: 'Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen.',
-                formRequired: 'Bitte füllen Sie alle Felder aus.'
+                formRequired: 'Bitte füllen Sie alle Felder aus.',
+                formError: 'Fehler beim Absenden. Bitte versuchen Sie es erneut.',
+                formClose: 'Schließen'
             },
             sq: {
                 backButton: 'KTHEHU',
@@ -223,7 +227,9 @@
                 formSubmit: 'Dërgo Kërkesën',
                 formCancel: 'Anulo',
                 formSuccess: 'Faleminderit! Do t\'ju kontaktojmë sa më shpejt.',
-                formRequired: 'Ju lutemi plotësoni të gjitha fushat.'
+                formRequired: 'Ju lutemi plotësoni të gjitha fushat.',
+                formError: 'Gabim në dërgim. Ju lutemi provoni përsëri.',
+                formClose: 'Mbyll'
             }
         };
 
@@ -259,13 +265,13 @@
             }
         }
 
-        function renderImageOrPlaceholder(imageUrl, altText, cssClasses = '') {
+        function renderImageOrPlaceholder(imageUrl, altText, cssClasses = '', eager = false) {
             if (imageUrl && imageUrl.includes('INSERT_')) {
                 return `<div class="${cssClasses} image-placeholder">
                     <span>Bitte Bild-URL<br>in JSON einfügen</span>
                 </div>`;
             }
-            return `<img src="${imageUrl}" alt="${altText}" class="${cssClasses} w-full h-full object-cover">`;
+            return `<img src="${imageUrl}" alt="${altText}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" class="${cssClasses} w-full h-full object-cover">`;
         }
 
         function renderProject(project) {
@@ -309,7 +315,7 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
                             <!-- Main Image (Left) -->
                             <div class="h-[400px] md:h-[600px] overflow-hidden rounded-lg">
-                                ${renderImageOrPlaceholder(mainImage, title, '')}
+                                ${renderImageOrPlaceholder(mainImage, title, '', true)}
                             </div>
 
                             <!-- Small Images Grid (Right) -->
@@ -415,14 +421,43 @@
 
         // Modal functions
         function openBrochureModal(projectTitle) {
+            resetBrochureModalState();
             document.getElementById('brochureModal').classList.remove('hidden');
             document.getElementById('modal-project-name').value = projectTitle;
             document.body.style.overflow = 'hidden';
         }
 
+        function showFormMessage(text) {
+            const el = document.getElementById('form-message');
+            el.textContent = text;
+            el.classList.remove('hidden');
+        }
+
+        function clearFormMessage() {
+            const el = document.getElementById('form-message');
+            el.textContent = '';
+            el.classList.add('hidden');
+        }
+
+        function showFormSuccess(text, closeLabel) {
+            document.getElementById('modal-header').classList.add('hidden');
+            document.getElementById('brochureForm').classList.add('hidden');
+            document.getElementById('form-success-text').textContent = text;
+            document.getElementById('form-success-close').textContent = closeLabel;
+            document.getElementById('form-success').classList.remove('hidden');
+        }
+
+        function resetBrochureModalState() {
+            clearFormMessage();
+            document.getElementById('modal-header').classList.remove('hidden');
+            document.getElementById('brochureForm').classList.remove('hidden');
+            document.getElementById('form-success').classList.add('hidden');
+        }
+
         function closeBrochureModal() {
             document.getElementById('brochureModal').classList.add('hidden');
             document.getElementById('brochureForm').reset();
+            resetBrochureModalState();
             document.body.style.overflow = 'auto';
         }
 
@@ -431,6 +466,7 @@
 
             const form = e.target;
             const formData = new FormData(form);
+            clearFormMessage();
 
             // Check if all fields are filled
             let allFilled = true;
@@ -442,7 +478,7 @@
             }
 
             if (!allFilled) {
-                alert(t.formRequired);
+                showFormMessage(t.formRequired);
                 return;
             }
 
@@ -461,7 +497,7 @@
                         Projekt: formData.get('Projekt'),
                         Name: formData.get('Name'),
                         Email: formData.get('Email'),
-                        Telefon: formData.get('Telefon'),
+                        Telefon: formData.get('Vorwahl') + ' ' + formData.get('Telefon'),
                         Immobilientyp: formData.get('Immobilientyp'),
                         Kaufzeitpunkt: formData.get('Kaufzeitpunkt'),
                         Budget: formData.get('Budget'),
@@ -472,15 +508,17 @@
                 const data = await response.json();
 
                 if (response.ok) {
-                    alert(t.formSuccess);
-                    closeBrochureModal();
+                    form.reset();
+                    submitButton.disabled = false;
+                    submitButton.textContent = t.formSubmit;
+                    showFormSuccess(t.formSuccess, t.formClose);
                 } else {
-                    alert('Error: ' + (data.message || 'Submission failed'));
+                    showFormMessage(t.formError);
                     submitButton.disabled = false;
                     submitButton.textContent = t.formSubmit;
                 }
             } catch (error) {
-                alert('Error submitting form: ' + error.message);
+                showFormMessage(t.formError);
                 submitButton.disabled = false;
                 submitButton.textContent = t.formSubmit;
             }
@@ -499,7 +537,7 @@
                 <button onclick="closeBrochureModal()" class="absolute top-4 right-4 text-[#45586A] hover:text-[#041C2C] text-2xl">&times;</button>
 
                 <!-- Header -->
-                <div class="mb-6">
+                <div class="mb-6" id="modal-header">
                     <h2 class="text-3xl font-bold mb-2 gold-text" id="modal-title"></h2>
                     <p class="text-[#45586A] text-sm" id="modal-subtitle"></p>
                 </div>
@@ -525,8 +563,60 @@
                     <!-- Phone -->
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-phone"></label>
-                        <input type="tel" name="Telefon" required
-                               class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                        <div class="flex gap-2">
+                            <select name="Vorwahl" required
+                                        class="w-[38%] bg-[#F8F9FB] border border-[#DEE2E6] rounded px-2 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                                    <option value="" disabled selected class="bg-[#F8F9FB]">Code</option>
+                                    <option value="+355" class="bg-[#F8F9FB]">🇦🇱 +355</option>
+                                    <option value="+383" class="bg-[#F8F9FB]">🇽🇰 +383</option>
+                                    <option value="+389" class="bg-[#F8F9FB]">🇲🇰 +389</option>
+                                    <option value="+382" class="bg-[#F8F9FB]">🇲🇪 +382</option>
+                                    <option value="+49" class="bg-[#F8F9FB]">🇩🇪 +49</option>
+                                    <option value="+43" class="bg-[#F8F9FB]">🇦🇹 +43</option>
+                                    <option value="+41" class="bg-[#F8F9FB]">🇨🇭 +41</option>
+                                    <option value="+971" class="bg-[#F8F9FB]">🇦🇪 +971</option>
+                                    <option value="+1" class="bg-[#F8F9FB]">🇺🇸 +1 (USA)</option>
+                                    <option value="+1" class="bg-[#F8F9FB]">🇨🇦 +1 (Kanada)</option>
+                                    <option value="+385" class="bg-[#F8F9FB]">🇭🇷 +385</option>
+                                    <option value="+386" class="bg-[#F8F9FB]">🇸🇮 +386</option>
+                                    <option value="+387" class="bg-[#F8F9FB]">🇧🇦 +387</option>
+                                    <option value="+381" class="bg-[#F8F9FB]">🇷🇸 +381</option>
+                                    <option value="+33" class="bg-[#F8F9FB]">🇫🇷 +33</option>
+                                    <option value="+32" class="bg-[#F8F9FB]">🇧🇪 +32</option>
+                                    <option value="+31" class="bg-[#F8F9FB]">🇳🇱 +31</option>
+                                    <option value="+352" class="bg-[#F8F9FB]">🇱🇺 +352</option>
+                                    <option value="+423" class="bg-[#F8F9FB]">🇱🇮 +423</option>
+                                    <option value="+377" class="bg-[#F8F9FB]">🇲🇨 +377</option>
+                                    <option value="+39" class="bg-[#F8F9FB]">🇮🇹 +39</option>
+                                    <option value="+34" class="bg-[#F8F9FB]">🇪🇸 +34</option>
+                                    <option value="+351" class="bg-[#F8F9FB]">🇵🇹 +351</option>
+                                    <option value="+30" class="bg-[#F8F9FB]">🇬🇷 +30</option>
+                                    <option value="+356" class="bg-[#F8F9FB]">🇲🇹 +356</option>
+                                    <option value="+378" class="bg-[#F8F9FB]">🇸🇲 +378</option>
+                                    <option value="+376" class="bg-[#F8F9FB]">🇦🇩 +376</option>
+                                    <option value="+45" class="bg-[#F8F9FB]">🇩🇰 +45</option>
+                                    <option value="+46" class="bg-[#F8F9FB]">🇸🇪 +46</option>
+                                    <option value="+47" class="bg-[#F8F9FB]">🇳🇴 +47</option>
+                                    <option value="+358" class="bg-[#F8F9FB]">🇫🇮 +358</option>
+                                    <option value="+354" class="bg-[#F8F9FB]">🇮🇸 +354</option>
+                                    <option value="+44" class="bg-[#F8F9FB]">🇬🇧 +44</option>
+                                    <option value="+353" class="bg-[#F8F9FB]">🇮🇪 +353</option>
+                                    <option value="+48" class="bg-[#F8F9FB]">🇵🇱 +48</option>
+                                    <option value="+420" class="bg-[#F8F9FB]">🇨🇿 +420</option>
+                                    <option value="+421" class="bg-[#F8F9FB]">🇸🇰 +421</option>
+                                    <option value="+36" class="bg-[#F8F9FB]">🇭🇺 +36</option>
+                                    <option value="+40" class="bg-[#F8F9FB]">🇷🇴 +40</option>
+                                    <option value="+359" class="bg-[#F8F9FB]">🇧🇬 +359</option>
+                                    <option value="+373" class="bg-[#F8F9FB]">🇲🇩 +373</option>
+                                    <option value="+380" class="bg-[#F8F9FB]">🇺🇦 +380</option>
+                                    <option value="+372" class="bg-[#F8F9FB]">🇪🇪 +372</option>
+                                    <option value="+371" class="bg-[#F8F9FB]">🇱🇻 +371</option>
+                                    <option value="+370" class="bg-[#F8F9FB]">🇱🇹 +370</option>
+                                    <option value="+90" class="bg-[#F8F9FB]">🇹🇷 +90</option>
+                                </select>
+                            <input type="tel" name="Telefon" required placeholder="69 123 4567"
+                                   class="w-[62%] bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                        </div>
                     </div>
 
                     <!-- Property Type -->
@@ -578,6 +668,8 @@
                         </select>
                     </div>
 
+                    <p id="form-message" role="alert" class="hidden text-sm rounded px-4 py-3 border bg-[#FDF3F2] text-[#9B2C2C] border-[#F3C9C5]"></p>
+
                     <!-- Buttons -->
                     <div class="flex gap-3 pt-4">
                         <button type="button" onclick="closeBrochureModal()"
@@ -588,6 +680,15 @@
                         </button>
                     </div>
                 </form>
+
+                <!-- Success state -->
+                <div id="form-success" class="hidden text-center py-8">
+                    <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#E7EEF3] text-[#34739D]">
+                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <p id="form-success-text" class="text-xl font-serif text-[#041C2C] mb-6"></p>
+                    <button type="button" onclick="closeBrochureModal()" id="form-success-close" class="bg-[#041C2C] hover:bg-[#0B3550] text-white px-8 py-3 rounded font-bold transition-all"></button>
+                </div>
             </div>
         </div>
     </div>

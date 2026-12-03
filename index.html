@@ -142,6 +142,29 @@
         .ecosystem-icon { color: #34739D !important; }
         .nav-active { background-color: rgba(52,115,157,0.10) !important; color: #34739D !important; }
 
+        /* Mobile menu */
+        .menu-toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; color: #041C2C; background: transparent; border: 1px solid #DEE2E6; cursor: pointer; }
+        .menu-toggle svg { width: 20px; height: 20px; }
+        .menu-toggle .menu-icon-close { display: none; }
+        header.menu-open .menu-toggle .menu-icon-open { display: none; }
+        header.menu-open .menu-toggle .menu-icon-close { display: block; }
+        @media (max-width: 767px) {
+            .menu-toggle { display: inline-flex; }
+            header .lang-nav { display: none !important; }
+            header.menu-open .lang-nav.active {
+                display: flex !important; flex-direction: column; align-items: stretch;
+                position: absolute; top: 100%; left: 0; right: 0;
+                background: rgba(255, 255, 255, 0.98); border-bottom: 1px solid #DEE2E6;
+                padding: 0.5rem 1.5rem 1rem; box-shadow: 0 12px 24px rgba(4, 28, 44, 0.08);
+            }
+            header.menu-open .lang-nav.active > * { margin-left: 0 !important; padding: 0.9rem 1rem; text-align: left; }
+        }
+
+        /* WhatsApp floating button */
+        .wa-float { position: fixed; right: 18px; bottom: 18px; z-index: 40; width: 56px; height: 56px; border-radius: 9999px; background: #25D366; color: #ffffff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(4, 28, 44, 0.22); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .wa-float:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px rgba(4, 28, 44, 0.28); }
+        .wa-float svg { width: 30px; height: 30px; }
+
         /* Sticky header shrink on scroll */
         header { transition: box-shadow 0.3s ease; }
         header > div { transition: padding 0.3s ease; }
@@ -192,6 +215,12 @@
                 <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projekte</a>
                 <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Udhëzues</a>
             </nav>
+
+            <!-- Mobile menu button -->
+            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+            </button>
         </div>
     </header>
 
@@ -210,6 +239,7 @@
                         Bridging Markets. <br />
                         <span class="text-[#34739D] italic">Building Legacies.</span>
                     </h1>
+                    <p class="text-[#041C2C] max-w-lg text-lg md:text-xl font-medium leading-snug mb-4 reveal delay-500">From an investor, for investors: Dubai real estate for buyers from Germany, Kosovo and Albania.</p>
                     <p class="text-[#45586A] max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
                         Raised with German discipline and an Albanian heart. With a transaction volume exceeding 9 figures, Dren Sefa offers sustainable investment strategies and long-term partnership within the Dubai real estate market.
                     </p>
@@ -283,7 +313,85 @@
                         </div>
                     </div>
                     <div class="reveal delay-300">
-                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop" alt="Dubai Architecture" class="w-full h-full object-cover rounded-lg" />
+                        <img src="images/dubai-skyline-night.jpg" loading="lazy" decoding="async" alt="Dubai Architecture" class="w-full h-full object-cover rounded-lg" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="py-16 border-t border-[#E7EEF3]">
+            <div class="container mx-auto px-6">
+                <div class="mb-12 reveal">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Services</h2>
+                    <div class="text-3xl md:text-4xl font-serif leading-tight">Everything from one source. <br /><span class="italic text-[#34739D]">Before and after the purchase.</span></div>
+                    <p class="text-[#45586A] font-light leading-relaxed mt-5 max-w-2xl">My team and I support you from the first idea to the handover of the keys, and beyond.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E7EEF3] border border-[#DEE2E6]">
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Purchase Advisory</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">We find the properties that fit your goals, run the numbers honestly, and tell you openly when a purchase does not make sense.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Property Management</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">We look after your property: maintenance, service charges, tenant changes and a local point of contact.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Rental</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">We let your property to vetted tenants, short or long term, at market-based rents.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Visa &amp; Residency</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">We guide you through investor visa and residency applications, including the Golden Visa where your investment qualifies.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Architecture &amp; Design</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Together with our architects and designers, we plan and shape your spaces, from the first concept to completion.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Renovation &amp; Fit-out</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Renovation, furnishing and fit-out from one team, so your property is ready to rent or to move in.</p>
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-3 bg-[#041C2C] p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6">
+                        <div class="text-[#A6BBC8] shrink-0"><svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.3em] text-[#A6BBC8] mb-2">From a certain investment level</div>
+                            <h3 class="text-2xl font-serif mb-2 text-white">Concierge Service</h3>
+                            <p class="text-[#C9D6DF] font-light leading-relaxed text-sm max-w-3xl">A personal point of contact who takes care of appointments, viewings and everything organizational for you.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="py-16 bg-[#F8F9FB] border-y border-[#E7EEF3]">
+            <div class="container mx-auto px-6">
+                <div class="mb-12 reveal">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Process</h2>
+                    <div class="text-3xl md:text-4xl font-serif leading-tight">In three steps <br /><span class="italic text-[#34739D]">to your property in Dubai.</span></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">01</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Initial consultation</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">We clarify goal, budget and timeline: rental income, personal use or asset protection? If a purchase does not make sense for you right now, we will say so openly.</p>
+                    </div>
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">02</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Selection &amp; due diligence</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">You receive a shortlist of suitable projects, with developer check, payment plan and an honest yield calculation. Viewing on site or by video.</p>
+                    </div>
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">03</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Purchase &amp; handover</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Reservation, purchase agreement and payment via a secured escrow account, registration with the Dubai Land Department. Afterwards we take over letting and management if you wish.</p>
                     </div>
                 </div>
             </div>
@@ -424,6 +532,7 @@
                         Märkte verbinden. <br />
                         <span class="text-[#34739D] italic">Werte schaffen.</span>
                     </h1>
+                    <p class="text-[#041C2C] max-w-lg text-lg md:text-xl font-medium leading-snug mb-4 reveal delay-500">Vom Investor für Investoren: Immobilien in Dubai für Anleger aus Deutschland, Kosovo und Albanien.</p>
                     <p class="text-[#45586A] max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
                         Aufgewachsen mit deutscher Disziplin, im Herzen Albaner. Mit einem Transaktionsvolumen im 9-stelligen Bereich bietet Dren Sefa nicht nur Immobilienzugang, sondern nachhaltige Investment-Strategien und langfristige Partnerschaft im Markt von Dubai.
                     </p>
@@ -497,7 +606,85 @@
                         </div>
                     </div>
                     <div class="reveal delay-300">
-                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800&auto=format&fit=crop" alt="Dubai Architektur" class="w-full h-full object-cover rounded-lg" />
+                        <img src="images/dubai-skyline-night.jpg" loading="lazy" decoding="async" alt="Dubai Architektur" class="w-full h-full object-cover rounded-lg" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="py-16 border-t border-[#E7EEF3]">
+            <div class="container mx-auto px-6">
+                <div class="mb-12 reveal">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Leistungen</h2>
+                    <div class="text-3xl md:text-4xl font-serif leading-tight">Alles aus einer Hand. <br /><span class="italic text-[#34739D]">Vor und nach dem Kauf.</span></div>
+                    <p class="text-[#45586A] font-light leading-relaxed mt-5 max-w-2xl">Mein Team und ich begleiten Sie von der ersten Idee bis zur Schlüsselübergabe und darüber hinaus.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E7EEF3] border border-[#DEE2E6]">
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Kaufberatung</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Wir finden die Objekte, die zu Ihrem Ziel passen, rechnen sie ehrlich durch und sagen es offen, wenn sich ein Kauf nicht lohnt.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Verwaltung</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Wir kümmern uns um Ihre Immobilie: Instandhaltung, Nebenkosten, Mieterwechsel und einen Ansprechpartner vor Ort.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Vermietung</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Wir vermieten Ihr Objekt an geprüfte Mieter, kurz- oder langfristig und zu marktgerechten Preisen.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Visa &amp; Aufenthalt</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Wir begleiten Sie durch die Anträge für Investoren-Visum und Aufenthaltsgenehmigung, inklusive Golden Visa, sofern Ihre Investition die Voraussetzungen erfüllt.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Architektur &amp; Design</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Gemeinsam mit unseren Architekten und Designern planen und gestalten wir Ihre Räume, vom ersten Entwurf bis zur Umsetzung.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Renovierung &amp; Ausbau</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Renovierung, Möblierung und Ausbau aus einem Team, damit Ihr Objekt vermietbar oder bezugsfertig ist.</p>
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-3 bg-[#041C2C] p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6">
+                        <div class="text-[#A6BBC8] shrink-0"><svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.3em] text-[#A6BBC8] mb-2">Ab einem bestimmten Investitionsvolumen</div>
+                            <h3 class="text-2xl font-serif mb-2 text-white">Concierge-Service</h3>
+                            <p class="text-[#C9D6DF] font-light leading-relaxed text-sm max-w-3xl">Ein persönlicher Ansprechpartner, der Termine, Besichtigungen und alles Organisatorische für Sie übernimmt.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="py-16 bg-[#F8F9FB] border-y border-[#E7EEF3]">
+            <div class="container mx-auto px-6">
+                <div class="mb-12 reveal">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Ablauf</h2>
+                    <div class="text-3xl md:text-4xl font-serif leading-tight">In drei Schritten <br /><span class="italic text-[#34739D]">zu Ihrer Immobilie in Dubai.</span></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">01</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Erstgespräch</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Wir klären Ziel, Budget und Zeitrahmen: Mieteinnahmen, Eigennutzung oder Vermögensschutz? Wenn ein Kauf für Sie gerade keinen Sinn ergibt, sagen wir das offen.</p>
+                    </div>
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">02</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Auswahl &amp; Prüfung</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Sie erhalten eine Auswahl passender Projekte, samt Entwickler-Check, Zahlungsplan und ehrlicher Renditerechnung. Besichtigung vor Ort oder per Video.</p>
+                    </div>
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">03</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Kauf &amp; Übergabe</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Reservierung, Kaufvertrag und Zahlung über ein gesichertes Escrow-Konto, Registrierung beim Dubai Land Department. Danach übernehmen wir auf Wunsch Vermietung und Verwaltung.</p>
                     </div>
                 </div>
             </div>
@@ -640,6 +827,7 @@
                         Duke bashkuar tregjet. <br />
                         <span class="text-[#34739D] italic">Duke ndërtuar trashëgimi.</span>
                     </h1>
+                    <p class="text-[#041C2C] max-w-lg text-lg md:text-xl font-medium leading-snug mb-4 reveal delay-500">Nga një investitor, për investitorë: patundshmëri në Dubai për blerës nga Gjermania, Kosova dhe Shqipëria.</p>
                     <p class="text-[#45586A] max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
                         I rritur me disiplinën gjermane dhe zemrën shqiptare. Me një volum transaksionesh që tejkalon 9 shifra, Dren Sefa ofron strategji investimi të qëndrueshme dhe partneritet afatgjatë për investitorët në tregun e Dubait.
                     </p>
@@ -713,7 +901,85 @@
                         </div>
                     </div>
                     <div class="reveal delay-300">
-                        <img src="images/dubai-skyline-night.jpg" alt="Arkitektura e Dubait" class="w-full h-full object-cover rounded-lg" />
+                        <img src="images/dubai-skyline-night.jpg" alt="Arkitektura e Dubait" loading="lazy" decoding="async" class="w-full h-full object-cover rounded-lg" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section class="py-16 border-t border-[#E7EEF3]">
+            <div class="container mx-auto px-6">
+                <div class="mb-12 reveal">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Shërbimet</h2>
+                    <div class="text-3xl md:text-4xl font-serif leading-tight">Gjithçka në një vend. <br /><span class="italic text-[#34739D]">Para dhe pas blerjes.</span></div>
+                    <p class="text-[#45586A] font-light leading-relaxed mt-5 max-w-2xl">Unë dhe ekipi im ju shoqërojmë nga ideja e parë deri te dorëzimi i çelësave, dhe më tej.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#E7EEF3] border border-[#DEE2E6]">
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Këshillim për Blerje</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Gjejmë patundshmëritë që përputhen me qëllimin tuaj, i llogarisim me ndershmëri dhe ju themi hapur kur një blerje nuk ia vlen.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Menaxhim i Pronës</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Kujdesemi për pronën tuaj: mirëmbajtjen, shpenzimet e përbashkëta, ndërrimin e qiramarrësve dhe një person kontakti në vend.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Dhënie me Qira</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Banesën ose pronën tuaj e japim me qira te qiramarrës të verifikuar, afatshkurtër ose afatgjatë, me çmime sipas tregut.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Viza &amp; Qëndrim</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Ju shoqërojmë në kërkesat për vizë investitori dhe leje qëndrimi, përfshirë Golden Visa kur investimi juaj i plotëson kushtet.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Arkitekturë &amp; Dizajn</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Së bashku me arkitektët dhe dizajnerët tanë planifikojmë dhe formësojmë hapësirat tuaja, nga koncepti i parë deri te realizimi.</p>
+                    </div>
+                    <div class="bg-white p-8 hover:bg-[#F8F9FB] transition-colors duration-500">
+                        <div class="mb-5 text-[#34739D]"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Rinovim &amp; Pajisje</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Rinovim, mobilim dhe pajisje të brendshme nga i njëjti ekip, që prona të jetë gati për qira ose për banim.</p>
+                    </div>
+                    <div class="md:col-span-2 lg:col-span-3 bg-[#041C2C] p-8 md:p-10 flex flex-col md:flex-row md:items-center gap-6">
+                        <div class="text-[#A6BBC8] shrink-0"><svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+                        <div>
+                            <div class="text-[10px] uppercase tracking-[0.3em] text-[#A6BBC8] mb-2">Nga një nivel i caktuar investimi</div>
+                            <h3 class="text-2xl font-serif mb-2 text-white">Shërbim Concierge</h3>
+                            <p class="text-[#C9D6DF] font-light leading-relaxed text-sm max-w-3xl">Një person kontakti personal që merr përsipër takimet, vizitat dhe gjithçka organizative për ju.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process -->
+        <section class="py-16 bg-[#F8F9FB] border-y border-[#E7EEF3]">
+            <div class="container mx-auto px-6">
+                <div class="mb-12 reveal">
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Procesi</h2>
+                    <div class="text-3xl md:text-4xl font-serif leading-tight">Në tre hapa <br /><span class="italic text-[#34739D]">drejt pronës tuaj në Dubai.</span></div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-8">
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">01</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Takimi i parë</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Sqarojmë qëllimin, buxhetin dhe afatin: të ardhura nga qiraja, përdorim personal apo mbrojtje e pasurisë? Nëse një blerje nuk ka kuptim për ju tani, ju e themi hapur.</p>
+                    </div>
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">02</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Përzgjedhja &amp; Kontrolli</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Merrni një përzgjedhje projektesh të përshtatshme, me kontroll të zhvilluesit, planin e pagesave dhe një llogaritje të ndershme të fitimit. Vizitë në vend ose me video.</p>
+                    </div>
+                    <div class="border-t border-[#CBD5DC] pt-6">
+                        <div class="text-4xl font-serif text-[#34739D] mb-4">03</div>
+                        <h3 class="text-xl font-serif mb-3 text-[#041C2C]">Blerja &amp; Dorëzimi</h3>
+                        <p class="text-[#45586A] font-light leading-relaxed text-sm">Rezervimi, kontrata e blerjes dhe pagesa përmes një llogarie escrow të sigurt, regjistrimi në Dubai Land Department. Pas kësaj, nëse dëshironi, marrim përsipër dhënien me qira dhe menaxhimin.</p>
                     </div>
                 </div>
             </div>
@@ -878,6 +1144,19 @@
         // Icons initialisieren
         lucide.createIcons();
 
+        // Mobile menu toggle
+        (function () {
+            const header = document.querySelector('header');
+            const toggle = document.getElementById('menu-toggle');
+            if (!header || !toggle) return;
+            function setOpen(open) {
+                header.classList.toggle('menu-open', open);
+                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            }
+            toggle.addEventListener('click', function () { setOpen(!header.classList.contains('menu-open')); });
+            window.addEventListener('resize', function () { if (window.innerWidth >= 768) setOpen(false); });
+        })();
+
         // Sticky header shrink on scroll
         (function () {
             const header = document.querySelector('header');
@@ -995,6 +1274,9 @@
         // Modal functions for Book a Call
         function openBookingModal() {
             updateModalLanguage();
+            resetBookingModalState();
+            const hdr = document.querySelector('header');
+            if (hdr) hdr.classList.remove('menu-open');
             document.getElementById('bookingModal').classList.remove('hidden');
             document.body.style.overflow = 'hidden';
         }
@@ -1004,9 +1286,37 @@
             el.outerHTML = `<div class="relative aspect-video rounded overflow-hidden"><iframe class="w-full h-full" src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0" title="Interview" frameborder="0" allow="accelerate-motion; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>`;
         }
 
+        function showFormMessage(text) {
+            const el = document.getElementById('form-message');
+            el.textContent = text;
+            el.classList.remove('hidden');
+        }
+
+        function clearFormMessage() {
+            const el = document.getElementById('form-message');
+            el.textContent = '';
+            el.classList.add('hidden');
+        }
+
+        function showFormSuccess(text, closeLabel) {
+            document.getElementById('modal-header').classList.add('hidden');
+            document.getElementById('bookingForm').classList.add('hidden');
+            document.getElementById('form-success-text').textContent = text;
+            document.getElementById('form-success-close').textContent = closeLabel;
+            document.getElementById('form-success').classList.remove('hidden');
+        }
+
+        function resetBookingModalState() {
+            clearFormMessage();
+            document.getElementById('modal-header').classList.remove('hidden');
+            document.getElementById('bookingForm').classList.remove('hidden');
+            document.getElementById('form-success').classList.add('hidden');
+        }
+
         function closeBookingModal() {
             document.getElementById('bookingModal').classList.add('hidden');
             document.getElementById('bookingForm').reset();
+            resetBookingModalState();
             document.body.style.overflow = 'auto';
         }
 
@@ -1024,21 +1334,25 @@
                 en: {
                     success: 'Thank you! We will contact you shortly.',
                     required: 'Please fill out all fields.',
-                    error: 'Error submitting form. Please try again.'
+                    error: 'Error submitting form. Please try again.',
+                    close: 'Close'
                 },
                 de: {
                     success: 'Vielen Dank! Wir melden uns schnellstmöglich bei Ihnen.',
                     required: 'Bitte füllen Sie alle Felder aus.',
-                    error: 'Fehler beim Absenden. Bitte versuchen Sie es erneut.'
+                    error: 'Fehler beim Absenden. Bitte versuchen Sie es erneut.',
+                    close: 'Schließen'
                 },
                 sq: {
                     success: 'Faleminderit! Do t\'ju kontaktojmë sa më shpejt.',
                     required: 'Ju lutemi plotësoni të gjitha fushat.',
-                    error: 'Gabim në dërgim. Ju lutemi provoni përsëri.'
+                    error: 'Gabim në dërgim. Ju lutemi provoni përsëri.',
+                    close: 'Mbyll'
                 }
             };
 
             const msg = messages[currentLang];
+            clearFormMessage();
 
             // Check if all fields are filled
             let allFilled = true;
@@ -1050,7 +1364,7 @@
             }
 
             if (!allFilled) {
-                alert(msg.required);
+                showFormMessage(msg.required);
                 return;
             }
 
@@ -1078,17 +1392,19 @@
                 });
 
                 if (response.ok) {
-                    alert(msg.success);
-                    closeBookingModal();
-                } else {
-                    alert(msg.error);
+                    form.reset();
                     submitButton.disabled = false;
-                    submitButton.textContent = currentLang === 'en' ? 'Submit' : currentLang === 'de' ? 'Absenden' : 'Dërgo';
+                    updateModalLanguage();
+                    showFormSuccess(msg.success, msg.close);
+                } else {
+                    showFormMessage(msg.error);
+                    submitButton.disabled = false;
+                    updateModalLanguage();
                 }
             } catch (error) {
-                alert(msg.error);
+                showFormMessage(msg.error);
                 submitButton.disabled = false;
-                submitButton.textContent = currentLang === 'en' ? 'Submit' : currentLang === 'de' ? 'Absenden' : 'Dërgo';
+                updateModalLanguage();
             }
         }
 
@@ -1220,7 +1536,7 @@
                 <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-[#45586A] hover:text-[#041C2C] text-2xl">&times;</button>
 
                 <!-- Header -->
-                <div class="mb-6">
+                <div class="mb-6" id="modal-header">
                     <h2 class="text-3xl font-bold mb-2 text-[#041C2C] font-serif" id="modal-title"></h2>
                     <p class="text-[#45586A] text-sm" id="modal-subtitle"></p>
                 </div>
@@ -1349,6 +1665,8 @@
                         </select>
                     </div>
 
+                    <p id="form-message" role="alert" class="hidden text-sm rounded px-4 py-3 border bg-[#FDF3F2] text-[#9B2C2C] border-[#F3C9C5]"></p>
+
                     <!-- Buttons -->
                     <div class="flex gap-3 pt-4">
                         <button type="button" onclick="closeBookingModal()"
@@ -1359,6 +1677,15 @@
                         </button>
                     </div>
                 </form>
+
+                <!-- Success state -->
+                <div id="form-success" class="hidden text-center py-8">
+                    <div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-[#E7EEF3] text-[#34739D]">
+                        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                    </div>
+                    <p id="form-success-text" class="text-xl font-serif text-[#041C2C] mb-6"></p>
+                    <button type="button" onclick="closeBookingModal()" id="form-success-close" class="bg-[#041C2C] hover:bg-[#0B3550] text-white px-8 py-3 rounded font-bold transition-all"></button>
+                </div>
             </div>
         </div>
     </div>
@@ -1369,6 +1696,29 @@
 
         // Update modal language on page load
         updateModalLanguage();
+    </script>
+
+    <!-- WhatsApp -->
+    <a id="wa-float" class="wa-float" href="https://wa.me/971585261697" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    </a>
+    <script>
+        // WhatsApp button: pre-filled message in the visitor's language
+        (function () {
+            const link = document.getElementById('wa-float');
+            if (!link) return;
+            const texts = {
+                sq: 'Përshëndetje Dren, jam i interesuar për prona në Dubai.',
+                de: 'Hallo Dren, ich interessiere mich für Immobilien in Dubai.',
+                en: 'Hello Dren, I am interested in properties in Dubai.'
+            };
+            function update() {
+                const l = localStorage.getItem('language_selected') || 'sq';
+                link.href = 'https://wa.me/971585261697?text=' + encodeURIComponent(texts[l] || texts.sq);
+            }
+            update();
+            link.addEventListener('click', update);
+        })();
     </script>
 </body>
 </html>
