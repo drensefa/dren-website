@@ -142,6 +142,12 @@
         .ecosystem-icon { color: #34739D !important; }
         .nav-active { background-color: rgba(52,115,157,0.10) !important; color: #34739D !important; }
 
+        /* Language reset button (back to language selection) */
+        .lang-reset { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E6E7E; padding: 6px 8px; border-radius: 6px; background: transparent; border: none; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
+        .lang-reset:hover { color: #041C2C; background-color: #E7EEF3; }
+        .lang-reset svg { width: 14px; height: 14px; }
+        @media (max-width: 359px) { header > div > a:first-child { font-size: 1.1rem; letter-spacing: 0.1em; } }
+
         /* Mobile menu */
         .menu-toggle { display: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 6px; color: #041C2C; background: transparent; border: 1px solid #DEE2E6; cursor: pointer; }
         .menu-toggle svg { width: 20px; height: 20px; }
@@ -196,31 +202,34 @@
             <a href="index.html" class="text-2xl md:text-3xl font-serif font-bold tracking-[0.15em] uppercase text-[#041C2C] hover:text-[#2A4254] transition-colors whitespace-nowrap">DREN SEFA</a>
 
             <!-- English Navigation -->
-            <nav id="nav-en" class="lang-nav items-center space-x-2 md:space-x-3">
+            <nav id="nav-en" class="lang-nav ml-auto items-center space-x-2 md:space-x-3">
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Home</span>
                 <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projects</a>
                 <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Guide</a>
             </nav>
 
             <!-- German Navigation -->
-            <nav id="nav-de" class="lang-nav items-center space-x-2 md:space-x-3">
+            <nav id="nav-de" class="lang-nav ml-auto items-center space-x-2 md:space-x-3">
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Startseite</span>
                 <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projekte</a>
                 <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Ratgeber</a>
             </nav>
 
             <!-- Albanian Navigation -->
-            <nav id="nav-sq" class="lang-nav active items-center space-x-2 md:space-x-3">
+            <nav id="nav-sq" class="lang-nav ml-auto active items-center space-x-2 md:space-x-3">
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Ballina</span>
                 <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projekte</a>
                 <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Udhëzues</a>
             </nav>
 
-            <!-- Mobile menu button -->
-            <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
-                <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
-                <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
-            </button>
+            <!-- Right side: language reset + mobile menu -->
+            <div class="flex items-center gap-1 ml-3">
+                <button id="lang-reset" class="lang-reset" type="button" title="Sprache ändern" aria-label="Sprache ändern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span id="lang-reset-code">SQ</span></button>
+                <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false">
+                    <svg class="menu-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                    <svg class="menu-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+                </button>
+            </div>
         </div>
     </header>
 
@@ -1180,6 +1189,27 @@
         // Icons initialisieren
         lucide.createIcons();
 
+        // Language reset: go back to the language selection on the first page
+        function updateLangResetLabel() {
+            const btn = document.getElementById('lang-reset');
+            if (!btn) return;
+            const l = localStorage.getItem('language_selected') || localStorage.getItem('sefaLanguage') || 'sq';
+            const titles = { sq: 'Ndrysho gjuhën', de: 'Sprache ändern', en: 'Change language' };
+            document.getElementById('lang-reset-code').textContent = l.toUpperCase();
+            btn.title = titles[l] || titles.sq;
+            btn.setAttribute('aria-label', btn.title);
+        }
+        function goToLanguageSelection() {
+            localStorage.removeItem('language_selected');
+            localStorage.removeItem('sefaLanguage');
+            window.location.href = 'index.html';
+        }
+        (function () {
+            const btn = document.getElementById('lang-reset');
+            if (btn) btn.addEventListener('click', goToLanguageSelection);
+            updateLangResetLabel();
+        })();
+
         // Mobile menu toggle
         (function () {
             const header = document.querySelector('header');
@@ -1254,6 +1284,7 @@
 
             // Save language to localStorage
             localStorage.setItem('language_selected', lang);
+            updateLangResetLabel();
 
             if (skipAnimation) {
                 // Immediately hide splash without animation

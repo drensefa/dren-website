@@ -44,6 +44,12 @@
             padding: 1rem;
         }
 
+        /* Language reset button (back to language selection) */
+        .lang-reset { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #5E6E7E; padding: 6px 8px; border-radius: 6px; background: transparent; border: none; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease; }
+        .lang-reset:hover { color: #041C2C; background-color: #E7EEF3; }
+        .lang-reset svg { width: 14px; height: 14px; }
+        @media (max-width: 359px) { nav.fixed > div > a:first-child { font-size: 1.1rem; letter-spacing: 0.1em; } }
+
         /* Sticky header shrink on scroll */
         nav.fixed { transition: box-shadow 0.3s ease; }
         nav.fixed > div { transition: height 0.3s ease; }
@@ -57,7 +63,10 @@
     <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#DEE2E6]">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="index.html" class="text-2xl font-bold tracking-tighter">DREN SEFA</a>
-            <a href="projects.html" class="text-sm tracking-widest hover:text-[#34739D] transition-colors" id="back-link">ZURÜCK</a>
+            <div class="flex items-center gap-4">
+                <a href="projects.html" class="text-sm tracking-widest hover:text-[#34739D] transition-colors" id="back-link">ZURÜCK</a>
+                <button id="lang-reset" class="lang-reset" type="button" title="Sprache ändern" aria-label="Sprache ändern"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span id="lang-reset-code">SQ</span></button>
+            </div>
         </div>
     </nav>
 
@@ -236,6 +245,20 @@
         const t = translations[lang];
 
         document.getElementById('back-link').textContent = t.backButton;
+        // Language reset: back to the language selection on the first page
+        (function () {
+            const btn = document.getElementById('lang-reset');
+            if (!btn) return;
+            const titles = { sq: 'Ndrysho gjuhën', de: 'Sprache ändern', en: 'Change language' };
+            document.getElementById('lang-reset-code').textContent = lang.toUpperCase();
+            btn.title = titles[lang] || titles.sq;
+            btn.setAttribute('aria-label', btn.title);
+            btn.addEventListener('click', function () {
+                localStorage.removeItem('language_selected');
+                localStorage.removeItem('sefaLanguage');
+                window.location.href = 'index.html';
+            });
+        })();
         document.getElementById('footer-text').textContent = t.footerText;
         document.documentElement.lang = lang;
 
