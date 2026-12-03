@@ -22,10 +22,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { background-color: #050505; color: #ffffff; font-family: 'Inter', sans-serif; }
+        body { background-color: #FFFFFF; color: #041C2C; font-family: 'Inter', sans-serif; }
         h1, h2, h3 { font-family: 'Playfair Display', serif; }
-        .gold-text { color: #D4AF37; }
-        .loader { border-top-color: #D4AF37; animation: spinner 1.5s linear infinite; }
+        .gold-text { color: #34739D; }
+        .loader { border-top-color: #34739D; animation: spinner 1.5s linear infinite; }
         @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         .sticky-sidebar {
@@ -34,11 +34,11 @@
         }
 
         .image-placeholder {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            background: linear-gradient(135deg, #EEF3F7 0%, #E7EEF3 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: #666;
+            color: #6A7886;
             font-size: 0.75rem;
             text-align: center;
             padding: 1rem;
@@ -47,28 +47,17 @@
         /* Sticky header shrink on scroll */
         nav.fixed { transition: box-shadow 0.3s ease; }
         nav.fixed > div { transition: height 0.3s ease; }
-        nav.fixed.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        nav.fixed.scrolled { box-shadow: 0 10px 30px rgba(4,28,44,0.10); }
         nav.fixed.scrolled > div { height: 4rem; }
 
-        /* Grain / noise overlay */
-        .grain-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.035;
-            mix-blend-mode: overlay;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
-    <div class="grain-overlay"></div>
-
-    <nav class="fixed w-full z-50 bg-black/90 backdrop-blur-md border-b border-white/10">
+    
+    <nav class="fixed w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#DEE2E6]">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <a href="index.html" class="text-2xl font-bold tracking-tighter">DREN SEFA</a>
-            <a href="projects.html" class="text-sm tracking-widest hover:text-[#D4AF37] transition-colors" id="back-link">ZURÜCK</a>
+            <a href="projects.html" class="text-sm tracking-widest hover:text-[#34739D] transition-colors" id="back-link">ZURÜCK</a>
         </div>
     </nav>
 
@@ -78,9 +67,9 @@
         </div>
     </div>
 
-    <footer class="border-t border-white/10 py-12 bg-black">
+    <footer class="border-t border-[#DEE2E6] py-12 bg-[#F8F9FB]">
         <div class="max-w-7xl mx-auto px-6 text-center">
-            <p class="text-gray-500 text-sm" id="footer-text">Luxury Real Estate Dubai</p>
+            <p class="text-[#5E6E7E] text-sm" id="footer-text">Luxury Real Estate Dubai</p>
         </div>
     </footer>
 
@@ -306,11 +295,11 @@
 
             container.innerHTML = `
                 <!-- Bento Grid Hero -->
-                <div class="relative w-full bg-[#050505] pt-8 pb-16">
+                <div class="relative w-full bg-white pt-8 pb-16">
                     <div class="max-w-7xl mx-auto px-6">
                         <!-- Breadcrumb -->
                         <div class="mb-6">
-                            <span class="text-[#D4AF37] tracking-widest text-xs uppercase">${location}</span>
+                            <span class="text-[#34739D] tracking-widest text-xs uppercase">${location}</span>
                         </div>
 
                         <!-- Title -->
@@ -343,35 +332,35 @@
                             <!-- Overview Description -->
                             <div>
                                 <h3 class="text-2xl font-bold mb-4 gold-text">${t.overview}</h3>
-                                <p class="text-gray-300 leading-relaxed text-lg">${description}</p>
+                                <p class="text-[#2A4254] leading-relaxed text-lg">${description}</p>
                             </div>
 
                             <!-- Info Cards Grid -->
                             <div class="grid md:grid-cols-2 gap-6">
                                 ${project.paymentPlan ? `
-                                <div class="bg-white/5 p-6 rounded-lg border border-white/10">
-                                    <div class="text-xs text-gray-500 uppercase tracking-wider mb-3">${t.paymentPlan}</div>
-                                    <div class="text-white text-lg font-medium">${project.paymentPlan}</div>
-                                    <div class="text-gray-400 text-sm mt-2">${lang === 'de' ? 'Anzahlung/Bauzeit/Übergabe' : lang === 'sq' ? 'Avans/Ndërtim/Dorëzim' : 'Down/Construction/Handover'}</div>
+                                <div class="bg-[#F8F9FB] p-6 rounded-lg border border-[#DEE2E6]">
+                                    <div class="text-xs text-[#5E6E7E] uppercase tracking-wider mb-3">${t.paymentPlan}</div>
+                                    <div class="text-[#041C2C] text-lg font-medium">${project.paymentPlan}</div>
+                                    <div class="text-[#45586A] text-sm mt-2">${lang === 'de' ? 'Anzahlung/Bauzeit/Übergabe' : lang === 'sq' ? 'Avans/Ndërtim/Dorëzim' : 'Down/Construction/Handover'}</div>
                                 </div>
                                 ` : ''}
 
                                 ${project.propertyTypes ? `
-                                <div class="bg-white/5 p-6 rounded-lg border border-white/10">
-                                    <div class="text-xs text-gray-500 uppercase tracking-wider mb-3">${t.propertyTypes}</div>
-                                    <div class="text-white text-base font-medium leading-relaxed">${project.propertyTypes}</div>
+                                <div class="bg-[#F8F9FB] p-6 rounded-lg border border-[#DEE2E6]">
+                                    <div class="text-xs text-[#5E6E7E] uppercase tracking-wider mb-3">${t.propertyTypes}</div>
+                                    <div class="text-[#041C2C] text-base font-medium leading-relaxed">${project.propertyTypes}</div>
                                 </div>
                                 ` : ''}
                             </div>
 
                             <!-- Amenities -->
                             ${project.amenities_en || project.amenities_de || project.amenities_sq ? `
-                            <div class="bg-white/5 p-6 rounded-lg border border-white/10">
-                                <div class="text-xs text-gray-500 uppercase tracking-wider mb-4">${t.amenities}</div>
-                                <div class="text-white text-base leading-relaxed">
-                                    ${lang === 'de' && project.amenities_de ? project.amenities_de.split('|').map(item => `<span class="inline-block bg-white/10 px-3 py-1 rounded mr-2 mb-2 text-sm">${item.trim()}</span>`).join('') :
-                                      lang === 'sq' && project.amenities_sq ? project.amenities_sq.split('|').map(item => `<span class="inline-block bg-white/10 px-3 py-1 rounded mr-2 mb-2 text-sm">${item.trim()}</span>`).join('') :
-                                      project.amenities_en ? project.amenities_en.split('|').map(item => `<span class="inline-block bg-white/10 px-3 py-1 rounded mr-2 mb-2 text-sm">${item.trim()}</span>`).join('') : ''}
+                            <div class="bg-[#F8F9FB] p-6 rounded-lg border border-[#DEE2E6]">
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-wider mb-4">${t.amenities}</div>
+                                <div class="text-[#041C2C] text-base leading-relaxed">
+                                    ${lang === 'de' && project.amenities_de ? project.amenities_de.split('|').map(item => `<span class="inline-block bg-[#E7EEF3] px-3 py-1 rounded mr-2 mb-2 text-sm">${item.trim()}</span>`).join('') :
+                                      lang === 'sq' && project.amenities_sq ? project.amenities_sq.split('|').map(item => `<span class="inline-block bg-[#E7EEF3] px-3 py-1 rounded mr-2 mb-2 text-sm">${item.trim()}</span>`).join('') :
+                                      project.amenities_en ? project.amenities_en.split('|').map(item => `<span class="inline-block bg-[#E7EEF3] px-3 py-1 rounded mr-2 mb-2 text-sm">${item.trim()}</span>`).join('') : ''}
                                 </div>
                             </div>
                             ` : ''}
@@ -379,27 +368,27 @@
 
                         <!-- Sticky Sidebar (Right - 1 column) -->
                         <div class="md:col-span-1">
-                            <div class="sticky-sidebar bg-white/5 p-8 rounded-lg border border-white/10">
+                            <div class="sticky-sidebar bg-[#F8F9FB] p-8 rounded-lg border border-[#DEE2E6]">
                                 <!-- Price -->
-                                <div class="mb-6 pb-6 border-b border-white/10">
-                                    <div class="text-sm text-gray-500 mb-2">${t.pricePrefix}</div>
-                                    <div class="text-3xl font-bold text-white mb-1">${priceEUR} €</div>
-                                    <div class="text-gray-400 text-sm">(~ ${priceAED} AED)</div>
+                                <div class="mb-6 pb-6 border-b border-[#DEE2E6]">
+                                    <div class="text-sm text-[#5E6E7E] mb-2">${t.pricePrefix}</div>
+                                    <div class="text-3xl font-bold text-[#041C2C] mb-1">${priceEUR} €</div>
+                                    <div class="text-[#45586A] text-sm">(~ ${priceAED} AED)</div>
                                 </div>
 
                                 <!-- Info Grid -->
-                                <div class="space-y-4 mb-6 pb-6 border-b border-white/10">
+                                <div class="space-y-4 mb-6 pb-6 border-b border-[#DEE2E6]">
                                     <div>
-                                        <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">${t.developer}</div>
-                                        <div class="text-white font-medium">${project.developer || 'N/A'}</div>
+                                        <div class="text-xs text-[#5E6E7E] uppercase tracking-wider mb-1">${t.developer}</div>
+                                        <div class="text-[#041C2C] font-medium">${project.developer || 'N/A'}</div>
                                     </div>
                                     <div>
-                                        <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">${t.status}</div>
-                                        <div class="text-white font-medium">${project.status || t.offPlan}</div>
+                                        <div class="text-xs text-[#5E6E7E] uppercase tracking-wider mb-1">${t.status}</div>
+                                        <div class="text-[#041C2C] font-medium">${project.status || t.offPlan}</div>
                                     </div>
                                     <div>
-                                        <div class="text-xs text-gray-500 uppercase tracking-wider mb-1">${t.handover}</div>
-                                        <div class="text-white font-medium">${project.handover || 'TBA'}</div>
+                                        <div class="text-xs text-[#5E6E7E] uppercase tracking-wider mb-1">${t.handover}</div>
+                                        <div class="text-[#041C2C] font-medium">${project.handover || 'TBA'}</div>
                                     </div>
                                 </div>
 
@@ -411,7 +400,7 @@
                                         ${t.whatsappButton}
                                     </a>
                                     <button onclick="openBrochureModal('${title}')"
-                                       class="block w-full bg-white/10 hover:bg-white/20 text-white text-center py-4 rounded font-medium transition-all border border-white/20 hover:border-white/30 text-sm uppercase tracking-wider">
+                                       class="block w-full bg-[#E7EEF3] hover:bg-[#DCE6EE] text-[#041C2C] text-center py-4 rounded font-medium transition-all border border-[#CBD5DC] hover:border-[#A6BBC8] text-sm uppercase tracking-wider">
                                         ${t.brochureButton}
                                     </button>
                                 </div>
@@ -501,18 +490,18 @@
     <!-- Brochure Request Modal -->
     <div id="brochureModal" class="hidden fixed inset-0 z-50 overflow-y-auto">
         <!-- Backdrop -->
-        <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="closeBrochureModal()"></div>
+        <div class="fixed inset-0 bg-[#041C2C]/60 backdrop-blur-sm" onclick="closeBrochureModal()"></div>
 
         <!-- Modal Content -->
         <div class="flex min-h-screen items-center justify-center p-4">
-            <div class="relative bg-[#0a0a0a] border border-white/10 rounded-lg max-w-2xl w-full p-8 shadow-2xl">
+            <div class="relative bg-white border border-[#DEE2E6] rounded-lg max-w-2xl w-full p-8 shadow-2xl">
                 <!-- Close Button -->
-                <button onclick="closeBrochureModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">&times;</button>
+                <button onclick="closeBrochureModal()" class="absolute top-4 right-4 text-[#45586A] hover:text-[#041C2C] text-2xl">&times;</button>
 
                 <!-- Header -->
                 <div class="mb-6">
                     <h2 class="text-3xl font-bold mb-2 gold-text" id="modal-title"></h2>
-                    <p class="text-gray-400 text-sm" id="modal-subtitle"></p>
+                    <p class="text-[#45586A] text-sm" id="modal-subtitle"></p>
                 </div>
 
                 <!-- Form -->
@@ -523,32 +512,32 @@
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-name"></label>
                         <input type="text" name="Name" required
-                               class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
+                               class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
                     </div>
 
                     <!-- Email -->
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-email"></label>
                         <input type="email" name="Email" required
-                               class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
+                               class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
                     </div>
 
                     <!-- Phone -->
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-phone"></label>
                         <input type="tel" name="Telefon" required
-                               class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
+                               class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
                     </div>
 
                     <!-- Property Type -->
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-propertytype"></label>
                         <select name="Immobilientyp" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="Apartment" class="bg-[#0a0a0a]" id="opt-apartment"></option>
-                            <option value="Haus" class="bg-[#0a0a0a]" id="opt-house"></option>
-                            <option value="Beides" class="bg-[#0a0a0a]" id="opt-both"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="Apartment" class="bg-[#F8F9FB]" id="opt-apartment"></option>
+                            <option value="Haus" class="bg-[#F8F9FB]" id="opt-house"></option>
+                            <option value="Beides" class="bg-[#F8F9FB]" id="opt-both"></option>
                         </select>
                     </div>
 
@@ -556,11 +545,11 @@
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-timeline"></label>
                         <select name="Kaufzeitpunkt" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="0-1 Monat" class="bg-[#0a0a0a]" id="opt-timeline1"></option>
-                            <option value="1-3 Monate" class="bg-[#0a0a0a]" id="opt-timeline2"></option>
-                            <option value="Nur schauen" class="bg-[#0a0a0a]" id="opt-timeline3"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="0-1 Monat" class="bg-[#F8F9FB]" id="opt-timeline1"></option>
+                            <option value="1-3 Monate" class="bg-[#F8F9FB]" id="opt-timeline2"></option>
+                            <option value="Nur schauen" class="bg-[#F8F9FB]" id="opt-timeline3"></option>
                         </select>
                     </div>
 
@@ -568,13 +557,13 @@
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-budget"></label>
                         <select name="Budget" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="180k-300k" class="bg-[#0a0a0a]" id="opt-budget1"></option>
-                            <option value="300k-500k" class="bg-[#0a0a0a]" id="opt-budget2"></option>
-                            <option value="500k-800k" class="bg-[#0a0a0a]" id="opt-budget3"></option>
-                            <option value="800k-2M" class="bg-[#0a0a0a]" id="opt-budget4"></option>
-                            <option value="Über 2M" class="bg-[#0a0a0a]" id="opt-budget5"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="180k-300k" class="bg-[#F8F9FB]" id="opt-budget1"></option>
+                            <option value="300k-500k" class="bg-[#F8F9FB]" id="opt-budget2"></option>
+                            <option value="500k-800k" class="bg-[#F8F9FB]" id="opt-budget3"></option>
+                            <option value="800k-2M" class="bg-[#F8F9FB]" id="opt-budget4"></option>
+                            <option value="Über 2M" class="bg-[#F8F9FB]" id="opt-budget5"></option>
                         </select>
                     </div>
 
@@ -582,20 +571,20 @@
                     <div>
                         <label class="block text-sm font-medium mb-2" id="label-reason"></label>
                         <select name="Suchgrund" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-[#D4AF37] transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="Eigenbedarf" class="bg-[#0a0a0a]" id="opt-own"></option>
-                            <option value="Kapitalanlage" class="bg-[#0a0a0a]" id="opt-invest"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="Eigenbedarf" class="bg-[#F8F9FB]" id="opt-own"></option>
+                            <option value="Kapitalanlage" class="bg-[#F8F9FB]" id="opt-invest"></option>
                         </select>
                     </div>
 
                     <!-- Buttons -->
                     <div class="flex gap-3 pt-4">
                         <button type="button" onclick="closeBrochureModal()"
-                                class="flex-1 bg-white/5 hover:bg-white/10 text-white py-3 rounded font-medium transition-all border border-white/10" id="btn-cancel">
+                                class="flex-1 bg-[#F8F9FB] hover:bg-[#E7EEF3] text-[#041C2C] py-3 rounded font-medium transition-all border border-[#DEE2E6]" id="btn-cancel">
                         </button>
                         <button type="submit"
-                                class="flex-1 bg-[#D4AF37] hover:bg-[#C19B2B] text-black py-3 rounded font-bold transition-all" id="btn-submit">
+                                class="flex-1 bg-[#041C2C] hover:bg-[#0B3550] text-white py-3 rounded font-bold transition-all" id="btn-submit">
                         </button>
                     </div>
                 </form>

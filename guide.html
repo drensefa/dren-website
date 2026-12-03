@@ -25,28 +25,28 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        body { background-color: #050505; color: white; font-family: 'Inter', sans-serif; }
+        body { background-color: #FFFFFF; color: #041C2C; font-family: 'Inter', sans-serif; }
         .font-serif { font-family: 'Playfair Display', serif; }
         .content-section { display: none; }
         .content-section.active { display: block; }
-        .gold { color: #c9a227; }
-        .gold-bg { background-color: #c9a227; }
-        .gold-border { border-color: #c9a227; }
-        ::selection { background: white; color: black; }
+        .gold { color: #34739D; }
+        .gold-bg { background-color: #34739D; }
+        .gold-border { border-color: #34739D; }
+        ::selection { background: #34739D; color: #ffffff; }
 
         /* Modern Card Styles */
         .guide-card {
-            background: linear-gradient(145deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
-            border: 1px solid rgba(255,255,255,0.05);
+            background: linear-gradient(145deg, #FFFFFF 0%, #F8F9FB 100%);
+            border: 1px solid #E7EEF3;
             border-radius: 16px;
             padding: 2rem;
             margin-bottom: 1.5rem;
             transition: all 0.3s ease;
         }
         .guide-card:hover {
-            border-color: rgba(201, 162, 39, 0.3);
+            border-color: rgba(52, 115, 157, 0.3);
             transform: translateY(-2px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            box-shadow: 0 20px 40px rgba(4,28,44,0.10);
         }
 
         /* Section Number Badge */
@@ -56,25 +56,25 @@
             justify-content: center;
             width: 32px;
             height: 32px;
-            background: linear-gradient(135deg, #c9a227 0%, #a88620 100%);
+            background: linear-gradient(135deg, #34739D 0%, #285B7E 100%);
             border-radius: 8px;
             font-size: 14px;
             font-weight: 600;
-            color: #050505;
+            color: #FFFFFF;
             margin-right: 12px;
             flex-shrink: 0;
         }
 
         /* Accordion FAQ */
         .faq-item {
-            border: 1px solid rgba(255,255,255,0.08);
+            border: 1px solid #DEE2E6;
             border-radius: 12px;
             margin-bottom: 12px;
             overflow: hidden;
             transition: all 0.3s ease;
         }
         .faq-item:hover {
-            border-color: rgba(201, 162, 39, 0.3);
+            border-color: rgba(52, 115, 157, 0.3);
         }
         .faq-question {
             padding: 1.25rem;
@@ -82,11 +82,11 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(255,255,255,0.02);
+            background: rgba(4, 28, 44, 0.03);
             transition: all 0.3s ease;
         }
         .faq-question:hover {
-            background: rgba(255,255,255,0.05);
+            background: rgba(4, 28, 44, 0.06);
         }
         .faq-answer {
             max-height: 0;
@@ -103,13 +103,13 @@
         }
         .faq-icon {
             transition: transform 0.3s ease;
-            color: #c9a227;
+            color: #34739D;
         }
 
         /* Highlight Box */
         .highlight-box {
-            background: linear-gradient(135deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.05) 100%);
-            border-left: 3px solid #c9a227;
+            background: linear-gradient(135deg, rgba(52, 115, 157, 0.1) 0%, rgba(52, 115, 157, 0.05) 100%);
+            border-left: 3px solid #34739D;
             border-radius: 0 12px 12px 0;
             padding: 1.5rem;
             margin: 1.5rem 0;
@@ -123,15 +123,15 @@
             margin: 1.5rem 0;
         }
         .stat-item {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(4, 28, 44, 0.04);
+            border: 1px solid #DEE2E6;
             border-radius: 12px;
             padding: 1.25rem;
             text-align: center;
             transition: all 0.3s ease;
         }
         .stat-item:hover {
-            border-color: #c9a227;
+            border-color: #34739D;
             transform: scale(1.02);
         }
 
@@ -141,7 +141,7 @@
             align-items: flex-start;
             gap: 12px;
             padding: 0.75rem 0;
-            border-bottom: 1px solid rgba(255,255,255,0.05);
+            border-bottom: 1px solid #E7EEF3;
         }
         .check-list li:last-child {
             border-bottom: none;
@@ -149,7 +149,7 @@
         .check-icon {
             width: 20px;
             height: 20px;
-            background: linear-gradient(135deg, #c9a227 0%, #a88620 100%);
+            background: linear-gradient(135deg, #34739D 0%, #285B7E 100%);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -171,7 +171,7 @@
 
         /* Hero Gradient */
         .hero-gradient {
-            background: radial-gradient(ellipse at top, rgba(201, 162, 39, 0.1) 0%, transparent 50%);
+            background: radial-gradient(ellipse at top, rgba(52, 115, 157, 0.1) 0%, transparent 50%);
         }
 
         /* Language Navigation - hidden by default */
@@ -181,50 +181,39 @@
         /* Sticky header shrink on scroll */
         header { transition: box-shadow 0.3s ease; }
         header > div { transition: padding 0.3s ease; }
-        header.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        header.scrolled { box-shadow: 0 10px 30px rgba(4,28,44,0.10); }
         header.scrolled > div { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 
         /* Gold accent */
-        .nav-active { background-color: rgba(212,175,55,0.12) !important; color: #D4AF37 !important; }
+        .nav-active { background-color: rgba(52,115,157,0.10) !important; color: #34739D !important; }
 
-        /* Grain / noise overlay */
-        .grain-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.035;
-            mix-blend-mode: overlay;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
     </style>
 </head>
 <body>
-    <div class="grain-overlay"></div>
-
+    
     <!-- UNIFIED HEADER -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-[#050505]/95 backdrop-blur-md border-b border-white/10">
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#DEE2E6]">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl md:text-3xl font-serif font-bold tracking-[0.15em] uppercase text-white hover:text-gray-300 transition-colors">SEFA.</a>
+            <a href="index.html" class="text-2xl md:text-3xl font-serif font-bold tracking-[0.15em] uppercase text-[#041C2C] hover:text-[#2A4254] transition-colors">SEFA.</a>
 
             <!-- Albanian Navigation -->
             <nav id="nav-sq" class="lang-nav active items-center space-x-2 md:space-x-3">
-                <a href="index.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Ballina</a>
-                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Projekte</a>
+                <a href="index.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Ballina</a>
+                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projekte</a>
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Udhëzues</span>
             </nav>
 
             <!-- German Navigation -->
             <nav id="nav-de" class="lang-nav items-center space-x-2 md:space-x-3">
-                <a href="index.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Startseite</a>
-                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Projekte</a>
+                <a href="index.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Startseite</a>
+                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projekte</a>
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Ratgeber</span>
             </nav>
 
             <!-- English Navigation -->
             <nav id="nav-en" class="lang-nav items-center space-x-2 md:space-x-3">
-                <a href="index.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Home</a>
-                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Projects</a>
+                <a href="index.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Home</a>
+                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projects</a>
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Guide</span>
             </nav>
         </div>
@@ -234,9 +223,9 @@
     <div id="content-sq" class="content-section active">
         <div class="hero-gradient pt-20">
             <div class="container mx-auto px-6 py-16 max-w-4xl text-center">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] mb-4">Udhëzues Investimi</p>
-                <h1 class="text-4xl md:text-6xl font-serif mb-6">Udhëzues i Plotë për <br><span class="italic text-[#D4AF37]">Investime në Dubai</span></h1>
-                <p class="text-gray-400 max-w-2xl mx-auto">Gjithçka që duhet të dini për të investuar me sukses në tregun e pasurive të paluajtshme në Dubai.</p>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-[#34739D] mb-4">Udhëzues Investimi</p>
+                <h1 class="text-4xl md:text-6xl font-serif mb-6">Udhëzues i Plotë për <br><span class="italic text-[#34739D]">Investime në Dubai</span></h1>
+                <p class="text-[#45586A] max-w-2xl mx-auto">Gjithçka që duhet të dini për të investuar me sukses në tregun e pasurive të paluajtshme në Dubai.</p>
             </div>
         </div>
 
@@ -247,13 +236,13 @@
                     <span class="section-badge">1</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Hyrje – Pse Dubai është vendi më i mirë për të investuar?</h3>
-                        <p class="text-gray-400 mb-6">Dubai është një nga destinacionet më të njohura për investime në pasuri të paluajtshme në botë. Jo vetëm që ofron pa tatime mbi të ardhurat nga qiraja dhe fitimi kapital, por ka gjithashtu një treg stabil, rritje të shpejtë të vlerës së pronave dhe kërkesë të lartë për qira.</p>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Tatime Zero mbi qiranë dhe mbi shitjen e pronës</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Qiratë paguhen një vit paraprakisht, pa vonesa nga qiramarrësit</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Tregu i rregulluar nga qeveria, duke garantuar siguri maksimale</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rritja e vlerës mesatarisht 10-15% në vit</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Mundësi për vizë rezidente përmes investimit</span></li>
+                        <p class="text-[#45586A] mb-6">Dubai është një nga destinacionet më të njohura për investime në pasuri të paluajtshme në botë. Jo vetëm që ofron pa tatime mbi të ardhurat nga qiraja dhe fitimi kapital, por ka gjithashtu një treg stabil, rritje të shpejtë të vlerës së pronave dhe kërkesë të lartë për qira.</p>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Tatime Zero mbi qiranë dhe mbi shitjen e pronës</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Qiratë paguhen një vit paraprakisht, pa vonesa nga qiramarrësit</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Tregu i rregulluar nga qeveria, duke garantuar siguri maksimale</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rritja e vlerës mesatarisht 10-15% në vit</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Mundësi për vizë rezidente përmes investimit</span></li>
                         </ul>
                     </div>
                 </div>
@@ -264,11 +253,11 @@
                     <span class="section-badge">2</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Pse të investosh me mua?</h3>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Punoj në një nga Top 3 agjencitë më të mëdha në Dubai, me mbi 400 bashkëpunëtorë</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ekskluzivisht për shqiptarët! E kuptoj mentalitetin dhe kërkesat e komunitetit tonë</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>I lindur në Gjermani, kam studiuar ekonomi, flas rrjedhshëm shqip, gjermanisht dhe anglisht</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Vetë investitor me prona në Gjermani, Kosovë dhe Dubai</span></li>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Punoj në një nga Top 3 agjencitë më të mëdha në Dubai, me mbi 400 bashkëpunëtorë</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ekskluzivisht për shqiptarët! E kuptoj mentalitetin dhe kërkesat e komunitetit tonë</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>I lindur në Gjermani, kam studiuar ekonomi, flas rrjedhshëm shqip, gjermanisht dhe anglisht</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Vetë investitor me prona në Gjermani, Kosovë dhe Dubai</span></li>
                         </ul>
                     </div>
                 </div>
@@ -279,17 +268,17 @@
                     <span class="section-badge">3</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Kush mund të investojë në Dubai?</h3>
-                        <p class="text-gray-400 mb-4">Çdo person nga çdo shtet i botës ka të drejtë të blejë prona në Dubai. Prona blihet në zonat Freehold – pronësi e përhershme pa afat kohor.</p>
+                        <p class="text-[#45586A] mb-4">Çdo person nga çdo shtet i botës ka të drejtë të blejë prona në Dubai. Prona blihet në zonat Freehold – pronësi e përhershme pa afat kohor.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-3">Vizat e Rezidencës për Investitorët</p>
+                            <p class="text-[#041C2C] font-semibold mb-3">Vizat e Rezidencës për Investitorët</p>
                             <div class="stats-grid">
                                 <div class="stat-item">
                                     <div class="text-2xl font-serif gold">2 Vjet</div>
-                                    <div class="text-xs text-gray-500 mt-1">mbi 190.000€</div>
+                                    <div class="text-xs text-[#5E6E7E] mt-1">mbi 190.000€</div>
                                 </div>
                                 <div class="stat-item">
                                     <div class="text-2xl font-serif gold">10 Vjet</div>
-                                    <div class="text-xs text-gray-500 mt-1">Golden Visa 500.000€+</div>
+                                    <div class="text-xs text-[#5E6E7E] mt-1">Golden Visa 500.000€+</div>
                                 </div>
                             </div>
                         </div>
@@ -302,10 +291,10 @@
                     <span class="section-badge">4</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Siguria – Dubai Land Department & Escrow Account</h3>
-                        <p class="text-gray-400 mb-4">Investimet janë 100% të mbrojtura nga qeveria përmes Dubai Land Department (DLD) dhe RERA.</p>
+                        <p class="text-[#45586A] mb-4">Investimet janë 100% të mbrojtura nga qeveria përmes Dubai Land Department (DLD) dhe RERA.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-2">Çfarë është Escrow Account?</p>
-                            <p class="text-gray-400 text-sm">Një llogari e mbrojtur bankare ku fondet nuk mund të preken nga zhvilluesi deri në përfundimin e fazave të ndërtimit. Nëse projekti nuk përfundon, investitori ka të drejtë për rimbursim.</p>
+                            <p class="text-[#041C2C] font-semibold mb-2">Çfarë është Escrow Account?</p>
+                            <p class="text-[#45586A] text-sm">Një llogari e mbrojtur bankare ku fondet nuk mund të preken nga zhvilluesi deri në përfundimin e fazave të ndërtimit. Nëse projekti nuk përfundon, investitori ka të drejtë për rimbursim.</p>
                         </div>
                     </div>
                 </div>
@@ -317,17 +306,17 @@
                     <div>
                         <h3 class="text-xl font-serif mb-4">Rreziqet dhe Si Minimizohen</h3>
                         <div class="space-y-4">
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">📊</div>
-                                <div><span class="text-white">Luhatjet e tregut:</span> <span class="text-gray-400">Dubai ka pasur rritje të vazhdueshme afatgjatë historikisht.</span></div>
+                                <div><span class="text-[#041C2C]">Luhatjet e tregut:</span> <span class="text-[#45586A]">Dubai ka pasur rritje të vazhdueshme afatgjatë historikisht.</span></div>
                             </div>
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">🏗️</div>
-                                <div><span class="text-white">Vonesa në ndërtim:</span> <span class="text-gray-400">Mbrojtje përmes sistemit Escrow.</span></div>
+                                <div><span class="text-[#041C2C]">Vonesa në ndërtim:</span> <span class="text-[#45586A]">Mbrojtje përmes sistemit Escrow.</span></div>
                             </div>
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">💱</div>
-                                <div><span class="text-white">Rreziku i monedhës:</span> <span class="text-gray-400">AED është i lidhur me USD (kurs fiks).</span></div>
+                                <div><span class="text-[#041C2C]">Rreziku i monedhës:</span> <span class="text-[#45586A]">AED është i lidhur me USD (kurs fiks).</span></div>
                             </div>
                         </div>
                     </div>
@@ -342,22 +331,22 @@
                         <div class="stats-grid">
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">180k€</div>
-                                <div class="text-xs text-gray-500 mt-1">Investimi Minimal</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">Investimi Minimal</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">4%</div>
-                                <div class="text-xs text-gray-500 mt-1">DLD Tax (njëherë)</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">DLD Tax (njëherë)</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">24%</div>
-                                <div class="text-xs text-gray-500 mt-1">Pagesë Fillestare</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">Pagesë Fillestare</div>
                             </div>
                         </div>
-                        <div class="mt-6 p-4 bg-white/[0.02] rounded-lg">
-                            <p class="text-sm text-gray-500 mb-2">Shembuj për 24% pagesë fillestare:</p>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">180.000€</span><span class="text-white">→ 43.200€</span></div>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">250.000€</span><span class="text-white">→ 60.000€</span></div>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">500.000€</span><span class="text-white">→ 120.000€</span></div>
+                        <div class="mt-6 p-4 bg-[#F8F9FB] rounded-lg">
+                            <p class="text-sm text-[#5E6E7E] mb-2">Shembuj për 24% pagesë fillestare:</p>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">180.000€</span><span class="text-[#041C2C]">→ 43.200€</span></div>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">250.000€</span><span class="text-[#041C2C]">→ 60.000€</span></div>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">500.000€</span><span class="text-[#041C2C]">→ 120.000€</span></div>
                         </div>
                     </div>
                 </div>
@@ -368,18 +357,18 @@
                     <span class="section-badge">7</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Rendiment Vjetor – 8% ± Net (pa tatim)</h3>
-                        <p class="text-gray-400 mb-4">Të ardhurat nga qiraja janë pa asnjë tatim në Dubai. Qiratë paguhen një herë në vit paraprakisht.</p>
+                        <p class="text-[#45586A] mb-4">Të ardhurat nga qiraja janë pa asnjë tatim në Dubai. Qiratë paguhen një herë në vit paraprakisht.</p>
                         <div class="stats-grid">
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">180k€</div>
+                                <div class="text-lg font-serif text-[#041C2C]">180k€</div>
                                 <div class="text-xl font-serif gold">≈14.400€/vit</div>
                             </div>
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">250k€</div>
+                                <div class="text-lg font-serif text-[#041C2C]">250k€</div>
                                 <div class="text-xl font-serif gold">≈20.000€/vit</div>
                             </div>
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">500k€</div>
+                                <div class="text-lg font-serif text-[#041C2C]">500k€</div>
                                 <div class="text-xl font-serif gold">≈40.000€/vit</div>
                             </div>
                         </div>
@@ -395,22 +384,22 @@
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">Studio</div>
+                                <div class="text-sm text-[#45586A]">Studio</div>
                                 <div class="text-lg font-serif gold">180k€+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">1 Dhomë</div>
+                                <div class="text-sm text-[#45586A]">1 Dhomë</div>
                                 <div class="text-lg font-serif gold">240k€+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">2 Dhoma</div>
+                                <div class="text-sm text-[#45586A]">2 Dhoma</div>
                                 <div class="text-lg font-serif gold">450k€+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">3 Dhoma</div>
+                                <div class="text-sm text-[#45586A]">3 Dhoma</div>
                                 <div class="text-lg font-serif gold">750k€+</div>
                             </div>
                         </div>
@@ -418,27 +407,27 @@
                 </div>
             </div>
 
-            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(201, 162, 39, 0.08) 0%, rgba(201, 162, 39, 0.02) 100%);">
+            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(52, 115, 157, 0.08) 0%, rgba(52, 115, 157, 0.02) 100%);">
                 <div class="flex items-start">
                     <span class="section-badge">9</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Shembull Investimi të Suksesshëm</h3>
-                        <p class="text-gray-400 mb-4">Apartament në JVC për 180.000€, 12 muaj pas përfundimit.</p>
+                        <p class="text-[#45586A] mb-4">Apartament në JVC për 180.000€, 12 muaj pas përfundimit.</p>
                         <div class="grid md:grid-cols-3 gap-4 mb-4">
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Rritja e Vlerës</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Rritja e Vlerës</div>
                                 <div class="text-2xl font-serif gold">+40.000€</div>
                             </div>
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Qiraja</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Qiraja</div>
                                 <div class="text-2xl font-serif gold">+14.400€</div>
                             </div>
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Fitimi Total</div>
-                                <div class="text-2xl font-serif text-white">54.400€</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Fitimi Total</div>
+                                <div class="text-2xl font-serif text-[#041C2C]">54.400€</div>
                             </div>
                         </div>
-                        <p class="text-center text-sm text-gray-500">100% pa tatim</p>
+                        <p class="text-center text-sm text-[#5E6E7E]">100% pa tatim</p>
                     </div>
                 </div>
             </div>
@@ -449,13 +438,13 @@
                     <div>
                         <h3 class="text-xl font-serif mb-4">Opsionet e Pagesës</h3>
                         <div class="grid md:grid-cols-2 gap-4">
-                            <div class="p-4 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">On-Handover</p>
-                                <p class="text-gray-400 text-sm">Pagesat kryesore bëhen para ose në momentin e dorëzimit.</p>
+                            <div class="p-4 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">On-Handover</p>
+                                <p class="text-[#45586A] text-sm">Pagesat kryesore bëhen para ose në momentin e dorëzimit.</p>
                             </div>
-                            <div class="p-4 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">Post-Handover</p>
-                                <p class="text-gray-400 text-sm">Një pjesë gjatë ndërtimit, pjesa tjetër pas dorëzimit.</p>
+                            <div class="p-4 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">Post-Handover</p>
+                                <p class="text-[#45586A] text-sm">Një pjesë gjatë ndërtimit, pjesa tjetër pas dorëzimit.</p>
                             </div>
                         </div>
                     </div>
@@ -470,29 +459,29 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="border-b border-white/10">
-                                        <th class="text-left py-3 text-gray-500">Plan</th>
-                                        <th class="text-center py-3 text-gray-500">Fillestare</th>
-                                        <th class="text-center py-3 text-gray-500">Ndërtim</th>
-                                        <th class="text-center py-3 text-gray-500">Dorëzim</th>
+                                    <tr class="border-b border-[#DEE2E6]">
+                                        <th class="text-left py-3 text-[#5E6E7E]">Plan</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Fillestare</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Ndërtim</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Dorëzim</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="border-b border-white/5">
-                                        <td class="py-3 text-white">On-Handover</td>
-                                        <td class="py-3 text-center text-gray-400">72.000€</td>
-                                        <td class="py-3 text-center text-gray-400">108.000€</td>
+                                    <tr class="border-b border-[#E7EEF3]">
+                                        <td class="py-3 text-[#041C2C]">On-Handover</td>
+                                        <td class="py-3 text-center text-[#45586A]">72.000€</td>
+                                        <td class="py-3 text-center text-[#45586A]">108.000€</td>
                                         <td class="py-3 text-center gold">120.000€</td>
                                     </tr>
                                     <tr>
-                                        <td class="py-3 text-white">Post-Handover</td>
-                                        <td class="py-3 text-center text-gray-400">72.000€</td>
-                                        <td class="py-3 text-center text-gray-400">123.000€</td>
+                                        <td class="py-3 text-[#041C2C]">Post-Handover</td>
+                                        <td class="py-3 text-center text-[#45586A]">72.000€</td>
+                                        <td class="py-3 text-center text-[#45586A]">123.000€</td>
                                         <td class="py-3 text-center gold">105.000€*</td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <p class="text-xs text-gray-600 mt-2">*Pas dorëzimit</p>
+                            <p class="text-xs text-[#6A7886] mt-2">*Pas dorëzimit</p>
                         </div>
                     </div>
                 </div>
@@ -503,10 +492,10 @@
                     <span class="section-badge">12</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Ekskluziviteti dhe EOI</h3>
-                        <p class="text-gray-400 mb-4">Disa projekte nuk janë të disponueshme për të gjithë – shiten vetëm për investitorë të zgjedhur. Ne kemi qasje në të gjitha projektet më të mira.</p>
+                        <p class="text-[#45586A] mb-4">Disa projekte nuk janë të disponueshme për të gjithë – shiten vetëm për investitorë të zgjedhur. Ne kemi qasje në të gjitha projektet më të mira.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-2">EOI (Expression of Interest)</p>
-                            <p class="text-gray-400 text-sm">Pagesë e rimbursueshme (50.000€ – 125.000€) për të rezervuar një njësi përpara lançimit. Nëse nuk bleni, paratë kthehen të plota.</p>
+                            <p class="text-[#041C2C] font-semibold mb-2">EOI (Expression of Interest)</p>
+                            <p class="text-[#45586A] text-sm">Pagesë e rimbursueshme (50.000€ – 125.000€) për të rezervuar një njësi përpara lançimit. Nëse nuk bleni, paratë kthehen të plota.</p>
                         </div>
                     </div>
                 </div>
@@ -520,13 +509,13 @@
                         <div class="grid md:grid-cols-2 gap-4">
                             <div class="p-5 border border-gold/30 rounded-lg bg-gold/5">
                                 <p class="gold font-semibold mb-2">A Areas – nga 450.000€</p>
-                                <p class="text-gray-400 text-sm mb-3">Downtown, Dubai Islands, Business Bay, Dubai Hills, Sobha Hartland II</p>
-                                <p class="text-xs text-gray-500">Rritje më e shpejtë e vlerës</p>
+                                <p class="text-[#45586A] text-sm mb-3">Downtown, Dubai Islands, Business Bay, Dubai Hills, Sobha Hartland II</p>
+                                <p class="text-xs text-[#5E6E7E]">Rritje më e shpejtë e vlerës</p>
                             </div>
-                            <div class="p-5 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">B Areas – nga 180.000€</p>
-                                <p class="text-gray-400 text-sm mb-3">JVC, JVT, Dubai Land, Production City</p>
-                                <p class="text-xs text-gray-500">Më të qëndrueshme për qira afatgjata</p>
+                            <div class="p-5 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">B Areas – nga 180.000€</p>
+                                <p class="text-[#45586A] text-sm mb-3">JVC, JVT, Dubai Land, Production City</p>
+                                <p class="text-xs text-[#5E6E7E]">Më të qëndrueshme për qira afatgjata</p>
                             </div>
                         </div>
                     </div>
@@ -538,7 +527,7 @@
                     <span class="section-badge">14</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Prona pranë Detit</h3>
-                        <p class="text-gray-400">Plazhi në Dubai është i kufizuar – investim i zgjuar! Prona pranë detit ka përfitim më të lartë nga Airbnb. Me mbi 500.000€ mund të blini apartamente në bregdet ose vila.</p>
+                        <p class="text-[#45586A]">Plazhi në Dubai është i kufizuar – investim i zgjuar! Prona pranë detit ka përfitim më të lartë nga Airbnb. Me mbi 500.000€ mund të blini apartamente në bregdet ose vila.</p>
                     </div>
                 </div>
             </div>
@@ -548,11 +537,11 @@
                     <span class="section-badge">15</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Investimi në Vila</h3>
-                        <p class="text-gray-400 mb-4">Vilat – trendi i ri i investimeve në Dubai!</p>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Nga 600.000€ në Damac Hills, Arabian Ranches, The Valley</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rritje më e shpejtë – toka është e kufizuar</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Hapësirë e gjelbër, privatësi dhe qetësi</span></li>
+                        <p class="text-[#45586A] mb-4">Vilat – trendi i ri i investimeve në Dubai!</p>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Nga 600.000€ në Damac Hills, Arabian Ranches, The Valley</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rritje më e shpejtë – toka është e kufizuar</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Hapësirë e gjelbër, privatësi dhe qetësi</span></li>
                         </ul>
                     </div>
                 </div>
@@ -566,24 +555,24 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="border-b border-white/10">
-                                        <th class="text-left py-3 text-gray-500"></th>
+                                    <tr class="border-b border-[#DEE2E6]">
+                                        <th class="text-left py-3 text-[#5E6E7E]"></th>
                                         <th class="text-center py-3 gold">Dubai</th>
-                                        <th class="text-center py-3 text-gray-500">Evropa</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Evropa</th>
                                     </tr>
                                 </thead>
-                                <tbody class="text-gray-400">
-                                    <tr class="border-b border-white/5">
+                                <tbody class="text-[#45586A]">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Tatim mbi Qiranë</td>
                                         <td class="py-3 text-center gold font-semibold">0%</td>
                                         <td class="py-3 text-center">20-45%</td>
                                     </tr>
-                                    <tr class="border-b border-white/5">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Rritja e Vlerës</td>
                                         <td class="py-3 text-center gold font-semibold">10-15%/vit</td>
                                         <td class="py-3 text-center">3-5%/vit</td>
                                     </tr>
-                                    <tr class="border-b border-white/5">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Capital Gains Tax</td>
                                         <td class="py-3 text-center gold font-semibold">0%</td>
                                         <td class="py-3 text-center">deri 30%</td>
@@ -609,101 +598,101 @@
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A mund të blej si shqiptar nga diaspora?</span>
+                                <span class="text-[#041C2C]">A mund të blej si shqiptar nga diaspora?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Po, çdo person nga çdo shtet ka të drejtë të blejë prona në Dubai.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Po, çdo person nga çdo shtet ka të drejtë të blejë prona në Dubai.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Çfarë dokumentesh duhen?</span>
+                                <span class="text-[#041C2C]">Çfarë dokumentesh duhen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Pasaportë e vlefshme, adresa, numri i telefonit, E-Mail, pagesa fillestare + 4% DLD Tax.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Pasaportë e vlefshme, adresa, numri i telefonit, E-Mail, pagesa fillestare + 4% DLD Tax.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Sa kohë zgjat procesi?</span>
+                                <span class="text-[#041C2C]">Sa kohë zgjat procesi?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Për Off-Plan: 7–14 ditë. Për prona gati: 2–4 javë.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Për Off-Plan: 7–14 ditë. Për prona gati: 2–4 javë.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A duhet të jem prezent në Dubai?</span>
+                                <span class="text-[#041C2C]">A duhet të jem prezent në Dubai?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Jo – gjithçka mund të bëhet në menyrë digjitale.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Jo – gjithçka mund të bëhet në menyrë digjitale.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A mund të shes përpara ndërtimit?</span>
+                                <span class="text-[#041C2C]">A mund të shes përpara ndërtimit?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Po, pas 30–40% të pagesave.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Po, pas 30–40% të pagesave.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A ka tatim mbi fitimin?</span>
+                                <span class="text-[#041C2C]">A ka tatim mbi fitimin?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Jo, Dubai nuk ka capital gains tax – fitimi është 100% i yti.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Jo, Dubai nuk ka capital gains tax – fitimi është 100% i yti.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A mund të përdor Airbnb?</span>
+                                <span class="text-[#041C2C]">A mund të përdor Airbnb?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Po, por duhet licencë nga DTCM.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Po, por duhet licencë nga DTCM.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A jam pronar për gjithmonë?</span>
+                                <span class="text-[#041C2C]">A jam pronar për gjithmonë?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Po, në zonat Freehold je pronar për gjithmonë (jo 99 vjet).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Po, në zonat Freehold je pronar për gjithmonë (jo 99 vjet).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A paguaj komision kur blej Off-Plan?</span>
+                                <span class="text-[#041C2C]">A paguaj komision kur blej Off-Plan?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Jo, për Off-Plan nuk ka komision për blerësin.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Jo, për Off-Plan nuk ka komision për blerësin.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">A mund të nxjerr paratë nga Dubai?</span>
+                                <span class="text-[#041C2C]">A mund të nxjerr paratë nga Dubai?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Po, fitimi mund të transferohet lirisht jashtë UAE.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Po, fitimi mund të transferohet lirisht jashtë UAE.</div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- CONCLUSION -->
-            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.03) 100%); border-color: rgba(201, 162, 39, 0.3);">
+            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(52, 115, 157, 0.1) 0%, rgba(52, 115, 157, 0.03) 100%); border-color: rgba(52, 115, 157, 0.3);">
                 <div class="flex items-start">
                     <span class="section-badge">18</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Përfundim – Pse Tani?</h3>
-                        <p class="text-gray-400 mb-6">Investimi në Dubai është strategji për rritje financiare, të ardhura pasive dhe siguri afatgjatë.</p>
-                        <ul class="check-list text-gray-400 mb-6">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rendiment 8%+ në vit, pa tatim</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Qiratë paguhen 1 vit paraprakisht</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Vizë rezidente mbi 190.000€</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Escrow Account garanton sigurinë</span></li>
+                        <p class="text-[#45586A] mb-6">Investimi në Dubai është strategji për rritje financiare, të ardhura pasive dhe siguri afatgjatë.</p>
+                        <ul class="check-list text-[#45586A] mb-6">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rendiment 8%+ në vit, pa tatim</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Qiratë paguhen 1 vit paraprakisht</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Vizë rezidente mbi 190.000€</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Escrow Account garanton sigurinë</span></li>
                         </ul>
-                        <p class="text-xs text-gray-600 italic">Disclaimer: Shifrat bazohen në mesatare historike dhe nuk garantojnë performancën e ardhshme.</p>
+                        <p class="text-xs text-[#6A7886] italic">Disclaimer: Shifrat bazohen në mesatare historike dhe nuk garantojnë performancën e ardhshme.</p>
                     </div>
                 </div>
             </div>
@@ -715,9 +704,9 @@
     <div id="content-de" class="content-section">
         <div class="hero-gradient pt-20">
             <div class="container mx-auto px-6 py-16 max-w-4xl text-center">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] mb-4">Investment Guide</p>
-                <h1 class="text-4xl md:text-6xl font-serif mb-6">Vollständiger Ratgeber für <br><span class="italic text-[#D4AF37]">Investitionen in Dubai</span></h1>
-                <p class="text-gray-400 max-w-2xl mx-auto">Alles, was Sie wissen müssen, um erfolgreich in den Dubai Immobilienmarkt zu investieren.</p>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-[#34739D] mb-4">Investment Guide</p>
+                <h1 class="text-4xl md:text-6xl font-serif mb-6">Vollständiger Ratgeber für <br><span class="italic text-[#34739D]">Investitionen in Dubai</span></h1>
+                <p class="text-[#45586A] max-w-2xl mx-auto">Alles, was Sie wissen müssen, um erfolgreich in den Dubai Immobilienmarkt zu investieren.</p>
             </div>
         </div>
 
@@ -728,13 +717,13 @@
                     <span class="section-badge">1</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Einleitung – Warum ist Dubai der beste Ort zum Investieren?</h3>
-                        <p class="text-gray-400 mb-6">Dubai ist eines der weltweit bekanntesten Ziele für Immobilieninvestitionen. Es bietet nicht nur keine Steuern auf Mieteinnahmen und Kapitalgewinne, sondern auch einen stabilen Markt, schnelles Wertwachstum und hohe Mietnachfrage.</p>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Null Steuern auf Miete und Immobilienverkauf</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Mieten werden ein Jahr im Voraus bezahlt, keine Zahlungsverzögerungen</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Staatlich regulierter Markt mit maximaler Sicherheit</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Durchschnittliches Wertwachstum von 10-15% pro Jahr</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Möglichkeit eines Aufenthaltsvisums durch Investition</span></li>
+                        <p class="text-[#45586A] mb-6">Dubai ist eines der weltweit bekanntesten Ziele für Immobilieninvestitionen. Es bietet nicht nur keine Steuern auf Mieteinnahmen und Kapitalgewinne, sondern auch einen stabilen Markt, schnelles Wertwachstum und hohe Mietnachfrage.</p>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Null Steuern auf Miete und Immobilienverkauf</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Mieten werden ein Jahr im Voraus bezahlt, keine Zahlungsverzögerungen</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Staatlich regulierter Markt mit maximaler Sicherheit</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Durchschnittliches Wertwachstum von 10-15% pro Jahr</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Möglichkeit eines Aufenthaltsvisums durch Investition</span></li>
                         </ul>
                     </div>
                 </div>
@@ -745,11 +734,11 @@
                     <span class="section-badge">2</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Warum mit mir investieren?</h3>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ich arbeite in einer der Top 3 größten Agenturen in Dubai, mit über 400 Mitarbeitern</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Exklusiv für die deutschsprachige Community! Ich verstehe die Mentalität und Anforderungen</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>In Deutschland geboren, Wirtschaft studiert, fließend Deutsch, Albanisch und Englisch</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Selbst Investor mit Immobilien in Deutschland, Kosovo und Dubai</span></li>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ich arbeite in einer der Top 3 größten Agenturen in Dubai, mit über 400 Mitarbeitern</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Exklusiv für die deutschsprachige Community! Ich verstehe die Mentalität und Anforderungen</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>In Deutschland geboren, Wirtschaft studiert, fließend Deutsch, Albanisch und Englisch</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Selbst Investor mit Immobilien in Deutschland, Kosovo und Dubai</span></li>
                         </ul>
                     </div>
                 </div>
@@ -760,17 +749,17 @@
                     <span class="section-badge">3</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Wer kann in Dubai investieren?</h3>
-                        <p class="text-gray-400 mb-4">Jede Person aus jedem Land der Welt hat das Recht, Immobilien in Dubai zu kaufen. Immobilien werden in Freehold-Zonen gekauft – dauerhaftes Eigentum ohne zeitliche Begrenzung.</p>
+                        <p class="text-[#45586A] mb-4">Jede Person aus jedem Land der Welt hat das Recht, Immobilien in Dubai zu kaufen. Immobilien werden in Freehold-Zonen gekauft – dauerhaftes Eigentum ohne zeitliche Begrenzung.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-3">Aufenthaltsvisa für Investoren</p>
+                            <p class="text-[#041C2C] font-semibold mb-3">Aufenthaltsvisa für Investoren</p>
                             <div class="stats-grid">
                                 <div class="stat-item">
                                     <div class="text-2xl font-serif gold">2 Jahre</div>
-                                    <div class="text-xs text-gray-500 mt-1">ab 190.000€</div>
+                                    <div class="text-xs text-[#5E6E7E] mt-1">ab 190.000€</div>
                                 </div>
                                 <div class="stat-item">
                                     <div class="text-2xl font-serif gold">10 Jahre</div>
-                                    <div class="text-xs text-gray-500 mt-1">Golden Visa 500.000€+</div>
+                                    <div class="text-xs text-[#5E6E7E] mt-1">Golden Visa 500.000€+</div>
                                 </div>
                             </div>
                         </div>
@@ -783,10 +772,10 @@
                     <span class="section-badge">4</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Sicherheit – Dubai Land Department & Escrow Account</h3>
-                        <p class="text-gray-400 mb-4">Investitionen sind zu 100% durch die Regierung über das Dubai Land Department (DLD) und RERA geschützt.</p>
+                        <p class="text-[#45586A] mb-4">Investitionen sind zu 100% durch die Regierung über das Dubai Land Department (DLD) und RERA geschützt.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-2">Was ist ein Escrow Account?</p>
-                            <p class="text-gray-400 text-sm">Ein geschütztes Bankkonto, bei dem Gelder vom Entwickler nicht vor Abschluss der Bauphasen angerührt werden können. Falls das Projekt nicht fertiggestellt wird, hat der Investor Anspruch auf Rückerstattung.</p>
+                            <p class="text-[#041C2C] font-semibold mb-2">Was ist ein Escrow Account?</p>
+                            <p class="text-[#45586A] text-sm">Ein geschütztes Bankkonto, bei dem Gelder vom Entwickler nicht vor Abschluss der Bauphasen angerührt werden können. Falls das Projekt nicht fertiggestellt wird, hat der Investor Anspruch auf Rückerstattung.</p>
                         </div>
                     </div>
                 </div>
@@ -798,17 +787,17 @@
                     <div>
                         <h3 class="text-xl font-serif mb-4">Risiken und wie sie minimiert werden</h3>
                         <div class="space-y-4">
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">📊</div>
-                                <div><span class="text-white">Marktschwankungen:</span> <span class="text-gray-400">Dubai hatte historisch langfristig kontinuierliches Wachstum.</span></div>
+                                <div><span class="text-[#041C2C]">Marktschwankungen:</span> <span class="text-[#45586A]">Dubai hatte historisch langfristig kontinuierliches Wachstum.</span></div>
                             </div>
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">🏗️</div>
-                                <div><span class="text-white">Bauverzögerungen:</span> <span class="text-gray-400">Schutz durch das Escrow-System.</span></div>
+                                <div><span class="text-[#041C2C]">Bauverzögerungen:</span> <span class="text-[#45586A]">Schutz durch das Escrow-System.</span></div>
                             </div>
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">💱</div>
-                                <div><span class="text-white">Währungsrisiko:</span> <span class="text-gray-400">AED ist an USD gebunden (fester Wechselkurs).</span></div>
+                                <div><span class="text-[#041C2C]">Währungsrisiko:</span> <span class="text-[#45586A]">AED ist an USD gebunden (fester Wechselkurs).</span></div>
                             </div>
                         </div>
                     </div>
@@ -823,22 +812,22 @@
                         <div class="stats-grid">
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">180k€</div>
-                                <div class="text-xs text-gray-500 mt-1">Mindestinvestition</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">Mindestinvestition</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">4%</div>
-                                <div class="text-xs text-gray-500 mt-1">DLD Steuer (einmalig)</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">DLD Steuer (einmalig)</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">24%</div>
-                                <div class="text-xs text-gray-500 mt-1">Anzahlung</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">Anzahlung</div>
                             </div>
                         </div>
-                        <div class="mt-6 p-4 bg-white/[0.02] rounded-lg">
-                            <p class="text-sm text-gray-500 mb-2">Beispiele für 24% Anzahlung:</p>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">180.000€</span><span class="text-white">→ 43.200€</span></div>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">250.000€</span><span class="text-white">→ 60.000€</span></div>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">500.000€</span><span class="text-white">→ 120.000€</span></div>
+                        <div class="mt-6 p-4 bg-[#F8F9FB] rounded-lg">
+                            <p class="text-sm text-[#5E6E7E] mb-2">Beispiele für 24% Anzahlung:</p>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">180.000€</span><span class="text-[#041C2C]">→ 43.200€</span></div>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">250.000€</span><span class="text-[#041C2C]">→ 60.000€</span></div>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">500.000€</span><span class="text-[#041C2C]">→ 120.000€</span></div>
                         </div>
                     </div>
                 </div>
@@ -849,18 +838,18 @@
                     <span class="section-badge">7</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Jährliche Rendite – 8% ± Netto (steuerfrei)</h3>
-                        <p class="text-gray-400 mb-4">Mieteinnahmen sind in Dubai vollständig steuerfrei. Mieten werden einmal im Jahr im Voraus bezahlt.</p>
+                        <p class="text-[#45586A] mb-4">Mieteinnahmen sind in Dubai vollständig steuerfrei. Mieten werden einmal im Jahr im Voraus bezahlt.</p>
                         <div class="stats-grid">
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">180k€</div>
+                                <div class="text-lg font-serif text-[#041C2C]">180k€</div>
                                 <div class="text-xl font-serif gold">≈14.400€/Jahr</div>
                             </div>
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">250k€</div>
+                                <div class="text-lg font-serif text-[#041C2C]">250k€</div>
                                 <div class="text-xl font-serif gold">≈20.000€/Jahr</div>
                             </div>
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">500k€</div>
+                                <div class="text-lg font-serif text-[#041C2C]">500k€</div>
                                 <div class="text-xl font-serif gold">≈40.000€/Jahr</div>
                             </div>
                         </div>
@@ -876,22 +865,22 @@
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">Studio</div>
+                                <div class="text-sm text-[#45586A]">Studio</div>
                                 <div class="text-lg font-serif gold">180k€+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">1 Zimmer</div>
+                                <div class="text-sm text-[#45586A]">1 Zimmer</div>
                                 <div class="text-lg font-serif gold">240k€+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">2 Zimmer</div>
+                                <div class="text-sm text-[#45586A]">2 Zimmer</div>
                                 <div class="text-lg font-serif gold">450k€+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">3 Zimmer</div>
+                                <div class="text-sm text-[#45586A]">3 Zimmer</div>
                                 <div class="text-lg font-serif gold">750k€+</div>
                             </div>
                         </div>
@@ -899,27 +888,27 @@
                 </div>
             </div>
 
-            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(201, 162, 39, 0.08) 0%, rgba(201, 162, 39, 0.02) 100%);">
+            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(52, 115, 157, 0.08) 0%, rgba(52, 115, 157, 0.02) 100%);">
                 <div class="flex items-start">
                     <span class="section-badge">9</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Beispiel einer erfolgreichen Investition</h3>
-                        <p class="text-gray-400 mb-4">Wohnung in JVC für 180.000€, 12 Monate nach Fertigstellung.</p>
+                        <p class="text-[#45586A] mb-4">Wohnung in JVC für 180.000€, 12 Monate nach Fertigstellung.</p>
                         <div class="grid md:grid-cols-3 gap-4 mb-4">
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Wertsteigerung</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Wertsteigerung</div>
                                 <div class="text-2xl font-serif gold">+40.000€</div>
                             </div>
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Miete</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Miete</div>
                                 <div class="text-2xl font-serif gold">+14.400€</div>
                             </div>
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Gesamtgewinn</div>
-                                <div class="text-2xl font-serif text-white">54.400€</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Gesamtgewinn</div>
+                                <div class="text-2xl font-serif text-[#041C2C]">54.400€</div>
                             </div>
                         </div>
-                        <p class="text-center text-sm text-gray-500">100% steuerfrei</p>
+                        <p class="text-center text-sm text-[#5E6E7E]">100% steuerfrei</p>
                     </div>
                 </div>
             </div>
@@ -930,13 +919,13 @@
                     <div>
                         <h3 class="text-xl font-serif mb-4">Zahlungsoptionen</h3>
                         <div class="grid md:grid-cols-2 gap-4">
-                            <div class="p-4 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">On-Handover</p>
-                                <p class="text-gray-400 text-sm">Hauptzahlungen erfolgen vor oder bei Übergabe.</p>
+                            <div class="p-4 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">On-Handover</p>
+                                <p class="text-[#45586A] text-sm">Hauptzahlungen erfolgen vor oder bei Übergabe.</p>
                             </div>
-                            <div class="p-4 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">Post-Handover</p>
-                                <p class="text-gray-400 text-sm">Ein Teil während der Bauzeit, der Rest nach Übergabe.</p>
+                            <div class="p-4 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">Post-Handover</p>
+                                <p class="text-[#45586A] text-sm">Ein Teil während der Bauzeit, der Rest nach Übergabe.</p>
                             </div>
                         </div>
                     </div>
@@ -951,29 +940,29 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="border-b border-white/10">
-                                        <th class="text-left py-3 text-gray-500">Plan</th>
-                                        <th class="text-center py-3 text-gray-500">Anzahlung</th>
-                                        <th class="text-center py-3 text-gray-500">Bauphase</th>
-                                        <th class="text-center py-3 text-gray-500">Übergabe</th>
+                                    <tr class="border-b border-[#DEE2E6]">
+                                        <th class="text-left py-3 text-[#5E6E7E]">Plan</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Anzahlung</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Bauphase</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Übergabe</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="border-b border-white/5">
-                                        <td class="py-3 text-white">On-Handover</td>
-                                        <td class="py-3 text-center text-gray-400">72.000€</td>
-                                        <td class="py-3 text-center text-gray-400">108.000€</td>
+                                    <tr class="border-b border-[#E7EEF3]">
+                                        <td class="py-3 text-[#041C2C]">On-Handover</td>
+                                        <td class="py-3 text-center text-[#45586A]">72.000€</td>
+                                        <td class="py-3 text-center text-[#45586A]">108.000€</td>
                                         <td class="py-3 text-center gold">120.000€</td>
                                     </tr>
                                     <tr>
-                                        <td class="py-3 text-white">Post-Handover</td>
-                                        <td class="py-3 text-center text-gray-400">72.000€</td>
-                                        <td class="py-3 text-center text-gray-400">123.000€</td>
+                                        <td class="py-3 text-[#041C2C]">Post-Handover</td>
+                                        <td class="py-3 text-center text-[#45586A]">72.000€</td>
+                                        <td class="py-3 text-center text-[#45586A]">123.000€</td>
                                         <td class="py-3 text-center gold">105.000€*</td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <p class="text-xs text-gray-600 mt-2">*Nach Übergabe</p>
+                            <p class="text-xs text-[#6A7886] mt-2">*Nach Übergabe</p>
                         </div>
                     </div>
                 </div>
@@ -984,10 +973,10 @@
                     <span class="section-badge">12</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Exklusivität und EOI</h3>
-                        <p class="text-gray-400 mb-4">Einige Projekte sind nicht für jeden verfügbar – sie werden nur an ausgewählte Investoren verkauft. Wir haben Zugang zu allen Top-Projekten.</p>
+                        <p class="text-[#45586A] mb-4">Einige Projekte sind nicht für jeden verfügbar – sie werden nur an ausgewählte Investoren verkauft. Wir haben Zugang zu allen Top-Projekten.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-2">EOI (Expression of Interest)</p>
-                            <p class="text-gray-400 text-sm">Eine rückerstattbare Zahlung (50.000€ – 125.000€) um eine Einheit vor dem Launch zu reservieren. Wenn Sie nicht kaufen, erhalten Sie das Geld vollständig zurück.</p>
+                            <p class="text-[#041C2C] font-semibold mb-2">EOI (Expression of Interest)</p>
+                            <p class="text-[#45586A] text-sm">Eine rückerstattbare Zahlung (50.000€ – 125.000€) um eine Einheit vor dem Launch zu reservieren. Wenn Sie nicht kaufen, erhalten Sie das Geld vollständig zurück.</p>
                         </div>
                     </div>
                 </div>
@@ -1001,13 +990,13 @@
                         <div class="grid md:grid-cols-2 gap-4">
                             <div class="p-5 border border-gold/30 rounded-lg bg-gold/5">
                                 <p class="gold font-semibold mb-2">A-Gebiete – ab 450.000€</p>
-                                <p class="text-gray-400 text-sm mb-3">Downtown, Dubai Islands, Business Bay, Dubai Hills, Sobha Hartland II</p>
-                                <p class="text-xs text-gray-500">Schnellere Wertsteigerung</p>
+                                <p class="text-[#45586A] text-sm mb-3">Downtown, Dubai Islands, Business Bay, Dubai Hills, Sobha Hartland II</p>
+                                <p class="text-xs text-[#5E6E7E]">Schnellere Wertsteigerung</p>
                             </div>
-                            <div class="p-5 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">B-Gebiete – ab 180.000€</p>
-                                <p class="text-gray-400 text-sm mb-3">JVC, JVT, Dubai Land, Production City</p>
-                                <p class="text-xs text-gray-500">Stabiler für langfristige Vermietung</p>
+                            <div class="p-5 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">B-Gebiete – ab 180.000€</p>
+                                <p class="text-[#45586A] text-sm mb-3">JVC, JVT, Dubai Land, Production City</p>
+                                <p class="text-xs text-[#5E6E7E]">Stabiler für langfristige Vermietung</p>
                             </div>
                         </div>
                     </div>
@@ -1019,7 +1008,7 @@
                     <span class="section-badge">14</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Immobilien am Meer</h3>
-                        <p class="text-gray-400">Der Strand in Dubai ist begrenzt – eine kluge Investition! Immobilien am Meer bieten höhere Airbnb-Renditen. Ab 500.000€+ können Sie Strandwohnungen oder Villen kaufen.</p>
+                        <p class="text-[#45586A]">Der Strand in Dubai ist begrenzt – eine kluge Investition! Immobilien am Meer bieten höhere Airbnb-Renditen. Ab 500.000€+ können Sie Strandwohnungen oder Villen kaufen.</p>
                     </div>
                 </div>
             </div>
@@ -1029,11 +1018,11 @@
                     <span class="section-badge">15</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Investition in Villen</h3>
-                        <p class="text-gray-400 mb-4">Villen – der neue Investitionstrend in Dubai!</p>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ab 600.000€ in Damac Hills, Arabian Ranches, The Valley</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Schnellere Wertsteigerung – Land ist begrenzt</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Grünflächen, Privatsphäre und Ruhe</span></li>
+                        <p class="text-[#45586A] mb-4">Villen – der neue Investitionstrend in Dubai!</p>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Ab 600.000€ in Damac Hills, Arabian Ranches, The Valley</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Schnellere Wertsteigerung – Land ist begrenzt</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Grünflächen, Privatsphäre und Ruhe</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1047,24 +1036,24 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="border-b border-white/10">
-                                        <th class="text-left py-3 text-gray-500"></th>
+                                    <tr class="border-b border-[#DEE2E6]">
+                                        <th class="text-left py-3 text-[#5E6E7E]"></th>
                                         <th class="text-center py-3 gold">Dubai</th>
-                                        <th class="text-center py-3 text-gray-500">Europa</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Europa</th>
                                     </tr>
                                 </thead>
-                                <tbody class="text-gray-400">
-                                    <tr class="border-b border-white/5">
+                                <tbody class="text-[#45586A]">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Mietsteuer</td>
                                         <td class="py-3 text-center gold font-semibold">0%</td>
                                         <td class="py-3 text-center">20-45%</td>
                                     </tr>
-                                    <tr class="border-b border-white/5">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Wertsteigerung</td>
                                         <td class="py-3 text-center gold font-semibold">10-15%/Jahr</td>
                                         <td class="py-3 text-center">3-5%/Jahr</td>
                                     </tr>
-                                    <tr class="border-b border-white/5">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Kapitalertragssteuer</td>
                                         <td class="py-3 text-center gold font-semibold">0%</td>
                                         <td class="py-3 text-center">bis 30%</td>
@@ -1090,189 +1079,189 @@
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Kann ich als Deutscher/Österreicher/Schweizer kaufen?</span>
+                                <span class="text-[#041C2C]">Kann ich als Deutscher/Österreicher/Schweizer kaufen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, jede Person aus jedem Land hat das Recht, Immobilien in Dubai zu kaufen.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, jede Person aus jedem Land hat das Recht, Immobilien in Dubai zu kaufen.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Welche Dokumente werden benötigt?</span>
+                                <span class="text-[#041C2C]">Welche Dokumente werden benötigt?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Gültiger Reisepass, Adresse, Telefonnummer, E-Mail, Anzahlung + 4% DLD-Steuer.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Gültiger Reisepass, Adresse, Telefonnummer, E-Mail, Anzahlung + 4% DLD-Steuer.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Wie lange dauert der Prozess?</span>
+                                <span class="text-[#041C2C]">Wie lange dauert der Prozess?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Für Off-Plan: 7–14 Tage. Für bezugsfertige Immobilien: 2–4 Wochen.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Für Off-Plan: 7–14 Tage. Für bezugsfertige Immobilien: 2–4 Wochen.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Muss ich persönlich in Dubai sein?</span>
+                                <span class="text-[#041C2C]">Muss ich persönlich in Dubai sein?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Nein – alles kann digital erledigt werden.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Nein – alles kann digital erledigt werden.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Kann ich vor Fertigstellung verkaufen?</span>
+                                <span class="text-[#041C2C]">Kann ich vor Fertigstellung verkaufen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, nach 30–40% der Zahlungen.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, nach 30–40% der Zahlungen.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Gibt es Kapitalertragssteuer?</span>
+                                <span class="text-[#041C2C]">Gibt es Kapitalertragssteuer?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Nein, Dubai hat keine Kapitalertragssteuer – der Gewinn gehört zu 100% Ihnen.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Nein, Dubai hat keine Kapitalertragssteuer – der Gewinn gehört zu 100% Ihnen.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Kann ich Airbnb nutzen?</span>
+                                <span class="text-[#041C2C]">Kann ich Airbnb nutzen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, aber Sie benötigen eine Lizenz vom DTCM.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, aber Sie benötigen eine Lizenz vom DTCM.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Gehört mir die Immobilie für immer?</span>
+                                <span class="text-[#041C2C]">Gehört mir die Immobilie für immer?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, in Freehold-Zonen gehört Ihnen die Immobilie für immer (nicht nur 99 Jahre).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, in Freehold-Zonen gehört Ihnen die Immobilie für immer (nicht nur 99 Jahre).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Zahle ich Provision beim Off-Plan-Kauf?</span>
+                                <span class="text-[#041C2C]">Zahle ich Provision beim Off-Plan-Kauf?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Nein, bei Off-Plan gibt es keine Provision für den Käufer.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Nein, bei Off-Plan gibt es keine Provision für den Käufer.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Kann ich Geld aus Dubai abziehen?</span>
+                                <span class="text-[#041C2C]">Kann ich Geld aus Dubai abziehen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, Gewinne können frei aus den VAE transferiert werden.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, Gewinne können frei aus den VAE transferiert werden.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Was passiert, wenn der Bauträger bankrott geht?</span>
+                                <span class="text-[#041C2C]">Was passiert, wenn der Bauträger bankrott geht?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ihre Gelder sind durch das Escrow-Konto geschützt – Sie haben Anspruch auf vollständige Rückerstattung.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ihre Gelder sind durch das Escrow-Konto geschützt – Sie haben Anspruch auf vollständige Rückerstattung.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Wie finde ich Mieter?</span>
+                                <span class="text-[#041C2C]">Wie finde ich Mieter?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Wir bieten vollständige Vermietungsunterstützung über unsere Agentur.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Wir bieten vollständige Vermietungsunterstützung über unsere Agentur.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Was sind die laufenden Kosten?</span>
+                                <span class="text-[#041C2C]">Was sind die laufenden Kosten?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Service Charges (Instandhaltung) von ca. 15-25€/m² pro Jahr, je nach Gebäude und Lage.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Service Charges (Instandhaltung) von ca. 15-25€/m² pro Jahr, je nach Gebäude und Lage.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Kann ich eine Hypothek aufnehmen?</span>
+                                <span class="text-[#041C2C]">Kann ich eine Hypothek aufnehmen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, VAE-Banken bieten Hypotheken für Nicht-Residenten an (bis zu 50% des Wertes).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, VAE-Banken bieten Hypotheken für Nicht-Residenten an (bis zu 50% des Wertes).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Wie zahle ich aus Deutschland?</span>
+                                <span class="text-[#041C2C]">Wie zahle ich aus Deutschland?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Internationale Überweisung, Kryptowährung oder Dienste wie Wise sind alle akzeptiert.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Internationale Überweisung, Kryptowährung oder Dienste wie Wise sind alle akzeptiert.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Was ist der Unterschied zwischen Off-Plan und Ready?</span>
+                                <span class="text-[#041C2C]">Was ist der Unterschied zwischen Off-Plan und Ready?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Off-Plan: Im Bau (bessere Zahlungspläne, höheres Wertsteigerungspotenzial). Ready: Bezugsfertig (sofortige Vermietung möglich).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Off-Plan: Im Bau (bessere Zahlungspläne, höheres Wertsteigerungspotenzial). Ready: Bezugsfertig (sofortige Vermietung möglich).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Kann ich mehrere Immobilien kaufen?</span>
+                                <span class="text-[#041C2C]">Kann ich mehrere Immobilien kaufen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, es gibt keine Begrenzung für die Anzahl der Immobilien, die Ausländer kaufen können.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, es gibt keine Begrenzung für die Anzahl der Immobilien, die Ausländer kaufen können.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Ist Dubai sicher für Investitionen?</span>
+                                <span class="text-[#041C2C]">Ist Dubai sicher für Investitionen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, Dubai hat eine der niedrigsten Kriminalitätsraten der Welt und ein stabiles politisches System.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, Dubai hat eine der niedrigsten Kriminalitätsraten der Welt und ein stabiles politisches System.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Was ist Golden Visa?</span>
+                                <span class="text-[#041C2C]">Was ist Golden Visa?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ein 10-jähriges Aufenthaltsvisum für Investoren, die Immobilien im Wert von mindestens 2 Mio. AED (~500.000€) kaufen.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ein 10-jähriges Aufenthaltsvisum für Investoren, die Immobilien im Wert von mindestens 2 Mio. AED (~500.000€) kaufen.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Kann meine Familie auch ein Visum bekommen?</span>
+                                <span class="text-[#041C2C]">Kann meine Familie auch ein Visum bekommen?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Ja, mit einem Investorenvisum können Sie Ihren Ehepartner und Kinder sponsern.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Ja, mit einem Investorenvisum können Sie Ihren Ehepartner und Kinder sponsern.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Wann ist der beste Zeitpunkt zum Investieren?</span>
+                                <span class="text-[#041C2C]">Wann ist der beste Zeitpunkt zum Investieren?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Jetzt – Dubais Markt wächst kontinuierlich, und frühe Investoren profitieren am meisten von der Wertsteigerung.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Jetzt – Dubais Markt wächst kontinuierlich, und frühe Investoren profitieren am meisten von der Wertsteigerung.</div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- CONCLUSION -->
-            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.03) 100%); border-color: rgba(201, 162, 39, 0.3);">
+            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(52, 115, 157, 0.1) 0%, rgba(52, 115, 157, 0.03) 100%); border-color: rgba(52, 115, 157, 0.3);">
                 <div class="flex items-start">
                     <span class="section-badge">18</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Fazit – Warum jetzt?</h3>
-                        <p class="text-gray-400 mb-6">Investieren in Dubai ist eine Strategie für Finanzwachstum, passives Einkommen und langfristige Sicherheit.</p>
-                        <ul class="check-list text-gray-400 mb-6">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>8%+ Rendite pro Jahr, steuerfrei</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Mieten werden 1 Jahr im Voraus bezahlt</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Aufenthaltsvisum ab 190.000€</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Escrow Account garantiert Sicherheit</span></li>
+                        <p class="text-[#45586A] mb-6">Investieren in Dubai ist eine Strategie für Finanzwachstum, passives Einkommen und langfristige Sicherheit.</p>
+                        <ul class="check-list text-[#45586A] mb-6">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>8%+ Rendite pro Jahr, steuerfrei</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Mieten werden 1 Jahr im Voraus bezahlt</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Aufenthaltsvisum ab 190.000€</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Escrow Account garantiert Sicherheit</span></li>
                         </ul>
-                        <p class="text-xs text-gray-600 italic">Disclaimer: Die Zahlen basieren auf historischen Durchschnittswerten und garantieren keine zukünftige Performance.</p>
+                        <p class="text-xs text-[#6A7886] italic">Disclaimer: Die Zahlen basieren auf historischen Durchschnittswerten und garantieren keine zukünftige Performance.</p>
                     </div>
                 </div>
             </div>
@@ -1284,9 +1273,9 @@
     <div id="content-en" class="content-section">
         <div class="hero-gradient pt-20">
             <div class="container mx-auto px-6 py-16 max-w-4xl text-center">
-                <p class="text-[10px] uppercase tracking-[0.3em] text-[#D4AF37] mb-4">Investment Guide</p>
-                <h1 class="text-4xl md:text-6xl font-serif mb-6">Complete Guide to <br><span class="italic text-[#D4AF37]">Investing in Dubai</span></h1>
-                <p class="text-gray-400 max-w-2xl mx-auto">Everything you need to know to successfully invest in the Dubai real estate market.</p>
+                <p class="text-[10px] uppercase tracking-[0.3em] text-[#34739D] mb-4">Investment Guide</p>
+                <h1 class="text-4xl md:text-6xl font-serif mb-6">Complete Guide to <br><span class="italic text-[#34739D]">Investing in Dubai</span></h1>
+                <p class="text-[#45586A] max-w-2xl mx-auto">Everything you need to know to successfully invest in the Dubai real estate market.</p>
             </div>
         </div>
 
@@ -1297,13 +1286,13 @@
                     <span class="section-badge">1</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Introduction – Why is Dubai the Best Place to Invest?</h3>
-                        <p class="text-gray-400 mb-6">Dubai is one of the world's most renowned destinations for real estate investment. It not only offers zero taxes on rental income and capital gains, but also a stable market, rapid value growth, and high rental demand.</p>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Zero taxes on rent and property sales</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rent paid one year in advance, no payment delays</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Government-regulated market ensuring maximum security</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Average value growth of 10-15% per year</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Opportunity for residence visa through investment</span></li>
+                        <p class="text-[#45586A] mb-6">Dubai is one of the world's most renowned destinations for real estate investment. It not only offers zero taxes on rental income and capital gains, but also a stable market, rapid value growth, and high rental demand.</p>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Zero taxes on rent and property sales</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rent paid one year in advance, no payment delays</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Government-regulated market ensuring maximum security</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Average value growth of 10-15% per year</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Opportunity for residence visa through investment</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1314,11 +1303,11 @@
                     <span class="section-badge">2</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Why Invest With Me?</h3>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>I work at one of the Top 3 largest agencies in Dubai, with over 400 employees</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Exclusively for the international community! I understand diverse needs</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Born in Germany, studied economics, fluent in German, Albanian, and English</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Investor myself with properties in Germany, Kosovo, and Dubai</span></li>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>I work at one of the Top 3 largest agencies in Dubai, with over 400 employees</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Exclusively for the international community! I understand diverse needs</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Born in Germany, studied economics, fluent in German, Albanian, and English</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Investor myself with properties in Germany, Kosovo, and Dubai</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1329,17 +1318,17 @@
                     <span class="section-badge">3</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Who Can Invest in Dubai?</h3>
-                        <p class="text-gray-400 mb-4">Any person from any country in the world has the right to buy property in Dubai. Properties are purchased in Freehold zones – permanent ownership without time limits.</p>
+                        <p class="text-[#45586A] mb-4">Any person from any country in the world has the right to buy property in Dubai. Properties are purchased in Freehold zones – permanent ownership without time limits.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-3">Residence Visas for Investors</p>
+                            <p class="text-[#041C2C] font-semibold mb-3">Residence Visas for Investors</p>
                             <div class="stats-grid">
                                 <div class="stat-item">
                                     <div class="text-2xl font-serif gold">2 Years</div>
-                                    <div class="text-xs text-gray-500 mt-1">from €190,000</div>
+                                    <div class="text-xs text-[#5E6E7E] mt-1">from €190,000</div>
                                 </div>
                                 <div class="stat-item">
                                     <div class="text-2xl font-serif gold">10 Years</div>
-                                    <div class="text-xs text-gray-500 mt-1">Golden Visa €500,000+</div>
+                                    <div class="text-xs text-[#5E6E7E] mt-1">Golden Visa €500,000+</div>
                                 </div>
                             </div>
                         </div>
@@ -1352,10 +1341,10 @@
                     <span class="section-badge">4</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Security – Dubai Land Department & Escrow Account</h3>
-                        <p class="text-gray-400 mb-4">Investments are 100% protected by the government through the Dubai Land Department (DLD) and RERA.</p>
+                        <p class="text-[#45586A] mb-4">Investments are 100% protected by the government through the Dubai Land Department (DLD) and RERA.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-2">What is an Escrow Account?</p>
-                            <p class="text-gray-400 text-sm">A protected bank account where funds cannot be touched by the developer until construction phases are completed. If the project is not finished, the investor is entitled to a refund.</p>
+                            <p class="text-[#041C2C] font-semibold mb-2">What is an Escrow Account?</p>
+                            <p class="text-[#45586A] text-sm">A protected bank account where funds cannot be touched by the developer until construction phases are completed. If the project is not finished, the investor is entitled to a refund.</p>
                         </div>
                     </div>
                 </div>
@@ -1367,17 +1356,17 @@
                     <div>
                         <h3 class="text-xl font-serif mb-4">Risks and How They're Minimized</h3>
                         <div class="space-y-4">
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">📊</div>
-                                <div><span class="text-white">Market fluctuations:</span> <span class="text-gray-400">Dubai has had continuous long-term growth historically.</span></div>
+                                <div><span class="text-[#041C2C]">Market fluctuations:</span> <span class="text-[#45586A]">Dubai has had continuous long-term growth historically.</span></div>
                             </div>
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">🏗️</div>
-                                <div><span class="text-white">Construction delays:</span> <span class="text-gray-400">Protection through the Escrow system.</span></div>
+                                <div><span class="text-[#041C2C]">Construction delays:</span> <span class="text-[#45586A]">Protection through the Escrow system.</span></div>
                             </div>
-                            <div class="flex gap-4 p-4 bg-white/[0.02] rounded-lg">
+                            <div class="flex gap-4 p-4 bg-[#F8F9FB] rounded-lg">
                                 <div class="text-gold text-xl">💱</div>
-                                <div><span class="text-white">Currency risk:</span> <span class="text-gray-400">AED is pegged to USD (fixed exchange rate).</span></div>
+                                <div><span class="text-[#041C2C]">Currency risk:</span> <span class="text-[#45586A]">AED is pegged to USD (fixed exchange rate).</span></div>
                             </div>
                         </div>
                     </div>
@@ -1392,22 +1381,22 @@
                         <div class="stats-grid">
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">€180k</div>
-                                <div class="text-xs text-gray-500 mt-1">Minimum Investment</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">Minimum Investment</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">4%</div>
-                                <div class="text-xs text-gray-500 mt-1">DLD Tax (one-time)</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">DLD Tax (one-time)</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl font-serif gold">24%</div>
-                                <div class="text-xs text-gray-500 mt-1">Down Payment</div>
+                                <div class="text-xs text-[#5E6E7E] mt-1">Down Payment</div>
                             </div>
                         </div>
-                        <div class="mt-6 p-4 bg-white/[0.02] rounded-lg">
-                            <p class="text-sm text-gray-500 mb-2">Examples for 24% down payment:</p>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">€180,000</span><span class="text-white">→ €43,200</span></div>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">€250,000</span><span class="text-white">→ €60,000</span></div>
-                            <div class="flex justify-between text-sm"><span class="text-gray-400">€500,000</span><span class="text-white">→ €120,000</span></div>
+                        <div class="mt-6 p-4 bg-[#F8F9FB] rounded-lg">
+                            <p class="text-sm text-[#5E6E7E] mb-2">Examples for 24% down payment:</p>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">€180,000</span><span class="text-[#041C2C]">→ €43,200</span></div>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">€250,000</span><span class="text-[#041C2C]">→ €60,000</span></div>
+                            <div class="flex justify-between text-sm"><span class="text-[#45586A]">€500,000</span><span class="text-[#041C2C]">→ €120,000</span></div>
                         </div>
                     </div>
                 </div>
@@ -1418,18 +1407,18 @@
                     <span class="section-badge">7</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Annual Return – 8% ± Net (tax-free)</h3>
-                        <p class="text-gray-400 mb-4">Rental income is completely tax-free in Dubai. Rent is paid once a year in advance.</p>
+                        <p class="text-[#45586A] mb-4">Rental income is completely tax-free in Dubai. Rent is paid once a year in advance.</p>
                         <div class="stats-grid">
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">€180k</div>
+                                <div class="text-lg font-serif text-[#041C2C]">€180k</div>
                                 <div class="text-xl font-serif gold">≈€14,400/year</div>
                             </div>
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">€250k</div>
+                                <div class="text-lg font-serif text-[#041C2C]">€250k</div>
                                 <div class="text-xl font-serif gold">≈€20,000/year</div>
                             </div>
                             <div class="stat-item">
-                                <div class="text-lg font-serif text-white">€500k</div>
+                                <div class="text-lg font-serif text-[#041C2C]">€500k</div>
                                 <div class="text-xl font-serif gold">≈€40,000/year</div>
                             </div>
                         </div>
@@ -1445,22 +1434,22 @@
                         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">Studio</div>
+                                <div class="text-sm text-[#45586A]">Studio</div>
                                 <div class="text-lg font-serif gold">€180k+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">1 Bedroom</div>
+                                <div class="text-sm text-[#45586A]">1 Bedroom</div>
                                 <div class="text-lg font-serif gold">€240k+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">2 Bedrooms</div>
+                                <div class="text-sm text-[#45586A]">2 Bedrooms</div>
                                 <div class="text-lg font-serif gold">€450k+</div>
                             </div>
                             <div class="stat-item">
                                 <div class="text-2xl mb-1">🏠</div>
-                                <div class="text-sm text-gray-400">3 Bedrooms</div>
+                                <div class="text-sm text-[#45586A]">3 Bedrooms</div>
                                 <div class="text-lg font-serif gold">€750k+</div>
                             </div>
                         </div>
@@ -1468,27 +1457,27 @@
                 </div>
             </div>
 
-            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(201, 162, 39, 0.08) 0%, rgba(201, 162, 39, 0.02) 100%);">
+            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(52, 115, 157, 0.08) 0%, rgba(52, 115, 157, 0.02) 100%);">
                 <div class="flex items-start">
                     <span class="section-badge">9</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Example of a Successful Investment</h3>
-                        <p class="text-gray-400 mb-4">Apartment in JVC for €180,000, 12 months after completion.</p>
+                        <p class="text-[#45586A] mb-4">Apartment in JVC for €180,000, 12 months after completion.</p>
                         <div class="grid md:grid-cols-3 gap-4 mb-4">
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Value Appreciation</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Value Appreciation</div>
                                 <div class="text-2xl font-serif gold">+€40,000</div>
                             </div>
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Rent</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Rent</div>
                                 <div class="text-2xl font-serif gold">+€14,400</div>
                             </div>
-                            <div class="text-center p-4 bg-black/20 rounded-lg">
-                                <div class="text-sm text-gray-500">Total Profit</div>
-                                <div class="text-2xl font-serif text-white">€54,400</div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-sm text-[#5E6E7E]">Total Profit</div>
+                                <div class="text-2xl font-serif text-[#041C2C]">€54,400</div>
                             </div>
                         </div>
-                        <p class="text-center text-sm text-gray-500">100% tax-free</p>
+                        <p class="text-center text-sm text-[#5E6E7E]">100% tax-free</p>
                     </div>
                 </div>
             </div>
@@ -1499,13 +1488,13 @@
                     <div>
                         <h3 class="text-xl font-serif mb-4">Payment Options</h3>
                         <div class="grid md:grid-cols-2 gap-4">
-                            <div class="p-4 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">On-Handover</p>
-                                <p class="text-gray-400 text-sm">Main payments made before or at handover.</p>
+                            <div class="p-4 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">On-Handover</p>
+                                <p class="text-[#45586A] text-sm">Main payments made before or at handover.</p>
                             </div>
-                            <div class="p-4 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">Post-Handover</p>
-                                <p class="text-gray-400 text-sm">Part during construction, remainder after handover.</p>
+                            <div class="p-4 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">Post-Handover</p>
+                                <p class="text-[#45586A] text-sm">Part during construction, remainder after handover.</p>
                             </div>
                         </div>
                     </div>
@@ -1520,29 +1509,29 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="border-b border-white/10">
-                                        <th class="text-left py-3 text-gray-500">Plan</th>
-                                        <th class="text-center py-3 text-gray-500">Down Payment</th>
-                                        <th class="text-center py-3 text-gray-500">Construction</th>
-                                        <th class="text-center py-3 text-gray-500">Handover</th>
+                                    <tr class="border-b border-[#DEE2E6]">
+                                        <th class="text-left py-3 text-[#5E6E7E]">Plan</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Down Payment</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Construction</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Handover</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <tr class="border-b border-white/5">
-                                        <td class="py-3 text-white">On-Handover</td>
-                                        <td class="py-3 text-center text-gray-400">€72,000</td>
-                                        <td class="py-3 text-center text-gray-400">€108,000</td>
+                                    <tr class="border-b border-[#E7EEF3]">
+                                        <td class="py-3 text-[#041C2C]">On-Handover</td>
+                                        <td class="py-3 text-center text-[#45586A]">€72,000</td>
+                                        <td class="py-3 text-center text-[#45586A]">€108,000</td>
                                         <td class="py-3 text-center gold">€120,000</td>
                                     </tr>
                                     <tr>
-                                        <td class="py-3 text-white">Post-Handover</td>
-                                        <td class="py-3 text-center text-gray-400">€72,000</td>
-                                        <td class="py-3 text-center text-gray-400">€123,000</td>
+                                        <td class="py-3 text-[#041C2C]">Post-Handover</td>
+                                        <td class="py-3 text-center text-[#45586A]">€72,000</td>
+                                        <td class="py-3 text-center text-[#45586A]">€123,000</td>
                                         <td class="py-3 text-center gold">€105,000*</td>
                                     </tr>
                                 </tbody>
                             </table>
-                            <p class="text-xs text-gray-600 mt-2">*After handover</p>
+                            <p class="text-xs text-[#6A7886] mt-2">*After handover</p>
                         </div>
                     </div>
                 </div>
@@ -1553,10 +1542,10 @@
                     <span class="section-badge">12</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Exclusivity and EOI</h3>
-                        <p class="text-gray-400 mb-4">Some projects aren't available to everyone – they're only sold to selected investors. We have access to all top projects.</p>
+                        <p class="text-[#45586A] mb-4">Some projects aren't available to everyone – they're only sold to selected investors. We have access to all top projects.</p>
                         <div class="highlight-box">
-                            <p class="text-white font-semibold mb-2">EOI (Expression of Interest)</p>
-                            <p class="text-gray-400 text-sm">A refundable payment (€50,000 – €125,000) to reserve a unit before launch. If you don't buy, you get the money back in full.</p>
+                            <p class="text-[#041C2C] font-semibold mb-2">EOI (Expression of Interest)</p>
+                            <p class="text-[#45586A] text-sm">A refundable payment (€50,000 – €125,000) to reserve a unit before launch. If you don't buy, you get the money back in full.</p>
                         </div>
                     </div>
                 </div>
@@ -1570,13 +1559,13 @@
                         <div class="grid md:grid-cols-2 gap-4">
                             <div class="p-5 border border-gold/30 rounded-lg bg-gold/5">
                                 <p class="gold font-semibold mb-2">A Areas – from €450,000</p>
-                                <p class="text-gray-400 text-sm mb-3">Downtown, Dubai Islands, Business Bay, Dubai Hills, Sobha Hartland II</p>
-                                <p class="text-xs text-gray-500">Faster value appreciation</p>
+                                <p class="text-[#45586A] text-sm mb-3">Downtown, Dubai Islands, Business Bay, Dubai Hills, Sobha Hartland II</p>
+                                <p class="text-xs text-[#5E6E7E]">Faster value appreciation</p>
                             </div>
-                            <div class="p-5 border border-white/10 rounded-lg">
-                                <p class="text-white font-semibold mb-2">B Areas – from €180,000</p>
-                                <p class="text-gray-400 text-sm mb-3">JVC, JVT, Dubai Land, Production City</p>
-                                <p class="text-xs text-gray-500">More stable for long-term rental</p>
+                            <div class="p-5 border border-[#DEE2E6] rounded-lg">
+                                <p class="text-[#041C2C] font-semibold mb-2">B Areas – from €180,000</p>
+                                <p class="text-[#45586A] text-sm mb-3">JVC, JVT, Dubai Land, Production City</p>
+                                <p class="text-xs text-[#5E6E7E]">More stable for long-term rental</p>
                             </div>
                         </div>
                     </div>
@@ -1588,7 +1577,7 @@
                     <span class="section-badge">14</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Beachfront Properties</h3>
-                        <p class="text-gray-400">Beach in Dubai is limited – a smart investment! Beachfront properties offer higher Airbnb returns. From €500,000+ you can buy beach apartments or villas.</p>
+                        <p class="text-[#45586A]">Beach in Dubai is limited – a smart investment! Beachfront properties offer higher Airbnb returns. From €500,000+ you can buy beach apartments or villas.</p>
                     </div>
                 </div>
             </div>
@@ -1598,11 +1587,11 @@
                     <span class="section-badge">15</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Investing in Villas</h3>
-                        <p class="text-gray-400 mb-4">Villas – the new investment trend in Dubai!</p>
-                        <ul class="check-list text-gray-400">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>From €600,000 in Damac Hills, Arabian Ranches, The Valley</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Faster appreciation – land is limited</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Green spaces, privacy, and tranquility</span></li>
+                        <p class="text-[#45586A] mb-4">Villas – the new investment trend in Dubai!</p>
+                        <ul class="check-list text-[#45586A]">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>From €600,000 in Damac Hills, Arabian Ranches, The Valley</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Faster appreciation – land is limited</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Green spaces, privacy, and tranquility</span></li>
                         </ul>
                     </div>
                 </div>
@@ -1616,24 +1605,24 @@
                         <div class="overflow-x-auto">
                             <table class="w-full text-sm">
                                 <thead>
-                                    <tr class="border-b border-white/10">
-                                        <th class="text-left py-3 text-gray-500"></th>
+                                    <tr class="border-b border-[#DEE2E6]">
+                                        <th class="text-left py-3 text-[#5E6E7E]"></th>
                                         <th class="text-center py-3 gold">Dubai</th>
-                                        <th class="text-center py-3 text-gray-500">Europe</th>
+                                        <th class="text-center py-3 text-[#5E6E7E]">Europe</th>
                                     </tr>
                                 </thead>
-                                <tbody class="text-gray-400">
-                                    <tr class="border-b border-white/5">
+                                <tbody class="text-[#45586A]">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Rental Tax</td>
                                         <td class="py-3 text-center gold font-semibold">0%</td>
                                         <td class="py-3 text-center">20-45%</td>
                                     </tr>
-                                    <tr class="border-b border-white/5">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Value Appreciation</td>
                                         <td class="py-3 text-center gold font-semibold">10-15%/year</td>
                                         <td class="py-3 text-center">3-5%/year</td>
                                     </tr>
-                                    <tr class="border-b border-white/5">
+                                    <tr class="border-b border-[#E7EEF3]">
                                         <td class="py-3">Capital Gains Tax</td>
                                         <td class="py-3 text-center gold font-semibold">0%</td>
                                         <td class="py-3 text-center">up to 30%</td>
@@ -1659,189 +1648,189 @@
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Can I buy as a foreigner?</span>
+                                <span class="text-[#041C2C]">Can I buy as a foreigner?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, any person from any country has the right to buy property in Dubai.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, any person from any country has the right to buy property in Dubai.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">What documents are needed?</span>
+                                <span class="text-[#041C2C]">What documents are needed?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Valid passport, address, phone number, email, down payment + 4% DLD tax.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Valid passport, address, phone number, email, down payment + 4% DLD tax.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">How long does the process take?</span>
+                                <span class="text-[#041C2C]">How long does the process take?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">For Off-Plan: 7–14 days. For ready properties: 2–4 weeks.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">For Off-Plan: 7–14 days. For ready properties: 2–4 weeks.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Do I need to be present in Dubai?</span>
+                                <span class="text-[#041C2C]">Do I need to be present in Dubai?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">No – everything can be done digitally.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">No – everything can be done digitally.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Can I sell before completion?</span>
+                                <span class="text-[#041C2C]">Can I sell before completion?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, after 30–40% of payments.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, after 30–40% of payments.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Is there capital gains tax?</span>
+                                <span class="text-[#041C2C]">Is there capital gains tax?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">No, Dubai has no capital gains tax – the profit is 100% yours.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">No, Dubai has no capital gains tax – the profit is 100% yours.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Can I use Airbnb?</span>
+                                <span class="text-[#041C2C]">Can I use Airbnb?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, but you need a license from DTCM.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, but you need a license from DTCM.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Do I own the property forever?</span>
+                                <span class="text-[#041C2C]">Do I own the property forever?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, in Freehold zones you own the property forever (not just 99 years).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, in Freehold zones you own the property forever (not just 99 years).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Do I pay commission when buying Off-Plan?</span>
+                                <span class="text-[#041C2C]">Do I pay commission when buying Off-Plan?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">No, for Off-Plan there is no commission for the buyer.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">No, for Off-Plan there is no commission for the buyer.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Can I withdraw money from Dubai?</span>
+                                <span class="text-[#041C2C]">Can I withdraw money from Dubai?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, profits can be transferred freely out of the UAE.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, profits can be transferred freely out of the UAE.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">What happens if the developer goes bankrupt?</span>
+                                <span class="text-[#041C2C]">What happens if the developer goes bankrupt?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Your funds are protected by the Escrow account – you are entitled to a full refund.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Your funds are protected by the Escrow account – you are entitled to a full refund.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">How do I find tenants?</span>
+                                <span class="text-[#041C2C]">How do I find tenants?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">We provide full rental support through our agency.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">We provide full rental support through our agency.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">What are the ongoing costs?</span>
+                                <span class="text-[#041C2C]">What are the ongoing costs?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Service charges (maintenance) of approx. €15-25/m² per year, depending on building and location.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Service charges (maintenance) of approx. €15-25/m² per year, depending on building and location.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Can I get a mortgage?</span>
+                                <span class="text-[#041C2C]">Can I get a mortgage?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, UAE banks offer mortgages for non-residents (up to 50% of value).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, UAE banks offer mortgages for non-residents (up to 50% of value).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">How do I pay from abroad?</span>
+                                <span class="text-[#041C2C]">How do I pay from abroad?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">International wire transfer, cryptocurrency, or services like Wise are all accepted.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">International wire transfer, cryptocurrency, or services like Wise are all accepted.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">What's the difference between Off-Plan and Ready?</span>
+                                <span class="text-[#041C2C]">What's the difference between Off-Plan and Ready?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Off-Plan: Under construction (better payment plans, higher appreciation potential). Ready: Move-in ready (immediate rental possible).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Off-Plan: Under construction (better payment plans, higher appreciation potential). Ready: Move-in ready (immediate rental possible).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Can I buy multiple properties?</span>
+                                <span class="text-[#041C2C]">Can I buy multiple properties?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, there is no limit on the number of properties foreigners can buy.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, there is no limit on the number of properties foreigners can buy.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Is Dubai safe for investment?</span>
+                                <span class="text-[#041C2C]">Is Dubai safe for investment?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, Dubai has one of the lowest crime rates in the world and a stable political system.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, Dubai has one of the lowest crime rates in the world and a stable political system.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">What is Golden Visa?</span>
+                                <span class="text-[#041C2C]">What is Golden Visa?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">A 10-year residence visa for investors who buy property worth at least 2 million AED (~€500,000).</div>
+                            <div class="faq-answer text-[#45586A] text-sm">A 10-year residence visa for investors who buy property worth at least 2 million AED (~€500,000).</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">Can my family also get a visa?</span>
+                                <span class="text-[#041C2C]">Can my family also get a visa?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Yes, with an investor visa you can sponsor your spouse and children.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Yes, with an investor visa you can sponsor your spouse and children.</div>
                         </div>
 
                         <div class="faq-item">
                             <div class="faq-question" onclick="toggleFaq(this)">
-                                <span class="text-white">When is the best time to invest?</span>
+                                <span class="text-[#041C2C]">When is the best time to invest?</span>
                                 <svg class="faq-icon w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
                             </div>
-                            <div class="faq-answer text-gray-400 text-sm">Now – Dubai's market continues to grow, and early investors benefit most from appreciation.</div>
+                            <div class="faq-answer text-[#45586A] text-sm">Now – Dubai's market continues to grow, and early investors benefit most from appreciation.</div>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- CONCLUSION -->
-            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(201, 162, 39, 0.1) 0%, rgba(201, 162, 39, 0.03) 100%); border-color: rgba(201, 162, 39, 0.3);">
+            <div class="guide-card fade-up" style="background: linear-gradient(145deg, rgba(52, 115, 157, 0.1) 0%, rgba(52, 115, 157, 0.03) 100%); border-color: rgba(52, 115, 157, 0.3);">
                 <div class="flex items-start">
                     <span class="section-badge">18</span>
                     <div>
                         <h3 class="text-xl font-serif mb-4">Conclusion – Why Now?</h3>
-                        <p class="text-gray-400 mb-6">Investing in Dubai is a strategy for financial growth, passive income, and long-term security.</p>
-                        <ul class="check-list text-gray-400 mb-6">
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>8%+ return per year, tax-free</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rent paid 1 year in advance</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Residence visa from €190,000</span></li>
-                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Escrow Account guarantees security</span></li>
+                        <p class="text-[#45586A] mb-6">Investing in Dubai is a strategy for financial growth, passive income, and long-term security.</p>
+                        <ul class="check-list text-[#45586A] mb-6">
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>8%+ return per year, tax-free</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Rent paid 1 year in advance</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Residence visa from €190,000</span></li>
+                            <li><span class="check-icon"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg></span><span>Escrow Account guarantees security</span></li>
                         </ul>
-                        <p class="text-xs text-gray-600 italic">Disclaimer: Figures are based on historical averages and do not guarantee future performance.</p>
+                        <p class="text-xs text-[#6A7886] italic">Disclaimer: Figures are based on historical averages and do not guarantee future performance.</p>
                     </div>
                 </div>
             </div>

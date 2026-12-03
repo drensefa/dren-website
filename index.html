@@ -59,8 +59,7 @@
     
     <style>
         body {
-            background-color: #050505;
-            color: white;
+            background-color: #FFFFFF; color: #041C2C;
             font-family: 'Inter', sans-serif;
             overflow-x: hidden;
             cursor: default;
@@ -74,7 +73,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: #050505;
+            background-color: #FFFFFF;
             z-index: 9999;
             display: flex;
             flex-direction: column;
@@ -96,8 +95,8 @@
             cursor: pointer;
         }
         .lang-btn:hover {
-            color: white;
-            border-color: white;
+            color: #041C2C;
+            border-color: #041C2C;
         }
 
         /* Content */
@@ -127,7 +126,7 @@
         .delay-500 { animation-delay: 0.5s; }
         .delay-700 { animation-delay: 0.7s; }
 
-        ::selection { background: white; color: black; }
+        ::selection { background: #34739D; color: #ffffff; }
 
         /* Language Navigation - hidden by default */
         .lang-nav { display: none; }
@@ -135,71 +134,63 @@
         span.lang-nav.active { display: inline; }
 
         /* Custom Social Icons Hover */
-        .social-icon:hover { transform: translateY(-2px); color: #D4AF37; }
-        .social-icon { transition: all 0.3s ease; color: #9ca3af; }
+        .social-icon:hover { transform: translateY(-2px); color: #34739D; }
+        .social-icon { transition: all 0.3s ease; color: #5E6E7E; }
 
         /* Gold accent */
-        .stat-num { color: #D4AF37; }
-        .ecosystem-icon { color: #D4AF37 !important; }
-        .nav-active { background-color: rgba(212,175,55,0.12) !important; color: #D4AF37 !important; }
+        .stat-num { color: #34739D; }
+        .ecosystem-icon { color: #34739D !important; }
+        .nav-active { background-color: rgba(52,115,157,0.10) !important; color: #34739D !important; }
 
         /* Sticky header shrink on scroll */
         header { transition: box-shadow 0.3s ease; }
         header > div { transition: padding 0.3s ease; }
-        header.scrolled { box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        header.scrolled { box-shadow: 0 10px 30px rgba(4,28,44,0.10); }
         header.scrolled > div { padding-top: 0.6rem; padding-bottom: 0.6rem; }
 
-        /* Grain / noise overlay */
-        .grain-overlay {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
-            z-index: 9999;
-            opacity: 0.035;
-            mix-blend-mode: overlay;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-        }
     </style>
 </head>
 <body>
-    <div class="grain-overlay"></div>
-
+    
     <!-- SPLASH SCREEN -->
     <div id="language-selector">
-        <div class="text-4xl font-serif font-bold tracking-[0.2em] uppercase mb-12 animate-pulse text-gray-400">SEFA.</div>
+        <div class="text-center mb-12 animate-pulse">
+            <div class="text-4xl font-serif font-bold tracking-[0.2em] uppercase text-[#041C2C]">Dren Sefa</div>
+            <div class="mt-3 text-xs tracking-[0.3em] text-[#5E6E7E]">@drenindubai</div>
+        </div>
         <div class="flex items-center space-x-4 sm:space-x-8">
             <button class="lang-btn" onclick="showLanguage('en')">English</button>
-            <div class="h-4 w-[1px] bg-gray-800"></div>
+            <div class="h-4 w-[1px] bg-[#CBD5DC]"></div>
             <button class="lang-btn" onclick="showLanguage('de')">Deutsch</button>
-            <div class="h-4 w-[1px] bg-gray-800"></div>
+            <div class="h-4 w-[1px] bg-[#CBD5DC]"></div>
             <button class="lang-btn" onclick="showLanguage('sq')">Shqip</button>
         </div>
     </div>
 
     <!-- UNIFIED HEADER -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-[#050505]/95 backdrop-blur-md border-b border-white/10">
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-[#DEE2E6]">
         <div class="container mx-auto px-6 py-4 flex justify-between items-center">
-            <a href="index.html" class="text-2xl md:text-3xl font-serif font-bold tracking-[0.15em] uppercase text-white hover:text-gray-300 transition-colors">SEFA.</a>
+            <a href="index.html" class="text-2xl md:text-3xl font-serif font-bold tracking-[0.15em] uppercase text-[#041C2C] hover:text-[#2A4254] transition-colors">SEFA.</a>
 
             <!-- English Navigation -->
             <nav id="nav-en" class="lang-nav items-center space-x-2 md:space-x-3">
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Home</span>
-                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Projects</a>
-                <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Guide</a>
+                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projects</a>
+                <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Guide</a>
             </nav>
 
             <!-- German Navigation -->
             <nav id="nav-de" class="lang-nav items-center space-x-2 md:space-x-3">
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Startseite</span>
-                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Projekte</a>
-                <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Ratgeber</a>
+                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projekte</a>
+                <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Ratgeber</a>
             </nav>
 
             <!-- Albanian Navigation -->
             <nav id="nav-sq" class="lang-nav active items-center space-x-2 md:space-x-3">
                 <span class="text-xs md:text-sm uppercase tracking-wider px-4 py-2 rounded nav-active">Ballina</span>
-                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Projekte</a>
-                <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-gray-400 hover:text-white hover:bg-white/10 px-4 py-2 rounded transition-all">Udhëzues</a>
+                <a href="projects.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Projekte</a>
+                <a href="guide.html" class="text-xs md:text-sm uppercase tracking-wider text-[#45586A] hover:text-[#041C2C] hover:bg-[#E7EEF3] px-4 py-2 rounded transition-all">Udhëzues</a>
             </nav>
         </div>
     </header>
@@ -210,56 +201,56 @@
     <div id="content-en" class="content-section">
         <!-- Hero -->
         <section class="relative min-h-screen flex flex-col md:flex-row items-center justify-center pt-40 pb-20 md:pt-48 overflow-hidden">
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] pointer-events-none opacity-50 mix-blend-overlay"></div>
-            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none opacity-30"></div>
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#34739D]/10 rounded-full blur-[120px] pointer-events-none opacity-50"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#34739D]/10 rounded-full blur-[120px] pointer-events-none opacity-30"></div>
 
             <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center h-full">
                 <div class="md:col-span-7 flex flex-col justify-center order-2 md:order-1 z-10 mt-10 md:mt-0">
                     <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] mb-6 reveal delay-300">
                         Bridging Markets. <br />
-                        <span class="text-[#D4AF37] italic">Building Legacies.</span>
+                        <span class="text-[#34739D] italic">Building Legacies.</span>
                     </h1>
-                    <p class="text-gray-400 max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
+                    <p class="text-[#45586A] max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
                         Raised with German discipline and an Albanian heart. With a transaction volume exceeding 9 figures, Dren Sefa offers sustainable investment strategies and long-term partnership within the Dubai real estate market.
                     </p>
-                    <button onclick="openBookingModal()" class="inline-flex items-center space-x-3 bg-white text-black px-6 py-3 rounded text-xs uppercase tracking-widest font-bold hover:bg-gray-100 transition-all reveal delay-700">
+                    <button onclick="openBookingModal()" class="inline-flex items-center space-x-3 bg-[#041C2C] text-white px-6 py-3 rounded text-xs uppercase tracking-widest font-bold hover:bg-[#0B3550] transition-all reveal delay-700">
                         <span>Contact Now</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
                 </div>
                 <div class="md:col-span-5 h-[50vh] md:h-[80vh] relative order-1 md:order-2 reveal delay-500">
-                    <div class="absolute inset-0 border border-white/10 translate-x-4 translate-y-4 md:translate-x-8 md:translate-y-8 z-0"></div>
-                    <div class="w-full h-full relative z-10 overflow-hidden bg-gray-900 grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
+                    <div class="absolute inset-0 border border-[#DEE2E6] translate-x-4 translate-y-4 md:translate-x-8 md:translate-y-8 z-0"></div>
+                    <div class="w-full h-full relative z-10 overflow-hidden bg-[#E7EEF3] grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
                         <img src="IMG_1754.jpg" alt="Dren Sefa" class="w-full h-full object-cover object-top opacity-90" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop';"/>
-                        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-[#050505] to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-white to-transparent"></div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Stats -->
-        <div class="border-y border-white/5 bg-white/[0.02]">
+        <div class="border-y border-[#E7EEF3] bg-[#F8F9FB]">
             <div class="container mx-auto px-6 py-8">
                 <div class="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12">
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="50" data-suffix="k+">0k+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Online Followers</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="40" data-suffix="k+">40k+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Online Followers</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="20" data-suffix="M+">0M+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Total Views</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="50" data-suffix="M+">50M+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Total Views</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
                         <div class="text-3xl md:text-4xl font-serif font-medium mb-1">9-Figure</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Assets Sold</div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Assets Sold</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="10" data-suffix="+">0+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Years Investment Exp.</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="10" data-suffix="+">10+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Years as Investor</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="3" data-suffix="">0</span> Markets</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Germany • Kosovo • Dubai</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="3" data-suffix="">3</span> Markets</div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Germany • Kosovo • Dubai</div>
                     </div>
                 </div>
             </div>
@@ -269,24 +260,24 @@
         <section class="py-16 relative">
             <div class="container mx-auto px-6">
                 <div class="mb-12 reveal">
-                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#D4AF37] mb-4">The Journey</h2>
-                    <div class="text-3xl font-serif leading-tight">Driven by <br /> <span class="italic text-[#D4AF37]">global ambition.</span></div>
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">The Journey</h2>
+                    <div class="text-3xl font-serif leading-tight">Driven by <br /> <span class="italic text-[#34739D]">global ambition.</span></div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div class="reveal delay-100">
-                        <p class="text-lg md:text-xl text-gray-300 font-light leading-relaxed mb-5">
+                        <p class="text-lg md:text-xl text-[#2A4254] font-light leading-relaxed mb-5">
                             Dren Sefa is not just a real estate consultant; he is the bridge between European standards and the dynamics of the Dubai market. Moving to Dubai in late 2022 with zero network, he built a reputation in record time as the prime address for Albanian and international investors.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             With an academic background in Business Administration and Law, Dren brings an analytical approach often missing in the market. He doesn't just sell "properties"; he analyzes assets through a macro and micro-economic lens. As an investor with his own portfolio in Germany, Kosovo, and the UAE, he understands deals from the buyer's perspective.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             What sets Dren apart is his radical "German" honesty. His philosophy is clear: Consultancy comes before the sale. If a client isn't financially prepared or an investment doesn't make economic sense, Dren advises against it openly.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             With a 9-figure sales volume – ranging from investment studios to multi-million assets – Dren Sefa is today the trusted face of the Albanian real estate market in Dubai.
                         </p>
-                        <div class="flex items-center space-x-2 text-gray-500 text-sm tracking-widest uppercase">
+                        <div class="flex items-center space-x-2 text-[#5E6E7E] text-sm tracking-widest uppercase">
                             <i data-lucide="map-pin" class="w-4 h-4"></i>
                             <span>UAE • Germany • Kosovo</span>
                         </div>
@@ -299,27 +290,27 @@
         </section>
 
         <!-- Projects CTA Section -->
-        <section class="py-20 bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505] overflow-hidden">
+        <section class="py-20 bg-gradient-to-b from-white via-[#F8F9FB] to-white overflow-hidden">
             <div class="container mx-auto px-6">
                 <div class="relative max-w-4xl mx-auto text-center">
                     <!-- Animated background elements -->
-                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-white/5 rounded-full blur-[100px] animate-pulse"></div>
-                    <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s;"></div>
+                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-[#34739D]/10 rounded-full blur-[100px] animate-pulse"></div>
+                    <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-[#34739D]/10 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s;"></div>
 
                     <div class="relative z-10 reveal">
-                        <p class="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] mb-4">Exclusive Opportunities</p>
+                        <p class="text-[10px] uppercase tracking-[0.4em] text-[#34739D] mb-4">Exclusive Opportunities</p>
                         <h2 class="text-4xl md:text-5xl font-serif mb-6">
-                            Discover Our <span class="italic text-[#D4AF37]">Premium Projects</span>
+                            Discover Projects <span class="italic text-[#34739D]">in Dubai</span>
                         </h2>
-                        <p class="text-gray-400 max-w-2xl mx-auto mb-6 leading-relaxed">
+                        <p class="text-[#45586A] max-w-2xl mx-auto mb-6 leading-relaxed">
                             Explore handpicked luxury real estate investments in Dubai's most prestigious locations. From off-plan gems to ready-to-move properties.
                         </p>
-                        <p class="text-gray-500 text-sm mb-8">
-                            This is just a selection – we have access to <span class="text-white font-medium">ALL projects in Dubai</span>.
+                        <p class="text-[#5E6E7E] text-sm mb-8">
+                            This is just a selection – we have access to <span class="text-[#041C2C] font-medium">ALL projects in Dubai</span>.
                         </p>
 
 
-                        <a href="projects.html" class="group inline-flex items-center space-x-4 bg-white text-black px-8 py-4 rounded text-xs uppercase tracking-widest font-bold hover:bg-gray-100 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                        <a href="projects.html" class="group inline-flex items-center space-x-4 bg-[#041C2C] text-white px-8 py-4 rounded text-xs uppercase tracking-widest font-bold hover:bg-[#0B3550] transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_30px_rgba(4,28,44,0.25)]">
                             <span>View Projects</span>
                             <svg class="w-5 h-5 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
@@ -329,48 +320,48 @@
         </section>
 
         <!-- Ecosystem -->
-        <section class="py-10 bg-[#0a0a0a]">
+        <section class="py-10 bg-[#F8F9FB]">
             <div class="container mx-auto px-6">
                 <div class="flex flex-col items-center text-center mb-8 reveal pt-8">
-                    <div class="w-24 h-[1px] bg-white/20 mb-4"></div>
-                    <h2 class="text-3xl md:text-4xl font-serif tracking-[0.2em] text-white uppercase text-center">The Ecosystem</h2>
-                    <div class="w-24 h-[1px] bg-white/20 mt-4"></div>
+                    <div class="w-24 h-[1px] bg-[#DCE6EE] mb-4"></div>
+                    <h2 class="text-3xl md:text-4xl font-serif tracking-[0.2em] text-[#041C2C] uppercase text-center">The Ecosystem</h2>
+                    <div class="w-24 h-[1px] bg-[#DCE6EE] mt-4"></div>
                 </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#E7EEF3] border border-[#DEE2E6]">
                     <!-- 1. HIGHLIGHT: Real Estate Advisory -->
-                    <div class="bg-[#050505] p-8 relative group reveal hover:bg-[#080808] transition-colors duration-500 md:col-span-2 border-b border-white/10">
+                    <div class="bg-white p-8 relative group reveal hover:bg-[#EEF3F7] transition-colors duration-500 md:col-span-2 border-b border-[#DEE2E6]">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="trending-up" class="w-6 h-6 ecosystem-icon"></i></div>
                         <!-- CENTERED CONTENT -->
                         <div class="h-full flex flex-col justify-center items-center text-center">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Senior Investment Advisor</div>
-                                <h3 class="text-3xl font-serif mb-4 text-gray-100">Real Estate Advisory</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-base max-w-2xl mx-auto">Acting as Senior Investment Advisor at one of the most exclusive real estate brokerages, closing 9-figure real estate transactions for his clients and leveraging deep market insights.</p>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Senior Investment Advisor</div>
+                                <h3 class="text-3xl font-serif mb-4 text-[#041C2C]">Real Estate Advisory</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-base max-w-2xl mx-auto">Acting as Senior Investment Advisor at one of the most exclusive real estate brokerages, closing 9-figure real estate transactions for his clients and leveraging deep market insights.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 2. Sefa Real Estate Holding -->
-                    <div class="bg-[#050505] p-8 relative group reveal delay-100 hover:bg-[#080808] transition-colors duration-500">
+                    <div class="bg-white p-8 relative group reveal delay-100 hover:bg-[#EEF3F7] transition-colors duration-500">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="building-2" class="w-6 h-6 ecosystem-icon"></i></div>
                         <div class="h-full flex flex-col justify-between">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Dubai • Germany • Kosovo</div>
-                                <h3 class="text-2xl font-serif mb-4 text-gray-200">Sefa Real Estate Holding</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-sm">Strategic property acquisition and management portfolio focused on long-term asset stability across key international markets.</p>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Dubai • Germany • Kosovo</div>
+                                <h3 class="text-2xl font-serif mb-4 text-[#0F2A3C]">Sefa Real Estate Holding</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-sm">Strategic property acquisition and management portfolio focused on long-term asset stability across key international markets.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3. Social Media -->
-                    <div class="bg-[#050505] p-8 relative group reveal hover:bg-[#080808] transition-colors duration-500">
+                    <div class="bg-white p-8 relative group reveal hover:bg-[#EEF3F7] transition-colors duration-500">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="smartphone" class="w-6 h-6 ecosystem-icon"></i></div>
                         <div class="h-full flex flex-col justify-between">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Social Media & Education</div>
-                                <h3 class="text-2xl font-serif mb-4 text-gray-200">Face of Albanian Real Estate in Dubai</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-sm">Through my social media platforms, I teach and educate Albanian-speaking clients on how and what to buy in the UAE property market.</p>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Social Media & Education</div>
+                                <h3 class="text-2xl font-serif mb-4 text-[#0F2A3C]">Face of Albanian Real Estate in Dubai</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-sm">Through my social media platforms, I teach and educate Albanian-speaking clients on how and what to buy in the UAE property market.</p>
                             </div>
                         </div>
                     </div>
@@ -379,20 +370,20 @@
         </section>
 
         <!-- Footer -->
-        <section class="py-12 border-t border-white/5 mb-8">
+        <section class="py-12 border-t border-[#E7EEF3] mb-8">
             <div class="container mx-auto px-6 flex flex-col items-center">
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-600 mb-8">Featured on Top TV Channels</p>
+                <p class="text-xs uppercase tracking-[0.3em] text-[#6A7886] mb-8">Featured on Top TV Channels</p>
                 <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale mb-16">
                   <div class="text-xl font-serif italic">ATV</div>
                   <div class="text-xl font-serif italic">TV DUKAGJINI</div>
                   <div class="text-xl font-serif italic">KLAN KOSOVA</div>
                 </div>
 
-                <div class="text-center space-y-3 border-t border-white/10 pt-8 w-full max-w-md">
+                <div class="text-center space-y-3 border-t border-[#DEE2E6] pt-8 w-full max-w-md">
                     <div class="text-xl font-serif font-medium tracking-wide">DREN SEFA</div>
-                    <div class="text-[10px] tracking-[0.4em] text-gray-600 uppercase">DUBAI</div>
+                    <div class="text-[10px] tracking-[0.4em] text-[#6A7886] uppercase">DUBAI</div>
                     <!-- Email Added -->
-                    <a href="mailto:info@sefa.capital" class="block text-xs tracking-[0.2em] text-gray-500 hover:text-white transition-colors mt-2">info@sefa.capital</a>
+                    <a href="mailto:info@sefa.capital" class="block text-xs tracking-[0.2em] text-[#5E6E7E] hover:text-[#041C2C] transition-colors mt-2">info@sefa.capital</a>
 
                     <div class="flex justify-center space-x-6 pt-6">
                         <a href="https://www.instagram.com/drenindubai" target="_blank" class="social-icon" aria-label="Instagram"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
@@ -401,17 +392,17 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z"/></svg>
                         </a>
                     </div>
-                    <a href="https://www.instagram.com/drenindubai" target="_blank" class="block text-[10px] tracking-[0.2em] text-gray-600 hover:text-white transition-colors mt-3">@drenindubai</a>
+                    <a href="https://www.instagram.com/drenindubai" target="_blank" class="block text-[10px] tracking-[0.2em] text-[#6A7886] hover:text-[#041C2C] transition-colors mt-3">@drenindubai</a>
                 </div>
 
                 <!-- Language Switcher -->
                 <div class="w-full flex justify-end pt-12">
                     <div class="flex items-center space-x-3 text-[10px] uppercase tracking-widest">
-                        <button onclick="showLanguage('sq')" class="text-gray-600 hover:text-white transition-colors">SQ</button>
-                        <span class="text-gray-800">|</span>
-                        <button onclick="showLanguage('de')" class="text-gray-600 hover:text-white transition-colors">DE</button>
-                        <span class="text-gray-800">|</span>
-                        <button onclick="showLanguage('en')" class="text-gray-600 hover:text-white transition-colors">EN</button>
+                        <button onclick="showLanguage('sq')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">SQ</button>
+                        <span class="text-[#CBD5DC]">|</span>
+                        <button onclick="showLanguage('de')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">DE</button>
+                        <span class="text-[#CBD5DC]">|</span>
+                        <button onclick="showLanguage('en')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">EN</button>
                     </div>
                 </div>
             </div>
@@ -424,56 +415,56 @@
     <div id="content-de" class="content-section">
         <!-- Hero -->
         <section class="relative min-h-screen flex flex-col md:flex-row items-center justify-center pt-40 pb-20 md:pt-48 overflow-hidden">
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] pointer-events-none opacity-50 mix-blend-overlay"></div>
-            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none opacity-30"></div>
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#34739D]/10 rounded-full blur-[120px] pointer-events-none opacity-50"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#34739D]/10 rounded-full blur-[120px] pointer-events-none opacity-30"></div>
 
             <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center h-full">
                 <div class="md:col-span-7 flex flex-col justify-center order-2 md:order-1 z-10 mt-10 md:mt-0">
                     <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] mb-6 reveal delay-300">
                         Märkte verbinden. <br />
-                        <span class="text-[#D4AF37] italic">Werte schaffen.</span>
+                        <span class="text-[#34739D] italic">Werte schaffen.</span>
                     </h1>
-                    <p class="text-gray-400 max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
+                    <p class="text-[#45586A] max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
                         Aufgewachsen mit deutscher Disziplin, im Herzen Albaner. Mit einem Transaktionsvolumen im 9-stelligen Bereich bietet Dren Sefa nicht nur Immobilienzugang, sondern nachhaltige Investment-Strategien und langfristige Partnerschaft im Markt von Dubai.
                     </p>
-                    <button onclick="openBookingModal()" class="inline-flex items-center space-x-3 bg-white text-black px-6 py-3 rounded text-xs uppercase tracking-widest font-bold hover:bg-gray-100 transition-all reveal delay-700">
+                    <button onclick="openBookingModal()" class="inline-flex items-center space-x-3 bg-[#041C2C] text-white px-6 py-3 rounded text-xs uppercase tracking-widest font-bold hover:bg-[#0B3550] transition-all reveal delay-700">
                         <span>Jetzt Kontakt aufnehmen</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
                 </div>
                 <div class="md:col-span-5 h-[50vh] md:h-[80vh] relative order-1 md:order-2 reveal delay-500">
-                    <div class="absolute inset-0 border border-white/10 translate-x-4 translate-y-4 md:translate-x-8 md:translate-y-8 z-0"></div>
-                    <div class="w-full h-full relative z-10 overflow-hidden bg-gray-900 grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
+                    <div class="absolute inset-0 border border-[#DEE2E6] translate-x-4 translate-y-4 md:translate-x-8 md:translate-y-8 z-0"></div>
+                    <div class="w-full h-full relative z-10 overflow-hidden bg-[#E7EEF3] grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
                         <img src="IMG_1754.jpg" alt="Dren Sefa" class="w-full h-full object-cover object-top opacity-90" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop';"/>
-                        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-[#050505] to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-white to-transparent"></div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Stats -->
-        <div class="border-y border-white/5 bg-white/[0.02]">
+        <div class="border-y border-[#E7EEF3] bg-[#F8F9FB]">
             <div class="container mx-auto px-6 py-8">
                 <div class="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12">
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="50" data-suffix="k+">0k+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Follower Online</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="40" data-suffix="k+">40k+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Follower Online</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="20" data-suffix="M+">0M+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Gesamtaufrufe</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="50" data-suffix="M+">50M+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Gesamtaufrufe</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
                         <div class="text-3xl md:text-4xl font-serif font-medium mb-1">9-Stellig</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Verkauftes Volumen</div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Verkauftes Volumen</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="10" data-suffix="+">0+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Jahre Investment-Erfahrung</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="10" data-suffix="+">10+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Jahre als Investor</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="3" data-suffix="">0</span> Märkte</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Deutschland • Kosovo • Dubai</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="3" data-suffix="">3</span> Märkte</div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Deutschland • Kosovo • Dubai</div>
                     </div>
                 </div>
             </div>
@@ -483,24 +474,24 @@
         <section class="py-16 relative">
             <div class="container mx-auto px-6">
                 <div class="mb-12 reveal">
-                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#D4AF37] mb-4">Der Weg</h2>
-                    <div class="text-3xl font-serif leading-tight">Angetrieben von <br /><span class="italic text-[#D4AF37]">globalem Ehrgeiz.</span></div>
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Der Weg</h2>
+                    <div class="text-3xl font-serif leading-tight">Angetrieben von <br /><span class="italic text-[#34739D]">globalem Ehrgeiz.</span></div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div class="reveal delay-100">
-                        <p class="text-lg md:text-xl text-gray-300 font-light leading-relaxed mb-5">
+                        <p class="text-lg md:text-xl text-[#2A4254] font-light leading-relaxed mb-5">
                             Dren Sefa ist nicht einfach nur Immobilienberater, sondern die Brücke zwischen europäischen Standards und der Dynamik des Marktes in Dubai. Ende 2022 ohne Netzwerk gestartet, baute er in Rekordzeit einen Ruf als erste Adresse für albanische und internationale Investoren auf.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             Mit akademischem Hintergrund in BWL und Recht bringt er eine analytische Tiefe mit, die im Markt oft fehlt. Er verkauft nicht bloß "Immobilien", sondern analysiert Assets durch die makro- und mikroökonomische Brille. Als jemand, der selbst ein Immobilienportfolio in Deutschland, Kosovo und den Emiraten besitzt, versteht er Investments aus der Sicht des Käufers.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             Was Dren unterscheidet, ist die radikale "deutsche" Ehrlichkeit. Seine Philosophie ist klar: Beratung kommt vor dem Verkauf. Wenn ein Kunde finanziell nicht bereit ist oder ein Investment keinen Sinn macht, kommuniziert er das offen und rät ab.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             Mit einem realisierten Transaktionsvolumen im 9-stelligen Bereich – von Investment-Studios bis zu Multi-Millionen-Assets – ist Dren Sefa heute das vertrauenswürdige Gesicht im Immobilienmarkt.
                         </p>
-                        <div class="flex items-center space-x-2 text-gray-500 text-sm tracking-widest uppercase">
+                        <div class="flex items-center space-x-2 text-[#5E6E7E] text-sm tracking-widest uppercase">
                             <i data-lucide="map-pin" class="w-4 h-4"></i>
                             <span>UAE • Deutschland • Kosovo</span>
                         </div>
@@ -513,27 +504,27 @@
         </section>
 
         <!-- Projects CTA Section -->
-        <section class="py-20 bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505] overflow-hidden">
+        <section class="py-20 bg-gradient-to-b from-white via-[#F8F9FB] to-white overflow-hidden">
             <div class="container mx-auto px-6">
                 <div class="relative max-w-4xl mx-auto text-center">
                     <!-- Animated background elements -->
-                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-white/5 rounded-full blur-[100px] animate-pulse"></div>
-                    <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s;"></div>
+                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-[#34739D]/10 rounded-full blur-[100px] animate-pulse"></div>
+                    <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-[#34739D]/10 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s;"></div>
 
                     <div class="relative z-10 reveal">
-                        <p class="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] mb-4">Exklusive Möglichkeiten</p>
+                        <p class="text-[10px] uppercase tracking-[0.4em] text-[#34739D] mb-4">Exklusive Möglichkeiten</p>
                         <h2 class="text-4xl md:text-5xl font-serif mb-6">
-                            Entdecken Sie unsere <span class="italic text-[#D4AF37]">Premium Projekte</span>
+                            Entdecken Sie Projekte <span class="italic text-[#34739D]">in Dubai</span>
                         </h2>
-                        <p class="text-gray-400 max-w-2xl mx-auto mb-6 leading-relaxed">
+                        <p class="text-[#45586A] max-w-2xl mx-auto mb-6 leading-relaxed">
                             Erkunden Sie handverlesene Luxusimmobilien-Investitionen in Dubais prestigeträchtigsten Lagen. Von Off-Plan Perlen bis zu bezugsfertigen Objekten.
                         </p>
-                        <p class="text-gray-500 text-sm mb-8">
-                            Dies ist nur eine Auswahl – wir haben Zugriff auf <span class="text-white font-medium">ALLE Projekte in Dubai</span>.
+                        <p class="text-[#5E6E7E] text-sm mb-8">
+                            Dies ist nur eine Auswahl – wir haben Zugriff auf <span class="text-[#041C2C] font-medium">ALLE Projekte in Dubai</span>.
                         </p>
 
 
-                        <a href="projects.html" class="group inline-flex items-center space-x-4 bg-white text-black px-8 py-4 rounded text-xs uppercase tracking-widest font-bold hover:bg-gray-100 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                        <a href="projects.html" class="group inline-flex items-center space-x-4 bg-[#041C2C] text-white px-8 py-4 rounded text-xs uppercase tracking-widest font-bold hover:bg-[#0B3550] transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_30px_rgba(4,28,44,0.25)]">
                             <span>Projekte Ansehen</span>
                             <svg class="w-5 h-5 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
@@ -543,49 +534,49 @@
         </section>
 
         <!-- Ecosystem -->
-        <section class="py-10 bg-[#0a0a0a]">
+        <section class="py-10 bg-[#F8F9FB]">
             <div class="container mx-auto px-6">
                 <div class="flex flex-col items-center text-center mb-8 reveal pt-8">
-                    <div class="w-24 h-[1px] bg-white/20 mb-4"></div>
-                    <h2 class="text-3xl md:text-4xl font-serif tracking-[0.2em] text-white uppercase text-center">Das Ökosystem</h2>
-                    <div class="w-24 h-[1px] bg-white/20 mt-4"></div>
+                    <div class="w-24 h-[1px] bg-[#DCE6EE] mb-4"></div>
+                    <h2 class="text-3xl md:text-4xl font-serif tracking-[0.2em] text-[#041C2C] uppercase text-center">Das Ökosystem</h2>
+                    <div class="w-24 h-[1px] bg-[#DCE6EE] mt-4"></div>
                 </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#E7EEF3] border border-[#DEE2E6]">
                     <!-- 1. HIGHLIGHT -->
-                    <div class="bg-[#050505] p-8 relative group reveal hover:bg-[#080808] transition-colors duration-500 md:col-span-2 border-b border-white/10">
+                    <div class="bg-white p-8 relative group reveal hover:bg-[#EEF3F7] transition-colors duration-500 md:col-span-2 border-b border-[#DEE2E6]">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="trending-up" class="w-6 h-6 ecosystem-icon"></i></div>
                         <!-- CENTERED CONTENT -->
                         <div class="h-full flex flex-col justify-center items-center text-center">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Senior Investment Advisor</div>
-                                <h3 class="text-3xl font-serif mb-4 text-gray-100">Immobilienberatung</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-base max-w-2xl mx-auto">Er agiert als Senior Investment Advisor bei einem führenden Immobilienkonzern und schließt Transaktionen im 9-stelligen Bereich ab für seine Kunden, gestützt auf tiefe Marktkenntnis.</p>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Senior Investment Advisor</div>
+                                <h3 class="text-3xl font-serif mb-4 text-[#041C2C]">Immobilienberatung</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-base max-w-2xl mx-auto">Er agiert als Senior Investment Advisor bei einem führenden Immobilienkonzern und schließt Transaktionen im 9-stelligen Bereich ab für seine Kunden, gestützt auf tiefe Marktkenntnis.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 2. Sefa Real Estate Holding -->
-                    <div class="bg-[#050505] p-8 relative group reveal delay-100 hover:bg-[#080808] transition-colors duration-500">
+                    <div class="bg-white p-8 relative group reveal delay-100 hover:bg-[#EEF3F7] transition-colors duration-500">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="building-2" class="w-6 h-6 ecosystem-icon"></i></div>
                         <div class="h-full flex flex-col justify-between">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Dubai • Deutschland • Kosovo</div>
-                                <h3 class="text-2xl font-serif mb-4 text-gray-200">Sefa Real Estate Holding</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-sm">Strategischer Immobilienerwerb und Portfoliomanagement mit Fokus auf langfristige Stabilität in internationalen Schlüsselmärkten.</p>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Dubai • Deutschland • Kosovo</div>
+                                <h3 class="text-2xl font-serif mb-4 text-[#0F2A3C]">Sefa Real Estate Holding</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-sm">Strategischer Immobilienerwerb und Portfoliomanagement mit Fokus auf langfristige Stabilität in internationalen Schlüsselmärkten.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3. Social Media -->
-                    <div class="bg-[#050505] p-8 relative group reveal hover:bg-[#080808] transition-colors duration-500">
+                    <div class="bg-white p-8 relative group reveal hover:bg-[#EEF3F7] transition-colors duration-500">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="smartphone" class="w-6 h-6 ecosystem-icon"></i></div>
                         <div class="h-full flex flex-col justify-between">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Social Media & Bildung</div>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Social Media & Bildung</div>
                                 <!-- KORRIGIERT: Deutsch -->
-                                <h3 class="text-2xl font-serif mb-4 text-gray-200">Das Gesicht für albanische Immobilien in Dubai</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-sm">Über seine Social-Media-Kanäle lehrt und informiert er albanischsprachige Kunden darüber, wie und welche Immobilien sie in den VAE erwerben sollten.</p>
+                                <h3 class="text-2xl font-serif mb-4 text-[#0F2A3C]">Das Gesicht für albanische Immobilien in Dubai</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-sm">Über seine Social-Media-Kanäle lehrt und informiert er albanischsprachige Kunden darüber, wie und welche Immobilien sie in den VAE erwerben sollten.</p>
                             </div>
                         </div>
                     </div>
@@ -594,21 +585,21 @@
         </section>
 
         <!-- Footer -->
-        <section class="py-12 border-t border-white/5 mb-8">
+        <section class="py-12 border-t border-[#E7EEF3] mb-8">
             <div class="container mx-auto px-6 flex flex-col items-center">
                 <!-- KORRIGIERT: Deutsch -->
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-600 mb-8">Bekannt aus führenden TV-Sendern</p>
+                <p class="text-xs uppercase tracking-[0.3em] text-[#6A7886] mb-8">Bekannt aus führenden TV-Sendern</p>
                 <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale mb-16">
                   <div class="text-xl font-serif italic">ATV</div>
                   <div class="text-xl font-serif italic">TV DUKAGJINI</div>
                   <div class="text-xl font-serif italic">KLAN KOSOVA</div>
                 </div>
 
-                <div class="text-center space-y-3 border-t border-white/10 pt-8 w-full max-w-md">
+                <div class="text-center space-y-3 border-t border-[#DEE2E6] pt-8 w-full max-w-md">
                     <div class="text-xl font-serif font-medium tracking-wide">DREN SEFA</div>
-                    <div class="text-[10px] tracking-[0.4em] text-gray-600 uppercase">DUBAI</div>
+                    <div class="text-[10px] tracking-[0.4em] text-[#6A7886] uppercase">DUBAI</div>
                     <!-- Email Added -->
-                    <a href="mailto:info@sefa.capital" class="block text-xs tracking-[0.2em] text-gray-500 hover:text-white transition-colors mt-2">info@sefa.capital</a>
+                    <a href="mailto:info@sefa.capital" class="block text-xs tracking-[0.2em] text-[#5E6E7E] hover:text-[#041C2C] transition-colors mt-2">info@sefa.capital</a>
 
                     <div class="flex justify-center space-x-6 pt-6">
                         <a href="https://www.instagram.com/drenindubai" target="_blank" class="social-icon" aria-label="Instagram"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
@@ -617,17 +608,17 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z"/></svg>
                         </a>
                     </div>
-                    <a href="https://www.instagram.com/drenindubai" target="_blank" class="block text-[10px] tracking-[0.2em] text-gray-600 hover:text-white transition-colors mt-3">@drenindubai</a>
+                    <a href="https://www.instagram.com/drenindubai" target="_blank" class="block text-[10px] tracking-[0.2em] text-[#6A7886] hover:text-[#041C2C] transition-colors mt-3">@drenindubai</a>
                 </div>
 
                 <!-- Language Switcher -->
                 <div class="w-full flex justify-end pt-12">
                     <div class="flex items-center space-x-3 text-[10px] uppercase tracking-widest">
-                        <button onclick="showLanguage('sq')" class="text-gray-600 hover:text-white transition-colors">SQ</button>
-                        <span class="text-gray-800">|</span>
-                        <button onclick="showLanguage('de')" class="text-gray-600 hover:text-white transition-colors">DE</button>
-                        <span class="text-gray-800">|</span>
-                        <button onclick="showLanguage('en')" class="text-gray-600 hover:text-white transition-colors">EN</button>
+                        <button onclick="showLanguage('sq')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">SQ</button>
+                        <span class="text-[#CBD5DC]">|</span>
+                        <button onclick="showLanguage('de')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">DE</button>
+                        <span class="text-[#CBD5DC]">|</span>
+                        <button onclick="showLanguage('en')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">EN</button>
                     </div>
                 </div>
             </div>
@@ -640,56 +631,56 @@
     <div id="content-sq" class="content-section active">
         <!-- Hero -->
         <section class="relative min-h-screen flex flex-col md:flex-row items-center justify-center pt-24 md:pt-0 overflow-hidden">
-            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-[120px] pointer-events-none opacity-50 mix-blend-overlay"></div>
-            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-blue-900/10 rounded-full blur-[120px] pointer-events-none opacity-30"></div>
+            <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-[#34739D]/10 rounded-full blur-[120px] pointer-events-none opacity-50"></div>
+            <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#34739D]/10 rounded-full blur-[120px] pointer-events-none opacity-30"></div>
 
             <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center h-full">
                 <div class="md:col-span-7 flex flex-col justify-center order-2 md:order-1 z-10 pl-0 md:pl-0">
                     <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif leading-[1.1] mb-6 reveal delay-300">
                         Duke bashkuar tregjet. <br />
-                        <span class="text-[#D4AF37] italic">Duke ndërtuar trashëgimi.</span>
+                        <span class="text-[#34739D] italic">Duke ndërtuar trashëgimi.</span>
                     </h1>
-                    <p class="text-gray-400 max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
+                    <p class="text-[#45586A] max-w-lg text-sm md:text-base leading-relaxed mb-8 reveal delay-500">
                         I rritur me disiplinën gjermane dhe zemrën shqiptare. Me një volum transaksionesh që tejkalon 9 shifra, Dren Sefa ofron strategji investimi të qëndrueshme dhe partneritet afatgjatë për investitorët në tregun e Dubait.
                     </p>
-                    <button onclick="openBookingModal()" class="inline-flex items-center space-x-3 bg-white text-black px-6 py-3 rounded text-xs uppercase tracking-widest font-bold hover:bg-gray-100 transition-all reveal delay-700">
+                    <button onclick="openBookingModal()" class="inline-flex items-center space-x-3 bg-[#041C2C] text-white px-6 py-3 rounded text-xs uppercase tracking-widest font-bold hover:bg-[#0B3550] transition-all reveal delay-700">
                         <span>Na kontakto tani</span>
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
                     </button>
                 </div>
                 <div class="md:col-span-5 h-[50vh] md:h-[80vh] relative order-1 md:order-2 reveal delay-500">
-                    <div class="absolute inset-0 border border-white/10 translate-x-4 translate-y-4 md:translate-x-8 md:translate-y-8 z-0"></div>
-                    <div class="w-full h-full relative z-10 overflow-hidden bg-gray-900 grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
+                    <div class="absolute inset-0 border border-[#DEE2E6] translate-x-4 translate-y-4 md:translate-x-8 md:translate-y-8 z-0"></div>
+                    <div class="w-full h-full relative z-10 overflow-hidden bg-[#E7EEF3] grayscale hover:grayscale-0 transition-all duration-700 ease-in-out">
                         <img src="IMG_1754.jpg" alt="Dren Sefa" class="w-full h-full object-cover object-top opacity-90" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=2071&auto=format&fit=crop';"/>
-                        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-[#050505] to-transparent"></div>
+                        <div class="absolute bottom-0 left-0 w-full h-1/3 bg-gradient-to-t from-white to-transparent"></div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Stats -->
-        <div class="border-y border-white/5 bg-white/[0.02]">
+        <div class="border-y border-[#E7EEF3] bg-[#F8F9FB]">
             <div class="container mx-auto px-6 py-8">
                 <div class="flex flex-wrap justify-center md:justify-start gap-6 md:gap-12">
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="50" data-suffix="k+">0k+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Follower Online</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="40" data-suffix="k+">40k+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Follower Online</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="20" data-suffix="M+">0M+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Shikime Totale</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="50" data-suffix="M+">50M+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Shikime Totale</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
                         <div class="text-3xl md:text-4xl font-serif font-medium mb-1">9-Shifrore</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Asete të Shitura</div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Asete të Shitura</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="10" data-suffix="+">0+</span></div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Vite Përvojë Investimi</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="10" data-suffix="+">10+</span></div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Vite si Investitor</div>
                     </div>
                     <div class="text-center md:text-left reveal delay-700">
-                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="3" data-suffix="">0</span> Tregje</div>
-                        <div class="text-xs uppercase tracking-widest text-gray-500">Gjermani • Kosovë • Dubai</div>
+                        <div class="text-3xl md:text-4xl font-serif font-medium mb-1"><span class="stat-num" data-target="3" data-suffix="">3</span> Tregje</div>
+                        <div class="text-xs uppercase tracking-widest text-[#5E6E7E]">Gjermani • Kosovë • Dubai</div>
                     </div>
                 </div>
             </div>
@@ -699,24 +690,24 @@
         <section class="py-16 relative">
             <div class="container mx-auto px-6">
                 <div class="mb-12 reveal">
-                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#D4AF37] mb-4">Rrugëtimi</h2>
-                    <div class="text-3xl font-serif leading-tight">I udhëhequr nga <br /><span class="italic text-[#D4AF37]">ambicia globale.</span></div>
+                    <h2 class="text-xs uppercase tracking-[0.3em] text-[#34739D] mb-4">Rrugëtimi</h2>
+                    <div class="text-3xl font-serif leading-tight">I udhëhequr nga <br /><span class="italic text-[#34739D]">ambicia globale.</span></div>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
                     <div class="reveal delay-100">
-                        <p class="text-lg md:text-xl text-gray-300 font-light leading-relaxed mb-5">
+                        <p class="text-lg md:text-xl text-[#2A4254] font-light leading-relaxed mb-5">
                             Dren Sefa nuk është thjesht një konsulent imobiliar; ai është ura lidhëse mes standardeve evropiane dhe dinamikës së tregut të Dubait. I zhvendosur në Dubai në fund të vitit 2022, pa asnjë rrjet njohjesh dhe duke nisur nga zeroja, ai arriti të ndërtojë brenda një kohe rekord reputacionin si adresa kryesore për investitorët shqiptarë dhe ndërkombëtarë.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             Me një formim akademik në Administrim Biznesi dhe Drejtësi, Dreni sjell një qasje analitike që mungon shpesh në treg. Ai nuk shet thjesht "prona", por analizon asete përmes prizmit makro dhe mikro-ekonomik. Si dikush që zotëron portofolin e tij të pronave në Gjermani, Kosovë dhe Emirate, ai e kupton investimin nga këpucët e blerësit, jo të shitësit.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             Ajo që e dallon Drenin është ndershmëria radikale "gjermane". Filozofia e tij është e qartë: Konsulenca vjen para shitjes. Nëse një klient nuk është i përgatitur financiarisht ose nëse një investim nuk bën sens ekonomik, Dreni tërhiqet dhe e komunikon këtë hapur.
                         </p>
-                        <p class="text-gray-400 font-light leading-relaxed mb-5">
+                        <p class="text-[#45586A] font-light leading-relaxed mb-5">
                             Me një volum shitjesh që kap shifra 9-shifrore – nga studiot investive e deri tek asetet multi-milionëshe – Dren Sefa është sot fytyra e besueshme e tregut imobiliar shqiptar në Dubai.
                         </p>
-                        <div class="flex items-center space-x-2 text-gray-500 text-sm tracking-widest uppercase">
+                        <div class="flex items-center space-x-2 text-[#5E6E7E] text-sm tracking-widest uppercase">
                             <i data-lucide="map-pin" class="w-4 h-4"></i>
                             <span>UAE • Gjermani • Kosovë</span>
                         </div>
@@ -729,27 +720,27 @@
         </section>
 
         <!-- Projects CTA Section -->
-        <section class="py-20 bg-gradient-to-b from-[#050505] via-[#0a0a0a] to-[#050505] overflow-hidden">
+        <section class="py-20 bg-gradient-to-b from-white via-[#F8F9FB] to-white overflow-hidden">
             <div class="container mx-auto px-6">
                 <div class="relative max-w-4xl mx-auto text-center">
                     <!-- Animated background elements -->
-                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-white/5 rounded-full blur-[100px] animate-pulse"></div>
-                    <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-white/5 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s;"></div>
+                    <div class="absolute -top-20 -left-20 w-64 h-64 bg-[#34739D]/10 rounded-full blur-[100px] animate-pulse"></div>
+                    <div class="absolute -bottom-20 -right-20 w-64 h-64 bg-[#34739D]/10 rounded-full blur-[100px] animate-pulse" style="animation-delay: 1s;"></div>
 
                     <div class="relative z-10 reveal">
-                        <p class="text-[10px] uppercase tracking-[0.4em] text-[#D4AF37] mb-4">Mundësi Ekskluzive</p>
+                        <p class="text-[10px] uppercase tracking-[0.4em] text-[#34739D] mb-4">Mundësi Ekskluzive</p>
                         <h2 class="text-4xl md:text-5xl font-serif mb-6">
-                            Zbuloni Projektet tona <span class="italic text-[#D4AF37]">Premium</span>
+                            Zbuloni Projektet <span class="italic text-[#34739D]">në Dubai</span>
                         </h2>
-                        <p class="text-gray-400 max-w-2xl mx-auto mb-6 leading-relaxed">
+                        <p class="text-[#45586A] max-w-2xl mx-auto mb-6 leading-relaxed">
                             Eksploroni investime të zgjedhura në pasuri të paluajtshme luksoze në lokacionet më prestigjioze të Dubait. Nga projekte off-plan deri te prona të gatshme.
                         </p>
-                        <p class="text-gray-500 text-sm mb-8">
-                            Kjo është vetëm një përzgjedhje – ne kemi qasje në <span class="text-white font-medium">TË GJITHA projektet në Dubai</span>.
+                        <p class="text-[#5E6E7E] text-sm mb-8">
+                            Kjo është vetëm një përzgjedhje – ne kemi qasje në <span class="text-[#041C2C] font-medium">TË GJITHA projektet në Dubai</span>.
                         </p>
 
 
-                        <a href="projects.html" class="group inline-flex items-center space-x-4 bg-white text-black px-8 py-4 rounded text-xs uppercase tracking-widest font-bold hover:bg-gray-100 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]">
+                        <a href="projects.html" class="group inline-flex items-center space-x-4 bg-[#041C2C] text-white px-8 py-4 rounded text-xs uppercase tracking-widest font-bold hover:bg-[#0B3550] transition-all duration-300 hover:scale-105 hover:shadow-[0_10px_30px_rgba(4,28,44,0.25)]">
                             <span>Shiko Projektet</span>
                             <svg class="w-5 h-5 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
@@ -759,50 +750,50 @@
         </section>
 
         <!-- Ecosystem -->
-        <section class="py-10 bg-[#0a0a0a]">
+        <section class="py-10 bg-[#F8F9FB]">
             <div class="container mx-auto px-6">
                 <!-- Titel zentriert & hervorgehoben -->
                 <div class="flex flex-col items-center text-center mb-8 reveal pt-8">
-                    <div class="w-24 h-[1px] bg-white/20 mb-4"></div>
-                    <h2 class="text-3xl md:text-4xl font-serif tracking-[0.2em] text-white uppercase text-center">Ekosistemi</h2>
-                    <div class="w-24 h-[1px] bg-white/20 mt-4"></div>
+                    <div class="w-24 h-[1px] bg-[#DCE6EE] mb-4"></div>
+                    <h2 class="text-3xl md:text-4xl font-serif tracking-[0.2em] text-[#041C2C] uppercase text-center">Ekosistemi</h2>
+                    <div class="w-24 h-[1px] bg-[#DCE6EE] mt-4"></div>
                 </div>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10 border border-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-[#E7EEF3] border border-[#DEE2E6]">
                     <!-- 1. HIGHLIGHT: Real Estate Advisory (Full Width) -->
-                    <div class="bg-[#050505] p-8 relative group reveal hover:bg-[#080808] transition-colors duration-500 md:col-span-2 border-b border-white/10">
+                    <div class="bg-white p-8 relative group reveal hover:bg-[#EEF3F7] transition-colors duration-500 md:col-span-2 border-b border-[#DEE2E6]">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="trending-up" class="w-6 h-6 ecosystem-icon"></i></div>
                         <!-- CENTERED CONTENT -->
                         <div class="h-full flex flex-col justify-center items-center text-center">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Këshilltar i Lartë Investimesh</div>
-                                <h3 class="text-3xl font-serif mb-4 text-gray-100">Këshillim për Pasuri të Paluajtshme</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-base max-w-2xl mx-auto">Duke vepruar si Këshilltar i Lartë Investimesh në një nga brokerimet më ekskluzive, duke mbyllur transaksione imobiliare 9-shifrore për klientët e tij dhe duke shfrytëzuar njohuri të thella të tregut.</p>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Këshilltar i Lartë Investimesh</div>
+                                <h3 class="text-3xl font-serif mb-4 text-[#041C2C]">Këshillim për Pasuri të Paluajtshme</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-base max-w-2xl mx-auto">Duke vepruar si Këshilltar i Lartë Investimesh në një nga brokerimet më ekskluzive, duke mbyllur transaksione imobiliare 9-shifrore për klientët e tij dhe duke shfrytëzuar njohuri të thella të tregut.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 2. Sefa Real Estate Holding -->
-                    <div class="bg-[#050505] p-8 relative group reveal delay-100 hover:bg-[#080808] transition-colors duration-500">
+                    <div class="bg-white p-8 relative group reveal delay-100 hover:bg-[#EEF3F7] transition-colors duration-500">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="building-2" class="w-6 h-6 ecosystem-icon"></i></div>
                         <div class="h-full flex flex-col justify-between">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Dubai • Gjermani • Kosovë</div>
-                                <h3 class="text-2xl font-serif mb-4 text-gray-200">Sefa Real Estate Holding</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-sm">Blerja strategjike e pronave dhe menaxhimi i portofolit me fokus në stabilitetin afatgjatë të aseteve në tregjet kryesore ndërkombëtare.</p>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Dubai • Gjermani • Kosovë</div>
+                                <h3 class="text-2xl font-serif mb-4 text-[#0F2A3C]">Sefa Real Estate Holding</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-sm">Blerja strategjike e pronave dhe menaxhimi i portofolit me fokus në stabilitetin afatgjatë të aseteve në tregjet kryesore ndërkombëtare.</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 3. Social Media -->
-                    <div class="bg-[#050505] p-8 relative group reveal hover:bg-[#080808] transition-colors duration-500">
+                    <div class="bg-white p-8 relative group reveal hover:bg-[#EEF3F7] transition-colors duration-500">
                         <div class="absolute top-8 right-8 opacity-20"><i data-lucide="smartphone" class="w-6 h-6 ecosystem-icon"></i></div>
                         <div class="h-full flex flex-col justify-between">
                             <div>
-                                <div class="text-xs text-gray-500 uppercase tracking-widest mb-3">Media Sociale & Edukim</div>
+                                <div class="text-xs text-[#5E6E7E] uppercase tracking-widest mb-3">Media Sociale & Edukim</div>
                                 <!-- KORRIGIERT: Albanisch -->
-                                <h3 class="text-2xl font-serif mb-4 text-gray-200">Fytyra e Real Estate Shqiptar në Dubai</h3>
-                                <p class="text-gray-400 font-light leading-relaxed text-sm">Përmes platformave të tij sociale, ai mëson dhe edukon klientët shqipfolës se si dhe çfarë të blejnë në tregun e pronave në Emirate.</p>
+                                <h3 class="text-2xl font-serif mb-4 text-[#0F2A3C]">Fytyra e Real Estate Shqiptar në Dubai</h3>
+                                <p class="text-[#45586A] font-light leading-relaxed text-sm">Përmes platformave të tij sociale, ai mëson dhe edukon klientët shqipfolës se si dhe çfarë të blejnë në tregun e pronave në Emirate.</p>
                             </div>
                         </div>
                     </div>
@@ -811,35 +802,35 @@
         </section>
 
         <!-- TV & Interviews -->
-        <section class="py-16 border-t border-white/5">
+        <section class="py-16 border-t border-[#E7EEF3]">
             <div class="container mx-auto px-6 flex flex-col items-center">
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-600 mb-8">Transmetuar në Kanalet Kryesore TV</p>
+                <p class="text-xs uppercase tracking-[0.3em] text-[#6A7886] mb-8">Transmetuar në Kanalet Kryesore TV</p>
                 <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-40 grayscale mb-16">
                   <div class="text-xl font-serif italic">ATV</div>
                   <div class="text-xl font-serif italic">TV DUKAGJINI</div>
                   <div class="text-xl font-serif italic">KLAN KOSOVA</div>
                 </div>
 
-                <p class="text-xs uppercase tracking-[0.3em] text-gray-600 mb-8">Shiko Intervistat</p>
+                <p class="text-xs uppercase tracking-[0.3em] text-[#6A7886] mb-8">Shiko Intervistat</p>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full max-w-4xl">
                     <div class="video-facade relative aspect-video rounded overflow-hidden cursor-pointer group bg-cover bg-center" style="background-image:url('https://img.youtube.com/vi/FCygkgFK6f4/hqdefault.jpg')" onclick="loadInterview(this, 'FCygkgFK6f4')">
-                        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                        <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                             <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i data-lucide="play" class="w-5 h-5 text-black ml-0.5"></i>
+                                <i data-lucide="play" class="w-5 h-5 text-[#041C2C] ml-0.5"></i>
                             </div>
                         </div>
                     </div>
                     <div class="video-facade relative aspect-video rounded overflow-hidden cursor-pointer group bg-cover bg-center" style="background-image:url('https://img.youtube.com/vi/FT7_NAaYFGg/hqdefault.jpg')" onclick="loadInterview(this, 'FT7_NAaYFGg')">
-                        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                        <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                             <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i data-lucide="play" class="w-5 h-5 text-black ml-0.5"></i>
+                                <i data-lucide="play" class="w-5 h-5 text-[#041C2C] ml-0.5"></i>
                             </div>
                         </div>
                     </div>
                     <div class="video-facade relative aspect-video rounded overflow-hidden cursor-pointer group bg-cover bg-center" style="background-image:url('https://img.youtube.com/vi/uylPsUCRn_A/hqdefault.jpg')" onclick="loadInterview(this, 'uylPsUCRn_A')">
-                        <div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-colors flex items-center justify-center">
+                        <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex items-center justify-center">
                             <div class="w-14 h-14 rounded-full bg-white/90 flex items-center justify-center group-hover:scale-110 transition-transform">
-                                <i data-lucide="play" class="w-5 h-5 text-black ml-0.5"></i>
+                                <i data-lucide="play" class="w-5 h-5 text-[#041C2C] ml-0.5"></i>
                             </div>
                         </div>
                     </div>
@@ -848,14 +839,14 @@
         </section>
 
         <!-- Footer -->
-        <section class="py-12 border-t border-white/5 mb-8">
+        <section class="py-12 border-t border-[#E7EEF3] mb-8">
             <div class="container mx-auto px-6 flex flex-col items-center">
                 <!-- FINAL FOOTER -->
-                <div class="text-center space-y-3 border-t border-white/10 pt-8 w-full max-w-md">
+                <div class="text-center space-y-3 border-t border-[#DEE2E6] pt-8 w-full max-w-md">
                     <div class="text-xl font-serif font-medium tracking-wide">DREN SEFA</div>
-                    <div class="text-[10px] tracking-[0.4em] text-gray-600 uppercase">DUBAI</div>
+                    <div class="text-[10px] tracking-[0.4em] text-[#6A7886] uppercase">DUBAI</div>
                     <!-- Email Added -->
-                    <a href="mailto:info@sefa.capital" class="block text-xs tracking-[0.2em] text-gray-500 hover:text-white transition-colors mt-2">info@sefa.capital</a>
+                    <a href="mailto:info@sefa.capital" class="block text-xs tracking-[0.2em] text-[#5E6E7E] hover:text-[#041C2C] transition-colors mt-2">info@sefa.capital</a>
 
                     <!-- Footer Socials -->
                     <div class="flex justify-center space-x-6 pt-6">
@@ -865,17 +856,17 @@
                             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.589 6.686a4.793 4.793 0 0 1-3.77-4.245V2h-3.445v13.672a2.896 2.896 0 0 1-5.201 1.743l-.002-.001.002.001a2.895 2.895 0 0 1 3.183-4.51v-3.5a6.329 6.329 0 0 0-5.394 10.692 6.33 6.33 0 0 0 10.857-4.424V8.687a8.182 8.182 0 0 0 4.773 1.526V6.79a4.831 4.831 0 0 1-1.003-.104z"/></svg>
                         </a>
                     </div>
-                    <a href="https://www.instagram.com/drenindubai" target="_blank" class="block text-[10px] tracking-[0.2em] text-gray-600 hover:text-white transition-colors mt-3">@drenindubai</a>
+                    <a href="https://www.instagram.com/drenindubai" target="_blank" class="block text-[10px] tracking-[0.2em] text-[#6A7886] hover:text-[#041C2C] transition-colors mt-3">@drenindubai</a>
                 </div>
 
                 <!-- Language Switcher -->
                 <div class="w-full flex justify-end pt-12">
                     <div class="flex items-center space-x-3 text-[10px] uppercase tracking-widest">
-                        <button onclick="showLanguage('sq')" class="text-gray-600 hover:text-white transition-colors">SQ</button>
-                        <span class="text-gray-800">|</span>
-                        <button onclick="showLanguage('de')" class="text-gray-600 hover:text-white transition-colors">DE</button>
-                        <span class="text-gray-800">|</span>
-                        <button onclick="showLanguage('en')" class="text-gray-600 hover:text-white transition-colors">EN</button>
+                        <button onclick="showLanguage('sq')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">SQ</button>
+                        <span class="text-[#CBD5DC]">|</span>
+                        <button onclick="showLanguage('de')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">DE</button>
+                        <span class="text-[#CBD5DC]">|</span>
+                        <button onclick="showLanguage('en')" class="text-[#6A7886] hover:text-[#041C2C] transition-colors">EN</button>
                     </div>
                 </div>
             </div>
@@ -900,6 +891,7 @@
         (function () {
             const counters = document.querySelectorAll('.stat-num');
             if (!counters.length) return;
+            counters.forEach(function (el) { el.textContent = '0' + (el.dataset.suffix || ''); });
 
             function animateCounter(el) {
                 const target = parseFloat(el.dataset.target);
@@ -1219,151 +1211,151 @@
     <!-- Booking Modal -->
     <div id="bookingModal" class="hidden fixed inset-0 z-50 overflow-y-auto">
         <!-- Backdrop -->
-        <div class="fixed inset-0 bg-black/80 backdrop-blur-sm" onclick="closeBookingModal()"></div>
+        <div class="fixed inset-0 bg-[#041C2C]/60 backdrop-blur-sm" onclick="closeBookingModal()"></div>
 
         <!-- Modal Content -->
         <div class="flex min-h-screen items-center justify-center p-4">
-            <div class="relative bg-[#0a0a0a] border border-white/10 rounded-lg max-w-2xl w-full p-8 shadow-2xl">
+            <div class="relative bg-white border border-[#DEE2E6] rounded-lg max-w-2xl w-full p-8 shadow-2xl">
                 <!-- Close Button -->
-                <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">&times;</button>
+                <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-[#45586A] hover:text-[#041C2C] text-2xl">&times;</button>
 
                 <!-- Header -->
                 <div class="mb-6">
-                    <h2 class="text-3xl font-bold mb-2 text-white font-serif" id="modal-title"></h2>
-                    <p class="text-gray-400 text-sm" id="modal-subtitle"></p>
+                    <h2 class="text-3xl font-bold mb-2 text-[#041C2C] font-serif" id="modal-title"></h2>
+                    <p class="text-[#45586A] text-sm" id="modal-subtitle"></p>
                 </div>
 
                 <!-- Form -->
                 <form id="bookingForm" onsubmit="submitBookingForm(event)" class="space-y-5">
                     <!-- Name -->
                     <div>
-                        <label class="block text-sm font-medium mb-2 text-white" id="label-name"></label>
+                        <label class="block text-sm font-medium mb-2 text-[#041C2C]" id="label-name"></label>
                         <input type="text" name="Name" required
-                               class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors">
+                               class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
                     </div>
 
                     <!-- Email -->
                     <div>
-                        <label class="block text-sm font-medium mb-2 text-white" id="label-email"></label>
+                        <label class="block text-sm font-medium mb-2 text-[#041C2C]" id="label-email"></label>
                         <input type="email" name="Email" required
-                               class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors">
+                               class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
                     </div>
 
                     <!-- Phone -->
                     <div>
-                        <label class="block text-sm font-medium mb-2 text-white" id="label-phone"></label>
+                        <label class="block text-sm font-medium mb-2 text-[#041C2C]" id="label-phone"></label>
                         <div class="flex gap-2">
                             <select name="Vorwahl" required
-                                    class="w-[38%] bg-white/5 border border-white/10 rounded px-2 py-3 text-white focus:outline-none focus:border-white transition-colors">
-                                <option value="" disabled selected class="bg-[#0a0a0a]">Code</option>
-                                <option value="+355" class="bg-[#0a0a0a]">🇦🇱 +355</option>
-                                <option value="+383" class="bg-[#0a0a0a]">🇽🇰 +383</option>
-                                <option value="+389" class="bg-[#0a0a0a]">🇲🇰 +389</option>
-                                <option value="+382" class="bg-[#0a0a0a]">🇲🇪 +382</option>
-                                <option value="+49" class="bg-[#0a0a0a]">🇩🇪 +49</option>
-                                <option value="+43" class="bg-[#0a0a0a]">🇦🇹 +43</option>
-                                <option value="+41" class="bg-[#0a0a0a]">🇨🇭 +41</option>
-                                <option value="+971" class="bg-[#0a0a0a]">🇦🇪 +971</option>
-                                <option value="+1" class="bg-[#0a0a0a]">🇺🇸 +1 (USA)</option>
-                                <option value="+1" class="bg-[#0a0a0a]">🇨🇦 +1 (Kanada)</option>
-                                <option value="+385" class="bg-[#0a0a0a]">🇭🇷 +385</option>
-                                <option value="+386" class="bg-[#0a0a0a]">🇸🇮 +386</option>
-                                <option value="+387" class="bg-[#0a0a0a]">🇧🇦 +387</option>
-                                <option value="+381" class="bg-[#0a0a0a]">🇷🇸 +381</option>
-                                <option value="+33" class="bg-[#0a0a0a]">🇫🇷 +33</option>
-                                <option value="+32" class="bg-[#0a0a0a]">🇧🇪 +32</option>
-                                <option value="+31" class="bg-[#0a0a0a]">🇳🇱 +31</option>
-                                <option value="+352" class="bg-[#0a0a0a]">🇱🇺 +352</option>
-                                <option value="+423" class="bg-[#0a0a0a]">🇱🇮 +423</option>
-                                <option value="+377" class="bg-[#0a0a0a]">🇲🇨 +377</option>
-                                <option value="+39" class="bg-[#0a0a0a]">🇮🇹 +39</option>
-                                <option value="+34" class="bg-[#0a0a0a]">🇪🇸 +34</option>
-                                <option value="+351" class="bg-[#0a0a0a]">🇵🇹 +351</option>
-                                <option value="+30" class="bg-[#0a0a0a]">🇬🇷 +30</option>
-                                <option value="+356" class="bg-[#0a0a0a]">🇲🇹 +356</option>
-                                <option value="+378" class="bg-[#0a0a0a]">🇸🇲 +378</option>
-                                <option value="+376" class="bg-[#0a0a0a]">🇦🇩 +376</option>
-                                <option value="+45" class="bg-[#0a0a0a]">🇩🇰 +45</option>
-                                <option value="+46" class="bg-[#0a0a0a]">🇸🇪 +46</option>
-                                <option value="+47" class="bg-[#0a0a0a]">🇳🇴 +47</option>
-                                <option value="+358" class="bg-[#0a0a0a]">🇫🇮 +358</option>
-                                <option value="+354" class="bg-[#0a0a0a]">🇮🇸 +354</option>
-                                <option value="+44" class="bg-[#0a0a0a]">🇬🇧 +44</option>
-                                <option value="+353" class="bg-[#0a0a0a]">🇮🇪 +353</option>
-                                <option value="+48" class="bg-[#0a0a0a]">🇵🇱 +48</option>
-                                <option value="+420" class="bg-[#0a0a0a]">🇨🇿 +420</option>
-                                <option value="+421" class="bg-[#0a0a0a]">🇸🇰 +421</option>
-                                <option value="+36" class="bg-[#0a0a0a]">🇭🇺 +36</option>
-                                <option value="+40" class="bg-[#0a0a0a]">🇷🇴 +40</option>
-                                <option value="+359" class="bg-[#0a0a0a]">🇧🇬 +359</option>
-                                <option value="+373" class="bg-[#0a0a0a]">🇲🇩 +373</option>
-                                <option value="+380" class="bg-[#0a0a0a]">🇺🇦 +380</option>
-                                <option value="+372" class="bg-[#0a0a0a]">🇪🇪 +372</option>
-                                <option value="+371" class="bg-[#0a0a0a]">🇱🇻 +371</option>
-                                <option value="+370" class="bg-[#0a0a0a]">🇱🇹 +370</option>
-                                <option value="+90" class="bg-[#0a0a0a]">🇹🇷 +90</option>
+                                    class="w-[38%] bg-[#F8F9FB] border border-[#DEE2E6] rounded px-2 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                                <option value="" disabled selected class="bg-[#F8F9FB]">Code</option>
+                                <option value="+355" class="bg-[#F8F9FB]">🇦🇱 +355</option>
+                                <option value="+383" class="bg-[#F8F9FB]">🇽🇰 +383</option>
+                                <option value="+389" class="bg-[#F8F9FB]">🇲🇰 +389</option>
+                                <option value="+382" class="bg-[#F8F9FB]">🇲🇪 +382</option>
+                                <option value="+49" class="bg-[#F8F9FB]">🇩🇪 +49</option>
+                                <option value="+43" class="bg-[#F8F9FB]">🇦🇹 +43</option>
+                                <option value="+41" class="bg-[#F8F9FB]">🇨🇭 +41</option>
+                                <option value="+971" class="bg-[#F8F9FB]">🇦🇪 +971</option>
+                                <option value="+1" class="bg-[#F8F9FB]">🇺🇸 +1 (USA)</option>
+                                <option value="+1" class="bg-[#F8F9FB]">🇨🇦 +1 (Kanada)</option>
+                                <option value="+385" class="bg-[#F8F9FB]">🇭🇷 +385</option>
+                                <option value="+386" class="bg-[#F8F9FB]">🇸🇮 +386</option>
+                                <option value="+387" class="bg-[#F8F9FB]">🇧🇦 +387</option>
+                                <option value="+381" class="bg-[#F8F9FB]">🇷🇸 +381</option>
+                                <option value="+33" class="bg-[#F8F9FB]">🇫🇷 +33</option>
+                                <option value="+32" class="bg-[#F8F9FB]">🇧🇪 +32</option>
+                                <option value="+31" class="bg-[#F8F9FB]">🇳🇱 +31</option>
+                                <option value="+352" class="bg-[#F8F9FB]">🇱🇺 +352</option>
+                                <option value="+423" class="bg-[#F8F9FB]">🇱🇮 +423</option>
+                                <option value="+377" class="bg-[#F8F9FB]">🇲🇨 +377</option>
+                                <option value="+39" class="bg-[#F8F9FB]">🇮🇹 +39</option>
+                                <option value="+34" class="bg-[#F8F9FB]">🇪🇸 +34</option>
+                                <option value="+351" class="bg-[#F8F9FB]">🇵🇹 +351</option>
+                                <option value="+30" class="bg-[#F8F9FB]">🇬🇷 +30</option>
+                                <option value="+356" class="bg-[#F8F9FB]">🇲🇹 +356</option>
+                                <option value="+378" class="bg-[#F8F9FB]">🇸🇲 +378</option>
+                                <option value="+376" class="bg-[#F8F9FB]">🇦🇩 +376</option>
+                                <option value="+45" class="bg-[#F8F9FB]">🇩🇰 +45</option>
+                                <option value="+46" class="bg-[#F8F9FB]">🇸🇪 +46</option>
+                                <option value="+47" class="bg-[#F8F9FB]">🇳🇴 +47</option>
+                                <option value="+358" class="bg-[#F8F9FB]">🇫🇮 +358</option>
+                                <option value="+354" class="bg-[#F8F9FB]">🇮🇸 +354</option>
+                                <option value="+44" class="bg-[#F8F9FB]">🇬🇧 +44</option>
+                                <option value="+353" class="bg-[#F8F9FB]">🇮🇪 +353</option>
+                                <option value="+48" class="bg-[#F8F9FB]">🇵🇱 +48</option>
+                                <option value="+420" class="bg-[#F8F9FB]">🇨🇿 +420</option>
+                                <option value="+421" class="bg-[#F8F9FB]">🇸🇰 +421</option>
+                                <option value="+36" class="bg-[#F8F9FB]">🇭🇺 +36</option>
+                                <option value="+40" class="bg-[#F8F9FB]">🇷🇴 +40</option>
+                                <option value="+359" class="bg-[#F8F9FB]">🇧🇬 +359</option>
+                                <option value="+373" class="bg-[#F8F9FB]">🇲🇩 +373</option>
+                                <option value="+380" class="bg-[#F8F9FB]">🇺🇦 +380</option>
+                                <option value="+372" class="bg-[#F8F9FB]">🇪🇪 +372</option>
+                                <option value="+371" class="bg-[#F8F9FB]">🇱🇻 +371</option>
+                                <option value="+370" class="bg-[#F8F9FB]">🇱🇹 +370</option>
+                                <option value="+90" class="bg-[#F8F9FB]">🇹🇷 +90</option>
                             </select>
                             <input type="tel" name="Telefon" required placeholder="69 123 4567"
-                                   class="w-[62%] bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors">
+                                   class="w-[62%] bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
                         </div>
                     </div>
 
                     <!-- Property Type -->
                     <div>
-                        <label class="block text-sm font-medium mb-2 text-white" id="label-propertytype"></label>
+                        <label class="block text-sm font-medium mb-2 text-[#041C2C]" id="label-propertytype"></label>
                         <select name="Immobilientyp" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="Apartment" class="bg-[#0a0a0a]" id="opt-apartment"></option>
-                            <option value="Haus" class="bg-[#0a0a0a]" id="opt-house"></option>
-                            <option value="Beides" class="bg-[#0a0a0a]" id="opt-both"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="Apartment" class="bg-[#F8F9FB]" id="opt-apartment"></option>
+                            <option value="Haus" class="bg-[#F8F9FB]" id="opt-house"></option>
+                            <option value="Beides" class="bg-[#F8F9FB]" id="opt-both"></option>
                         </select>
                     </div>
 
                     <!-- Timeline -->
                     <div>
-                        <label class="block text-sm font-medium mb-2 text-white" id="label-timeline"></label>
+                        <label class="block text-sm font-medium mb-2 text-[#041C2C]" id="label-timeline"></label>
                         <select name="Kaufzeitpunkt" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="0-1 Monat" class="bg-[#0a0a0a]" id="opt-timeline1"></option>
-                            <option value="1-3 Monate" class="bg-[#0a0a0a]" id="opt-timeline2"></option>
-                            <option value="Nur schauen" class="bg-[#0a0a0a]" id="opt-timeline3"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="0-1 Monat" class="bg-[#F8F9FB]" id="opt-timeline1"></option>
+                            <option value="1-3 Monate" class="bg-[#F8F9FB]" id="opt-timeline2"></option>
+                            <option value="Nur schauen" class="bg-[#F8F9FB]" id="opt-timeline3"></option>
                         </select>
                     </div>
 
                     <!-- Budget -->
                     <div>
-                        <label class="block text-sm font-medium mb-2 text-white" id="label-budget"></label>
+                        <label class="block text-sm font-medium mb-2 text-[#041C2C]" id="label-budget"></label>
                         <select name="Budget" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="180k-300k" class="bg-[#0a0a0a]" id="opt-budget1"></option>
-                            <option value="300k-500k" class="bg-[#0a0a0a]" id="opt-budget2"></option>
-                            <option value="500k-800k" class="bg-[#0a0a0a]" id="opt-budget3"></option>
-                            <option value="800k-2M" class="bg-[#0a0a0a]" id="opt-budget4"></option>
-                            <option value="Über 2M" class="bg-[#0a0a0a]" id="opt-budget5"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="180k-300k" class="bg-[#F8F9FB]" id="opt-budget1"></option>
+                            <option value="300k-500k" class="bg-[#F8F9FB]" id="opt-budget2"></option>
+                            <option value="500k-800k" class="bg-[#F8F9FB]" id="opt-budget3"></option>
+                            <option value="800k-2M" class="bg-[#F8F9FB]" id="opt-budget4"></option>
+                            <option value="Über 2M" class="bg-[#F8F9FB]" id="opt-budget5"></option>
                         </select>
                     </div>
 
                     <!-- Reason -->
                     <div>
-                        <label class="block text-sm font-medium mb-2 text-white" id="label-reason"></label>
+                        <label class="block text-sm font-medium mb-2 text-[#041C2C]" id="label-reason"></label>
                         <select name="Suchgrund" required
-                                class="w-full bg-white/5 border border-white/10 rounded px-4 py-3 text-white focus:outline-none focus:border-white transition-colors">
-                            <option value="" disabled selected class="bg-[#0a0a0a]">---</option>
-                            <option value="Eigenbedarf" class="bg-[#0a0a0a]" id="opt-own"></option>
-                            <option value="Kapitalanlage" class="bg-[#0a0a0a]" id="opt-invest"></option>
+                                class="w-full bg-[#F8F9FB] border border-[#DEE2E6] rounded px-4 py-3 text-[#041C2C] focus:outline-none focus:border-[#34739D] transition-colors">
+                            <option value="" disabled selected class="bg-[#F8F9FB]">---</option>
+                            <option value="Eigenbedarf" class="bg-[#F8F9FB]" id="opt-own"></option>
+                            <option value="Kapitalanlage" class="bg-[#F8F9FB]" id="opt-invest"></option>
                         </select>
                     </div>
 
                     <!-- Buttons -->
                     <div class="flex gap-3 pt-4">
                         <button type="button" onclick="closeBookingModal()"
-                                class="flex-1 bg-white/5 hover:bg-white/10 text-white py-3 rounded font-medium transition-all border border-white/10" id="btn-cancel">
+                                class="flex-1 bg-[#F8F9FB] hover:bg-[#E7EEF3] text-[#041C2C] py-3 rounded font-medium transition-all border border-[#DEE2E6]" id="btn-cancel">
                         </button>
                         <button type="submit"
-                                class="flex-1 bg-white hover:bg-gray-200 text-black py-3 rounded font-bold transition-all" id="btn-submit">
+                                class="flex-1 bg-[#041C2C] hover:bg-[#0B3550] text-white py-3 rounded font-bold transition-all" id="btn-submit">
                         </button>
                     </div>
                 </form>
